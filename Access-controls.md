@@ -39,6 +39,8 @@
 <table>
 <tr>
 <td>*</td><td>If PORTTIME_CHECKS_ENAB in /etc/login.defs</td>
+</tr>
+<tr>
 <td>x</td><td>TODO</td>
 </tr>
 </table>
