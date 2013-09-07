@@ -33,7 +33,7 @@
     <td>Account expired</td><td>x</td><td>Yes</td><td>x</td><td>x</td><td>x</td><td>Yes</td><td>x</td>
   </tr>
   <tr>
-    <td>Missing home dir</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td>
+    <td>Missing home dir</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>No</td><td>x</td>
   </tr>
 </table>
 <table>
