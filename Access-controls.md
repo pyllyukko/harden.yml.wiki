@@ -9,7 +9,7 @@
     <td>Password locked</td><td>Yes</td><td></td><td></td><td></td><td></td><td>Yes</td><td></td>
   </tr>
   <tr>
-    <td>/sbin/nologin as shell</td><td>Yes</td><td></td><td></td><td>Yes</td><td></td><td></td><td></td>
+    <td>/sbin/nologin as shell</td><td>Yes</td><td></td><td></td><td>Yes</td><td></td><td>No**</td><td></td>
   </tr>
   <tr>
     <td>/etc/porttime</td><td>Yes</td><td>Yes*</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td>
@@ -39,5 +39,8 @@
 <table>
 <tr>
 <td>*</td><td>If PORTTIME_CHECKS_ENAB in /etc/login.defs</td>
+</tr>
+<tr>
+<td>**</td><td>Users can still connect and authenticate with **ssh -N** and do malicious stuff like tunnel traffic through the server, or connect to other services through the server's loopback address</td>
 </tr>
 </table>
