@@ -1,3 +1,5 @@
+This is an access control matrix I made, so I could get a better view of how different mechanisms affects different operations. It's still a work-in-progress.
+
 <table>
   <tr>
     <th>Control</th><th>Affects root?</th><th>login</th><th>logoutd</th><th>su</th><th>sudo</th><th>OpenSSH</th><th>xscreensaver</th>
