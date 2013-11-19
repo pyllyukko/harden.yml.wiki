@@ -53,7 +53,12 @@ This is an access control matrix I made, so I could get a better view of how dif
 <th>Service</th><th>Message to user (if any)</th><th>Log message</th><th>Control</th>
 </tr>
 <tr>
-<td>login</td><td>Too many logins.</td><td>No logins allowed for `user'</td><td>/etc/limits</td>
+<td>login</td><td>Too many logins.</td><td>
+<ul>
+<li>No logins allowed for `user'</li>
+<li>Too many logins (max 1) for user</li>
+</ul>
+</td><td>/etc/limits</td>
 </tr>
 <tr>
 <td>login</td><td>Invalid login time</td><td>invalid login time for 'user' on '/dev/tty1'</td><td>/etc/porttime</td>
