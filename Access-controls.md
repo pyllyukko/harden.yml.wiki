@@ -47,6 +47,15 @@ This is an access control matrix I made, so I could get a better view of how dif
 </tr>
 </table>
 
+## Log messages
+<table>
+<tr>
+<th>Service</th><th>Message to user (if any)</th><th>Log message</th><th>Control</th>
+</tr>
+<tr>
+<td>login</td><td>Too many logins.</td><td>No logins allowed for `user'</td><td>/etc/limits</td>
+</tr>
+</table>
 
 ## TODO
 * xdm
