@@ -63,6 +63,8 @@ This is an access control matrix I made, so I could get a better view of how dif
 <tr>
 <td>login</td><td>Invalid login time</td><td>invalid login time for 'user' on '/dev/tty1'</td><td>/etc/porttime</td>
 </tr>
+<tr>
+<td>login</td><td></td><td>LOGIN 'user' REFUSED on '/dev/tty1'</td><td>/etc/login.access</td>
 </table>
 
 ## TODO
