@@ -11,7 +11,7 @@ This is an access control matrix I made, so I could get a better view of how dif
     <td>Password locked</td><td>Yes</td><td></td><td></td><td></td><td></td><td>Yes</td><td></td>
   </tr>
   <tr>
-    <td>Password expired</td><td></td><td></td><td></td><td></td><td></td><td>No***</td><td></td>
+    <td>Password expired</td><td></td><td></td><td></td><td></td><td></td><td>No***</td><td>No</td>
   </tr>
   <tr>
     <td>/sbin/nologin as shell</td><td>Yes</td><td></td><td></td><td>Yes</td><td></td><td>No**</td><td></td>
