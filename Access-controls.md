@@ -11,6 +11,9 @@ This is an access control matrix I made, so I could get a better view of how dif
     <td>Password locked</td><td>Yes</td><td></td><td></td><td></td><td></td><td>Yes</td><td></td>
   </tr>
   <tr>
+    <td>Password expired</td><td></td><td></td><td></td><td></td><td></td><td>No***</td><td></td>
+  </tr>
+  <tr>
     <td>/sbin/nologin as shell</td><td>Yes</td><td></td><td></td><td>Yes</td><td></td><td>No**</td><td></td>
   </tr>
   <tr>
@@ -44,6 +47,9 @@ This is an access control matrix I made, so I could get a better view of how dif
 </tr>
 <tr>
 <td>**</td><td>Users can still connect and authenticate with **ssh -N** and do malicious stuff like tunnel traffic through the server, or connect to other services through the server's loopback address</td>
+</tr>
+<tr>
+<td>***</td><td>With PubkeyAuthentication</td>
 </tr>
 </table>
 
