@@ -65,6 +65,10 @@ This is an access control matrix I made, so I could get a better view of how dif
 </tr>
 <tr>
 <td>login</td><td></td><td>LOGIN 'user' REFUSED on '/dev/tty1'</td><td>/etc/login.access</td>
+</tr>
+<tr>
+<td>login</td><td>Your password is inactive.  Contact the system administrator.</td><td></td><td>Password expired</td>
+</tr>
 </table>
 
 ## TODO
