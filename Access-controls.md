@@ -98,7 +98,7 @@ shadow will be compiled with the following features:
         nscd support:                   yes
 ```
 
-*## faillog
+### faillog
 *faillog* is mysterious. You can set the defaults for non-existent UIDs with *--all --user RANGE*, but when you use *useradd* without the *--no-log-init* parameter, it resets the values for that UID to zero. Also the man page says that the created user is not added to the lastlog database, which might cause problems.
 
 I think this whole thing in shadow suite is somehow inconsistent. This is what
