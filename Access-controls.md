@@ -78,7 +78,41 @@ This is an access control matrix I made, so I could get a better view of how dif
 </table>
 
 ## faillog
-*faillog* is mysterious. You can set the defaults for non-existent UIDs with *--all --user RANGE*, but when you use useradd without the *--no-log-init* parameter, it resets the values for that UID to zero. Also the man page says that the created user is not added to the lastlog database, which might cause problems.
+*faillog* is mysterious. You can set the defaults for non-existent UIDs with *--all --user RANGE*, but when you use *useradd* without the *--no-log-init* parameter, it resets the values for that UID to zero. Also the man page says that the created user is not added to the lastlog database, which might cause problems.
+
+I think this whole thing in shadow suite is somehow inconsistent. This is what
+is said on the *src/useradd.c* file:
+
+```
+/*
+ * Initialize faillog and lastlog entries for this UID in case
+ * it belongs to a previously deleted user. We do it only if
+ * no user with this UID exists yet (entries for shared UIDs
+ * are left unchanged).  --marekm
+ */
+/* local, no need for xgetpwuid */
+if ((!lflg) && (getpwuid (user_id) == NULL)) {
+        faillog_reset (user_id);
+        lastlog_reset (user_id);
+}
+```
+
+That's kinda odd, since *useradd* doesn't seem to do UID 'recycling', which is
+also stated in the *adduser* script:
+
+```
+# This setting enables the 'recycling' of older unused UIDs.
+# When you userdel a user, it removes it from passwd and shadow but it will
+# never get used again unless you specify it expliticly -- useradd (appears to) just
+# look at the last line in passwd and increment the uid.  I like the idea of 
+# recycling uids but you may have very good reasons not to (old forgotten
+# confidential files still on the system could then be owned by this new user).
+# We'll set this to no because this is what the original adduser shell script
+# did and it's what users expect.
+recycleuids=no
+```
+
+...And if it did, that would be a grande bad idea(tm).
 
 ## TODO
 * xdm
