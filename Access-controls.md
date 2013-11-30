@@ -133,6 +133,22 @@ Login       Failures Maximum Latest                   On
 root            0        1   01/01/70 02:00:00 +0200   [300s lock]
 ```
 
+## porttime
+
+For some reason, you need to specify the rules differently for *logoutd* and
+*login*:
+
+ * login requires absolute path with */dev/* prefix
+ * logoutd without
+
+You can apparenly create a custom message for *logoutd* (from
+*src/logoutd.c*):
+```
+#ifndef HUP_MESG_FILE
+#define HUP_MESG_FILE "/etc/logoutd.mesg"
+#endif
+```
+
 ## TODO
 * xdm
 * Examples of different log messages
