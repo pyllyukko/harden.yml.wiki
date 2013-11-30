@@ -114,6 +114,25 @@ recycleuids=no
 
 ...And if it did, that would be a grande bad idea(tm).
 
+### Bug
+
+There is also some bug/feature in faillog, when running it against zero sized db:
+
+```
+# ls -l /var/log/faillog 
+-rw-r--r-- 1 root root 0 Oct  5 00:03 /var/log/faillog
+# faillog -l 300 -m 1 -u root
+# faillog -u root
+Login       Failures Maximum Latest                   On
+
+root            0        1   01/01/70 02:00:00 +0200  
+# faillog -l 300 -m 1 -u root
+# faillog -u root
+Login       Failures Maximum Latest                   On
+
+root            0        1   01/01/70 02:00:00 +0200   [300s lock]
+```
+
 ## TODO
 * xdm
 * Examples of different log messages
