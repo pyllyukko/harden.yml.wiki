@@ -77,7 +77,28 @@ This is an access control matrix I made, so I could get a better view of how dif
 </tr>
 </table>
 
-## faillog
+## shadow suite
+
+This is how shadow suite is being [built in Slackware
+14.1](ftp://ftp.slackware.com/pub/slackware/slackware-14.1/source/a/shadow/shadow.SlackBuild):
+
+```
+shadow will be compiled with the following features:
+
+        auditing support:               no
+        CrackLib support:               no
+        PAM support:                    no
+        SELinux support:                no
+        ACL support:                    yes
+        Extended Attributes support:    yes
+        tcb support (incomplete):       no
+        shadow group support:           yes
+        S/Key support:                  no
+        SHA passwords encryption:       yes
+        nscd support:                   yes
+```
+
+*## faillog
 *faillog* is mysterious. You can set the defaults for non-existent UIDs with *--all --user RANGE*, but when you use *useradd* without the *--no-log-init* parameter, it resets the values for that UID to zero. Also the man page says that the created user is not added to the lastlog database, which might cause problems.
 
 I think this whole thing in shadow suite is somehow inconsistent. This is what
@@ -114,7 +135,7 @@ recycleuids=no
 
 ...And if it did, that would be a grande bad idea(tm).
 
-### Bug
+#### Bug
 
 There is also some bug/feature in faillog, when running it against zero sized db:
 
@@ -133,7 +154,7 @@ Login       Failures Maximum Latest                   On
 root            0        1   01/01/70 02:00:00 +0200   [300s lock]
 ```
 
-## porttime
+### porttime
 
 For some reason, you need to specify the rules differently for *logoutd* and
 *login*:
