@@ -77,6 +77,10 @@ This is an access control matrix I made, so I could get a better view of how dif
 </tr>
 </table>
 
+## faillog
+
+faillog is mysterious. You can set the defaults for non-existent UIDs with *--user RANGE*, but when you use useradd without the *--no-log-init* parameter, it resets the values for that UID to zero.
+
 ## TODO
 * xdm
 * Examples of different log messages
