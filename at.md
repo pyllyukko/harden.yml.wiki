@@ -9,3 +9,4 @@ When a user runs the at command to schedule something, at writes that to */var/s
 ```
 -rwx------ 1 pyllyukko daemon 4741 Dec  7 09:37 /var/spool/atjobs/a00008016899aa
 ```
+at supports access control through */etc/at.{allow,deny}*. The default is, that there is a blacklist of users in */etc/at.deny*.
