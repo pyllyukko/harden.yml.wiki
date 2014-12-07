@@ -1,7 +1,7 @@
 at
 ==
 
-Out of the box, at works in such a way that it's SUID&SGID daemon:
+Out of the box, at works in such a way that it's SUID&SGID daemon (default perms is 6755):
 ```
 -rwsr-sr-x daemon/daemon 50456 2010-07-28 12:49 usr/bin/at
 ```
