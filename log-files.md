@@ -17,3 +17,9 @@ Log files in Slackware Linux
 | ```/var/log/rkhunter.log```			| [rkhunter](https://rootkit.nl/projects/rootkit_hunter.html) |									|												|
 | ```/var/log/rkhunter.log.old```		| [rkhunter](https://rootkit.nl/projects/rootkit_hunter.html) |									|												|
 | ```/var/log/rkhunter.log.YYYY-MM-DD_HH:MM:SS ``` | [rkhunter](https://rootkit.nl/projects/rootkit_hunter.html) |								|												|
+| ```/var/log/Xorg.0.log```			| [X.Org](http://www.x.org/wiki/) |												|												|
+| ```/var/log/Xorg.0.log.old```			| [X.Org](http://www.x.org/wiki/) |												|												|
+| ```/var/log/{b,w}tmp```			|				|												|												|
+| ```/var/log/{fail,last}log```			|				|												|												|
+| ```/var/log/lynis{-report.dat,.log}```	| [Lynis](https://cisofy.com/lynis/) |												|												|
+| ```/var/log/tiger/*```			| [Tiger](http://www.nongnu.org/tiger/) |											|												|
