@@ -3,13 +3,13 @@ Log files in Slackware Linux
 
 | Path						| Program			| Configuration											| Rotation											|
 | --------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| ```/var/log/modsec_audit.log```		| ModSecurity			| [SecAuditLog](https://github.com/SpiderLabs/ModSecurity/wiki/Reference-Manual#SecAuditLog)	|												|
+| ```/var/log/modsec_audit.log```		| [ModSecurity](https://modsecurity.org/) | [SecAuditLog](https://github.com/SpiderLabs/ModSecurity/wiki/Reference-Manual#SecAuditLog)	|												|
 | ```/var/log/pacct```				| Process accunting		|												|												|
 | ```/var/log/boot```				| bootlogd			|												|												|
 | ```/var/log/sbopkg/sbopkg-build-log```	| [sbopkg](https://sbopkg.org/) |												|												|
 | ```/var/log/httpd/*```			| httpd				|												| ```/etc/logrotate.d/httpd```									|
 | ```/var/log/sulog```				| su				| ```/etc/login.defs```:```SULOG_FILE```							|												|
-| ```/var/log/clamav/*```			| ClamAV			|												| [clamav.logrotate](http://slackbuilds.org/slackbuilds/14.1/system/clamav/logrotate.clamav)	|
+| ```/var/log/clamav/*```			| [ClamAV](http://www.clamav.net/) |												| [clamav.logrotate](http://slackbuilds.org/slackbuilds/14.1/system/clamav/logrotate.clamav)	|
 | ```/var/log/sudo.log```			| [sudo](http://www.sudo.ws/)	| ```/etc/sudoers```:```logfile```								|												|
 | ```/var/log/dmesg```				| ```/etc/rc.d/rc.M```		|												|												|
 | ```/var/log/apcupsd.events```			| [apcupsd](http://www.apcupsd.org/) |												| [apcupsd.logrotate](http://slackbuilds.org/slackbuilds/14.1/system/apcupsd/apcupsd.logrotate)	|
@@ -20,7 +20,8 @@ Log files in Slackware Linux
 | ```/var/log/Xorg.0.log```			| [X.Org](http://www.x.org/wiki/) |												|												|
 | ```/var/log/Xorg.0.log.old```			| [X.Org](http://www.x.org/wiki/) |												|												|
 | ```/var/log/{b,w}tmp```			|				|												|												|
-| ```/var/log/{fail,last}log```			|				|												|												|
+| ```/var/run/utmp```				|				|												|												|
+| ```/var/log/{fail,last}log```			| Shadow suite			|												|												|
 | ```/var/log/lynis{-report.dat,.log}```	| [Lynis](https://cisofy.com/lynis/) |												|												|
 | ```/var/log/tiger/*```			| [Tiger](http://www.nongnu.org/tiger/) |											|												|
 | ```/var/log/{packages,setup}/*```		| pkgtools			|												|												|
