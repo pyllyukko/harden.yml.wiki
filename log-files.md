@@ -11,3 +11,5 @@ Log files in Slackware Linux
 | ```/var/log/sulog```				| su				| ```/etc/login.defs```:```SULOG_FILE```							|												|
 | ```/var/log/clamav/*```			| ClamAV			|												| [clamav.logrotate](http://slackbuilds.org/slackbuilds/14.1/system/clamav/logrotate.clamav)	|
 | ```/var/log/sudo.log```			| [sudo](http://www.sudo.ws/)	| ```/etc/sudoers```:```logfile```								|												|
+| ```/var/log/dmesg```				| ```/etc/rc.d/rc.M```		|												|												|
+| ```/var/log/apcupsd.events```			| [apcupsd](http://www.apcupsd.org/) |												| [apcupsd.logrotate](http://slackbuilds.org/slackbuilds/14.1/system/apcupsd/apcupsd.logrotate)	|
