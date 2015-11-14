@@ -1,7 +1,7 @@
 Log files in Slackware Linux
 ============================
 
-^ Path						^ Program			^ Configuration					^ Rotation	^
+| Path						| Program			| Configuration					| Rotation	|
 | --------------------------------------------- | ----------------------------- | --------------------------------------------- | ------------- |
 | ```/var/log/modsec_audit.log```		| ModSecurity			|						|		|
 | ```/var/log/pacct```				| Process accunting		|						|		|
