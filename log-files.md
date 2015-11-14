@@ -3,7 +3,7 @@ Log files in Slackware Linux
 
 | Path						| Program			| Configuration					| Rotation	|
 | --------------------------------------------- | ----------------------------- | --------------------------------------------- | ------------- |
-| ```/var/log/modsec_audit.log```		| ModSecurity			|						|		|
+| ```/var/log/modsec_audit.log```		| ModSecurity			| [SecAuditLog](https://github.com/SpiderLabs/ModSecurity/wiki/Reference-Manual#SecAuditLog) |		|
 | ```/var/log/pacct```				| Process accunting		|						|		|
 | ```/var/log/boot```				| bootlogd			|						|		|
 | ```/var/log/sbopkg/sbopkg-build-log```	| [sbopkg](https://sbopkg.org/) |						|		|
