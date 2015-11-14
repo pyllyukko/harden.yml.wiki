@@ -1,12 +1,13 @@
 Log files in Slackware Linux
 ============================
 
-| Path						| Program			| Configuration					| Rotation	|
-| --------------------------------------------- | ----------------------------- | --------------------------------------------- | ------------- |
-| ```/var/log/modsec_audit.log```		| ModSecurity			| [SecAuditLog](https://github.com/SpiderLabs/ModSecurity/wiki/Reference-Manual#SecAuditLog) |		|
-| ```/var/log/pacct```				| Process accunting		|						|		|
-| ```/var/log/boot```				| bootlogd			|						|		|
-| ```/var/log/sbopkg/sbopkg-build-log```	| [sbopkg](https://sbopkg.org/) |						|		|
-| ```/var/log/httpd/*```			| httpd				|						| ```/etc/logrotate.d/httpd``` |
-| ```/var/log/sulog```				| su				| ```/etc/login.defs```:```SULOG_FILE```	|		|
-| ```/var/log/clamav/*```			| ClamAV			|						| [clamav.logrotate](http://slackbuilds.org/slackbuilds/14.1/system/clamav/logrotate.clamav) |
+| Path						| Program			| Configuration											| Rotation											|
+| --------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| ```/var/log/modsec_audit.log```		| ModSecurity			| [SecAuditLog](https://github.com/SpiderLabs/ModSecurity/wiki/Reference-Manual#SecAuditLog)	|												|
+| ```/var/log/pacct```				| Process accunting		|												|												|
+| ```/var/log/boot```				| bootlogd			|												|												|
+| ```/var/log/sbopkg/sbopkg-build-log```	| [sbopkg](https://sbopkg.org/) |												|												|
+| ```/var/log/httpd/*```			| httpd				|												| ```/etc/logrotate.d/httpd```									|
+| ```/var/log/sulog```				| su				| ```/etc/login.defs```:```SULOG_FILE```							|												|
+| ```/var/log/clamav/*```			| ClamAV			|												| [clamav.logrotate](http://slackbuilds.org/slackbuilds/14.1/system/clamav/logrotate.clamav)	|
+| ```/var/log/sudo.log```			| [sudo](http://www.sudo.ws/)	| ```/etc/sudoers```:```logfile```								|												|
