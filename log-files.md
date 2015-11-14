@@ -9,3 +9,4 @@ Log files in Slackware Linux
 | ```/var/log/sbopkg/sbopkg-build-log```	| [sbopkg](https://sbopkg.org/) |						|		|
 | ```/var/log/httpd/*```			| httpd				|						| ```/etc/logrotate.d/httpd``` |
 | ```/var/log/sulog```				| su				| ```/etc/login.defs```:```SULOG_FILE```	|		|
+| ```/var/log/clamav/*```			| ClamAV			|						| [clamav.logrotate](http://slackbuilds.org/slackbuilds/14.1/system/clamav/logrotate.clamav) |
