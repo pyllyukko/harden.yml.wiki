@@ -23,3 +23,10 @@ Log files in Slackware Linux
 | ```/var/log/{fail,last}log```			|				|												|												|
 | ```/var/log/lynis{-report.dat,.log}```	| [Lynis](https://cisofy.com/lynis/) |												|												|
 | ```/var/log/tiger/*```			| [Tiger](http://www.nongnu.org/tiger/) |											|												|
+| ```/var/log/{packages,setup}/*```		| pkgtools			|												|												|
+| ```/var/log/removed_{packages,scripts}/*```	| pkgtools			|												|												|
+| ```/var/log/audit/audit.log```		| [auditd](https://people.redhat.com/sgrubb/audit/) | ```/etc/audit/auditd.conf```:```log_file```				|												|
+| ```/var/log/cups/```				| [Cups](https://www.cups.org/)	|												|												|
+| ```/var/log/ConsoleKit/```			| ConsoleKit			|												|												|
+| ```/var/log/sa/*```				| System accounting		|												|												|
+| ```/var/log/{usr,sav}acct```			| Process accounting		|												|												|
