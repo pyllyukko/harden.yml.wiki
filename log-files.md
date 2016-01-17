@@ -19,8 +19,8 @@ Log files in Slackware Linux
 | ```/var/log/rkhunter.log.YYYY-MM-DD_HH:MM:SS ``` | [rkhunter](https://rootkit.nl/projects/rootkit_hunter.html)	|												|												|
 | ```/var/log/Xorg.0.log```			| [X.Org](http://www.x.org/wiki/)					|												|												|
 | ```/var/log/Xorg.0.log.old```			| [X.Org](http://www.x.org/wiki/)					|												|												|
-| ```/var/log/{b,w}tmp```			|									|												|												|
-| ```/var/run/utmp```				|									|												|												|
+| ```/var/log/{b,w}tmp```			| Shadow suite								|												|												|
+| ```/var/run/utmp```				| Shadow suite								|												|												|
 | ```/var/log/{fail,last}log```			| Shadow suite								|												|												|
 | ```/var/log/lynis{-report.dat,.log}```	| [Lynis](https://cisofy.com/lynis/)					|												|												|
 | ```/var/log/tiger/*```			| [Tiger](http://www.nongnu.org/tiger/)					|												|												|
@@ -31,3 +31,4 @@ Log files in Slackware Linux
 | ```/var/log/ConsoleKit/```			| [ConsoleKit](https://wiki.freedesktop.org/www/Software/ConsoleKit/)	|												|												|
 | ```/var/log/sa/*```				| System accounting							|												|												|
 | ```/var/log/{usr,sav}acct```			| Process accounting							|												|												|
+| ```/var/log/uucp/*```				| [uucp](ftp://ftp.slackware.com/pub/slackware/slackware64-current/source/n/uucp/) |											|												|
