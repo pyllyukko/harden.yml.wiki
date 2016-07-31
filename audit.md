@@ -49,6 +49,7 @@ Here is something else that we might be interested in:
 * setresuid?
 * ptrace
 * dup2
+* ```authorized_keys``` modifications
 
 #### tmp execs
 
