@@ -41,3 +41,4 @@ System
 * CA certs
 * ```ulimit```?
 * Disable core dumps
+* Create legal banners if needed
