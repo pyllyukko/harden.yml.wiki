@@ -34,3 +34,4 @@ System
 * Auditing
 * CA certs
 * ```ulimit```?
+* Disable core dumps
