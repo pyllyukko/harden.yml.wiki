@@ -21,6 +21,7 @@ User accounts
 
 * Lock down system accounts
 * Create ```ftpusers```
+* Disable unnecessary shells
 
 ### Passwords
 
