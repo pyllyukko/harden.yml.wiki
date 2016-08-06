@@ -19,9 +19,13 @@ Services
 User accounts
 -------------
 
-* Tweak password policy
 * Lock down system accounts
+
+### Passwords
+
+* Tweak password policy
 * Improve password hashing & rounds
+* Enable password complexity checking through passwdqc or cracklib when the distro is using PAM
 
 File system
 -----------
