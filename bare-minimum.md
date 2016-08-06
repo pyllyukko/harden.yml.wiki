@@ -20,6 +20,7 @@ User accounts
 -------------
 
 * Lock down system accounts
+* Create ```ftpusers```
 
 ### Passwords
 
