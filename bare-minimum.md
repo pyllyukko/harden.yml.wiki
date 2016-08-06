@@ -21,6 +21,7 @@ User accounts
 
 * Tweak password policy
 * Lock down system accounts
+* Improve password hashing & rounds
 
 File system
 -----------
