@@ -6,10 +6,19 @@ Just some ideas about what should be bare minimum hardening on any given Linux i
 Network
 -------
 
-* Basic firewall
 * TCP wrappers
 * IP stack hardening (```sysctl.conf```)
 * Disable IPv6 if not needed
+
+### Basic firewall
+
+What should it do? Just some ideas...
+
+* Set FORWARD chain's policy to DROP
+* Allow loopback traffic 127.0.0.1 <-> 127.0.0.1
+* Disallow ICMP timestamp requests & responses
+* Some rate limiting?
+* Drop INVALID packets
 
 Services
 --------
