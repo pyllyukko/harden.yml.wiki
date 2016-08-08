@@ -23,6 +23,8 @@ User accounts
 * Create ```ftpusers```
 * Disable unnecessary shells
 * ```TMOUT```
+* Configure ```securetty```
+* Configure ```/etc/login.access``` || ```/etc/security/access.conf```
 
 ### Passwords
 
