@@ -50,6 +50,7 @@ Here is something else that we might be interested in:
 * ptrace
 * dup2
 * ```authorized_keys``` modifications
+* failed chdirs?
 
 #### tmp execs
 
