@@ -24,6 +24,12 @@ Services
 --------
 
 * SSH hardening
+* Make sure NTP is running
+
+### To disable
+
+* avahi-daemon
+* cups
 
 User accounts
 -------------
