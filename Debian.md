@@ -10,3 +10,4 @@ Packages
 * apparmor
 * auditd
 * aide
+* debsums
