@@ -25,6 +25,7 @@ Services
 
 * SSH hardening
 * Make sure NTP is running
+* ```su```/```sudo```?
 
 ### To disable
 
@@ -56,7 +57,7 @@ File system
 System
 ------
 
-* System accounting
+* System accounting (sysstat)
 * Auditing
 * CA certs
 * ```ulimit```?
