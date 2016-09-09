@@ -12,3 +12,4 @@ Packages
 * aide
 * debsums
 * sudo
+* iptables-persistent
