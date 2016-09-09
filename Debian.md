@@ -11,3 +11,4 @@ Packages
 * auditd
 * aide
 * debsums
+* sudo
