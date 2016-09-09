@@ -13,3 +13,4 @@ Packages
 * debsums
 * sudo
 * iptables-persistent
+* bootlogd
