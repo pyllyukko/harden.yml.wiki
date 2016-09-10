@@ -8,6 +8,7 @@ Packages
 * sysstat
 * libpam-passwdqc
 * apparmor
+  * apparmor-profiles
 * auditd
 * aide
 * debsums
