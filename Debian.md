@@ -10,6 +10,7 @@ Packages
 * apparmor
   * apparmor-profiles
   * apparmor-utils
+  * apparmor-profiles-extra
 * auditd
 * aide
 * debsums
