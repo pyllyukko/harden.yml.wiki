@@ -11,6 +11,7 @@ Packages
   * apparmor-profiles
   * apparmor-utils
   * apparmor-profiles-extra
+  * apparmor-notify?
 * auditd
 * aide
 * debsums
