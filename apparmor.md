@@ -4,6 +4,8 @@ AppArmor
 dhclient
 --------
 
+There's some issues with enforce mode:
+
 ```
 Sep 10 22:24:34 debian8 dhclient: can't create /var/lib/NetworkManager/dhclient-8cba46aa-5e5c-43c6-8234-1936f411ed9a-eth0.lease: Permission denied
 Sep 10 22:24:34 debian8 dhclient: execve (/usr/lib/NetworkManager/nm-dhcp-helper, ...): Permission denied
@@ -17,3 +19,5 @@ Sep 10 22:24:34 debian8 dhclient: process and the information we find helpful fo
 Sep 10 22:24:34 debian8 dhclient: 
 Sep 10 22:24:34 debian8 dhclient: exiting.
 ```
+
+Switch back to complain: ```aa-complain /etc/apparmor.d/sbin.dhclient```
