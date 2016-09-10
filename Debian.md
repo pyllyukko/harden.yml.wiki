@@ -9,6 +9,7 @@ Packages
 * libpam-passwdqc
 * apparmor
   * apparmor-profiles
+  * apparmor-utils
 * auditd
 * aide
 * debsums
