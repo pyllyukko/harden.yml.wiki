@@ -21,3 +21,16 @@ Sep 10 22:24:34 debian8 dhclient: exiting.
 ```
 
 Switch back to complain: ```aa-complain /etc/apparmor.d/sbin.dhclient```
+
+sshd
+----
+
+Problems ahead:
+
+```
+Sep 10 22:27:43 debian8 sshd[2439]: Did not receive identification string from XXX.YYY.ZZ.X
+Sep 10 22:27:43 debian8 sshd[2440]: PAM audit_log_acct_message() failed: Operation not permitted
+Sep 10 22:27:43 debian8 sshd[2440]: fatal: Access denied for user XYZ by PAM account configuration [preauth]
+```
+
+Complain: ```aa-complain /etc/apparmor.d/usr.sbin.sshd```
