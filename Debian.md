@@ -16,3 +16,4 @@ Packages
 * sudo
 * iptables-persistent
 * bootlogd
+* ntp
