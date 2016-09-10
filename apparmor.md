@@ -34,3 +34,12 @@ Sep 10 22:27:43 debian8 sshd[2440]: fatal: Access denied for user XYZ by PAM acc
 ```
 
 Complain: ```aa-complain /etc/apparmor.d/usr.sbin.sshd```
+
+man
+---
+
+```
+man: can't open the manpath configuration file /etc/manpath.config
+```
+
+Complain: ```aa-complain /etc/apparmor.d/usr.bin.man```
