@@ -1,0 +1,19 @@
+AppArmor
+========
+
+dhclient
+--------
+
+```
+Sep 10 22:24:34 debian8 dhclient: can't create /var/lib/NetworkManager/dhclient-8cba46aa-5e5c-43c6-8234-1936f411ed9a-eth0.lease: Permission denied
+Sep 10 22:24:34 debian8 dhclient: execve (/usr/lib/NetworkManager/nm-dhcp-helper, ...): Permission denied
+Sep 10 22:24:34 debian8 dhclient: Open a socket for LPF: Operation not permitted
+Sep 10 22:24:34 debian8 dhclient: 
+Sep 10 22:24:34 debian8 dhclient: If you think you have received this message due to a bug rather
+Sep 10 22:24:34 debian8 dhclient: than a configuration issue please read the section on submitting
+Sep 10 22:24:34 debian8 dhclient: bugs on either our web page at www.isc.org or in the README file
+Sep 10 22:24:34 debian8 dhclient: before submitting a bug.  These pages explain the proper
+Sep 10 22:24:34 debian8 dhclient: process and the information we find helpful for debugging..
+Sep 10 22:24:34 debian8 dhclient: 
+Sep 10 22:24:34 debian8 dhclient: exiting.
+```
