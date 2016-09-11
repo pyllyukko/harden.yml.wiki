@@ -63,3 +63,4 @@ System
 * ```ulimit```?
 * Disable core dumps
 * Create legal banners if needed
+* Consider log retention time
