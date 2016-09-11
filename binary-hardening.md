@@ -1,0 +1,46 @@
+Binary hardening
+================
+
+To protect against various threats, it would be good to harden at least some binaries and libraries with various memory protections / binary hardening.
+
+The following technologies should be considered:
+
+* [RELRO](https://tk-blog.blogspot.fi/2009/02/relro-not-so-well-known-memory.html)
+* [PIE](https://en.wikipedia.org/wiki/Position-independent_code#Position-independent_executables)
+* [Stack canaries](https://en.wikipedia.org/wiki/Buffer_overflow_protection#GNU_Compiler_Collection_.28GCC.29)
+* [-D\_FORTIFY\_SOURCE=2](https://gcc.gnu.org/ml/gcc-patches/2004-09/msg02055.html)
+
+This can be achieved by using something like the following in SlackBuilds:
+
+```
+SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all -D_FORTIFY_SOURCE=2"
+```
+
+Which binaries
+--------------
+
+Here's some thoughts about which binaries should/could be hardened:
+
+* SSH (hardened by default)
+* Communication clients:
+  * irssi (has canary, but no RELRO & PIE)
+  * mutt
+  * Pidgin
+  * BitTorrent clients
+* Libraries
+  * OpenSSL
+  * GnuTLS
+* gpg
+* git
+* coreutils
+* tar
+* bzip2
+* Tools that are used against binaries etc.
+  * less
+  * strings
+  * file
+  * *sum
+  * hexdump
+* PDF readers
+* Traffic analyzers (tcpdump, wireshark)
+* Clamav
