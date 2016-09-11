@@ -43,3 +43,11 @@ man: can't open the manpath configuration file /etc/manpath.config
 ```
 
 Complain: ```aa-complain /etc/apparmor.d/usr.bin.man```
+
+logrotate
+---------
+
+```
+type=AVC msg=audit(1473578605.051:569): apparmor="DENIED" operation="file_lock" profile="/etc/cron.daily/logrotate" name="/etc/logrotate.conf" pid=1984 comm="logrotate" requested_mask="k" denied_mask="k" fsuid=0 ouid=0
+type=AVC msg=audit(1473578605.051:570): apparmor="DENIED" operation="open" profile="/etc/cron.daily/logrotate" name="/etc/logrotate.d/" pid=1984 comm="logrotate" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+```
