@@ -1,6 +1,3 @@
-Binary hardening
-================
-
 To protect against various threats, it would be good to harden at least some binaries and libraries with various memory protections / binary hardening.
 
 The following technologies should be considered:
