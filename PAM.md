@@ -4,6 +4,7 @@ The main goals are:
 
 * Deter brute-force attacks with ```pam_tally2```
 * Enabling ```pam_access```
+  * Also to configure limited accounts that are allowed to login in ```/etc/security/access.conf```
 * Limiting password reuse with the ```remember``` option in ```pam_unix```
 * Disallow use of empty passwords by removing the ```nullok``` option
   * Yet to be done in CentOS
