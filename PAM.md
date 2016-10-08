@@ -11,3 +11,4 @@ The main goals are:
 * Disallowing the use of ```su``` with ```pam_wheel```
 * Configure a secure default to ```/etc/pam.d/other```
 * Configure password complexity requirement in ```/etc/security/pwquality.conf``` (CentOS)
+* Configure polyinstantiated temp directories with ```pam_namespace```
