@@ -12,3 +12,8 @@ The main goals are:
 * Configure a secure default to ```/etc/pam.d/other```
 * Configure password complexity requirement in ```/etc/security/pwquality.conf``` (CentOS)
 * Configure polyinstantiated temp directories with ```pam_namespace```
+
+TODO
+----
+
+* ```libpam-google-authenticator```
