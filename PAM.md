@@ -17,3 +17,4 @@ TODO
 ----
 
 * ```libpam-google-authenticator```
+* ```/etc/pam.d/su``` could be just ```pam_rootok``` & ```pam_deny```?
