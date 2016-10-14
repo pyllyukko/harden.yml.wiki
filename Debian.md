@@ -20,3 +20,4 @@ Packages
 * iptables-persistent
 * bootlogd
 * ntp
+* autolog?
