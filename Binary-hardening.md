@@ -46,3 +46,8 @@ Links
 -----
 
 * <https://wiki.debian.org/Hardening#Environment_variables>
+
+Signing
+-------
+
+Signing binaries with either ```elfsign``` or ```bsign```?
