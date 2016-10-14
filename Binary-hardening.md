@@ -50,4 +50,4 @@ Links
 Signing
 -------
 
-Signing binaries with either ```elfsign``` or ```bsign```?
+Signing binaries with either ```elfsign``` or ```bsign```? Apparently ```bsign``` doesn't work against 64-bit binaries
