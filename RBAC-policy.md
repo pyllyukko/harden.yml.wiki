@@ -1,6 +1,7 @@
 ## Strategy
 
 * Start off with the example policy provided with ```gradm```
+* Decide what is sensitive and put that into ```$grsec_denied```
 * First create the basic role layout
   * Create a ```domain``` for all regular users
   * Configure the default role with ```/ h```, ```-CAP_ALL```, ```connect disabled``` & ```bind disabled```
