@@ -14,3 +14,7 @@
 * Use inheritance for those problematic subjects that call stuff from everywhere (```/usr/lib64/pm-utils/bin/pm-action``` is one example)
 
 ## Details
+
+### /lib*
+
+Remove stuff like ```/lib32```, ```/libx32``` & ```/lib64/modules```, as they don't exist in Slackware system.
