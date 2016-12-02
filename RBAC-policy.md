@@ -38,6 +38,14 @@ subject /usr/sbin/ntpd o {
 }
 ```
 
+### /sbin/init
+
+```
+# Role: root
+subject /sbin/init o {
+}
+```
+
 ### /bin/login
 
 ```
@@ -46,7 +54,7 @@ subject /bin/login
 
 # Role: users
 subject /bin/login
-	/dev/log                        rw
+        /dev/log                        rw
         bind    disabled
         connect disabled
 ```
