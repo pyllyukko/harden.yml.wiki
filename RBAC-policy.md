@@ -43,3 +43,11 @@ subject /usr/sbin/ntpd o {
 ### /sbin/agetty
 
 ### /usr/bin/sudo
+
+```
+# Role: root
+subject /usr/bin/sudo
+
+# Role: users
+subject /usr/bin/sudo
+```
