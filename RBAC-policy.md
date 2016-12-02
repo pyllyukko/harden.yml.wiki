@@ -56,6 +56,13 @@ subject /bin/login
 ```
 # Role: root
 subject /sbin/agetty
+        -CAP_ALL
+        +CAP_CHOWN
+        +CAP_FSETID
+        +CAP_SYS_ADMIN
+        +CAP_SYS_TTY_CONFIG
+        bind    disabled
+        connect disabled
 ```
 
 ### /usr/bin/sudo
