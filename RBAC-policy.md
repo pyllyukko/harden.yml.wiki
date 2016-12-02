@@ -82,3 +82,30 @@ subject /usr/bin/sudo
 # Role: users
 subject /usr/bin/sudo
 ```
+
+### users
+
+* ```/dev/dri/card0``` is for Xorg
+
+```
+domain users u pyllyukko
+subject /
+        /                               r
+        /bin                            rx
+        /dev                            
+        /dev/dri                        h
+        /dev/dri/card0                  rw
+        /dev/fuse                       rw
+        /dev/null                       rw
+        /dev/zero                       rw
+        /dev/ptmx                       rw
+        /dev/pts                        rw
+        /dev/shm                        rwcd
+        /dev/tty                        rw
+        /dev/tty?                       rw
+        /dev/urandom                    r
+        /dev/random                     r
+        /tmp                            rwcd
+        /var/tmp                        rwcd
+        $grsec_denied
+```
