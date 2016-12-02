@@ -18,3 +18,15 @@
 ### /lib*
 
 Remove stuff like ```/lib32```, ```/libx32``` & ```/lib64/modules```, as they don't exist in Slackware system.
+
+### NTP
+
+```
+# Role: root
+subject /usr/sbin/ntpd o {
+        /                               h
+        /etc/ntp/drift                  rwcd
+        /etc/ntp/drift.TEMP             rwcd
+        -CAP_ALL
+        +CAP_SYS_TIME
+```
