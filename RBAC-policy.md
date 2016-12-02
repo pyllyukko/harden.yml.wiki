@@ -29,4 +29,5 @@ subject /usr/sbin/ntpd o {
         /etc/ntp/drift.TEMP             rwcd
         -CAP_ALL
         +CAP_SYS_TIME
+}
 ```
