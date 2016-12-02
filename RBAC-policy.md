@@ -13,6 +13,12 @@
 * Double-check policy tweaks from a separate reference policy created with [full system learning](https://en.wikibooks.org/wiki/Grsecurity/The_Administration_Utility#Full_System_Learning)
 * Use inheritance for those problematic subjects that call stuff from everywhere (```/usr/lib64/pm-utils/bin/pm-action``` is one example)
 
+### inherit-learn
+
+* ```/usr/sbin/tigercron```
+* ```/usr/bin/rkhunter```
+* ```/usr/lib64/pm-utils/bin/pm-action```
+
 ## Details
 
 ### /lib*
