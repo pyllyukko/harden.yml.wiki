@@ -40,7 +40,23 @@ subject /usr/sbin/ntpd o {
 
 ### /bin/login
 
+```
+# Role: root
+subject /bin/login
+
+# Role: users
+subject /bin/login
+	/dev/log                        rw
+        bind    disabled
+        connect disabled
+```
+
 ### /sbin/agetty
+
+```
+# Role: root
+subject /sbin/agetty
+```
 
 ### /usr/bin/sudo
 
