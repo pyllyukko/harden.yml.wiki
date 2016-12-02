@@ -31,3 +31,9 @@ subject /usr/sbin/ntpd o {
         +CAP_SYS_TIME
 }
 ```
+
+### /bin/login
+
+### /sbin/agetty
+
+### /usr/bin/sudo
