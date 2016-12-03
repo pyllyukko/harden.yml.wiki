@@ -75,6 +75,8 @@ subject /sbin/agetty
 
 ### /usr/bin/sudo
 
+```+CAP_SYS_ADMIN``` for ```users```?
+
 ```
 # Role: root
 subject /usr/bin/sudo
