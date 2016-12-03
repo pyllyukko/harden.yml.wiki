@@ -78,9 +78,24 @@ subject /sbin/agetty
 ```
 # Role: root
 subject /usr/bin/sudo
+        /dev/log                        rw
+        /var/log/sudo.log               a
+        -CAP_ALL
+        +CAP_SETGID
+        +CAP_SETUID
+        +CAP_SYS_RESOURCE
+        bind    disabled
+        connect disabled
 
 # Role: users
 subject /usr/bin/sudo
+        -CAP_ALL
+        +CAP_SETGID
+        +CAP_SETUID
+        +CAP_SYS_RESOURCE
+        bind    disabled
+        connect disabled
+        sock_allow_family netlink
 ```
 
 ### users
