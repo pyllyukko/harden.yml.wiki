@@ -18,6 +18,7 @@
 * ```/usr/sbin/tigercron```
 * ```/usr/bin/rkhunter```
 * ```/usr/lib64/pm-utils/bin/pm-action```
+* ```/usr/lib64/sa/sa2```
 
 ## Details
 
