@@ -21,11 +21,28 @@
 
 ## Details
 
+### rx
+
+For most users the following should be enough:
+
+```
+        /bin            rx
+        /usr/bin        rx
+        /usr/lib        rx
+        /usr/lib64      rx
+        /usr/libexec    rx
+        /usr/share      rx
+        /lib            rx
+        /lib64          rx
+```
+
 ### /lib*
 
 Remove stuff like ```/lib32```, ```/libx32``` & ```/lib64/modules```, as they don't exist in Slackware system.
 
 ### NTP
+
+NTP settles for so little <3
 
 ```
 # Role: root
