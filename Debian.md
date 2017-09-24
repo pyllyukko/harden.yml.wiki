@@ -21,3 +21,4 @@ Packages
 * bootlogd
 * ntp
 * autolog?
+* unattended-upgrades
