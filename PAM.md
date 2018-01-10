@@ -19,7 +19,7 @@ The main goals are:
 
 The ```auth``` part needs to be at the top of the primary block, as if ```pam_unix``` fails, it calls ```requisite pam_deny``` and the execution of the flow stops.
 
-The ```account``` part doesn't seem to be needed, but is added just in case. Adding it to the additional block should be sufficient.
+The ```account``` part doesn't seem to be needed, but is added just in case. Adding it to the additional block should be sufficient. As it's function is to deny access in case of failed logins, it is executed if some other module doesn't block the access before. End result is the same -> no access.
 
 TODO
 ----
