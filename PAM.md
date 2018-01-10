@@ -13,6 +13,14 @@ The main goals are:
 * Configure password complexity requirement in ```/etc/security/pwquality.conf``` (CentOS)
 * Configure polyinstantiated temp directories with ```pam_namespace```
 
+## /usr/share/pam-configs
+
+### tally2
+
+The ```auth``` part needs to be at the top of the primary block, as if ```pam_unix``` fails, it calls ```requisite pam_deny``` and the execution of the flow stops.
+
+The ```account``` part doesn't seem to be needed, but is added just in case. Adding it to the additional block should be sufficient.
+
 TODO
 ----
 
