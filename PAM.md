@@ -36,4 +36,4 @@ TODO
 
 * ```libpam-google-authenticator```
 * ```/etc/pam.d/su``` could be just ```pam_rootok``` & ```pam_deny```?
-* Enable ```lastlog```ging from display managers
+* ~~Enable ```lastlog```ging from display managers~~
