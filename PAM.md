@@ -74,3 +74,7 @@ TODO
 * ```libpam-google-authenticator```
 * ```/etc/pam.d/su``` could be just ```pam_rootok``` & ```pam_deny```?
 * ~~Enable ```lastlog```ging from display managers~~
+
+## Docs
+
+* <https://www.debian.org/doc/manuals/debian-reference/ch04.en.html>
