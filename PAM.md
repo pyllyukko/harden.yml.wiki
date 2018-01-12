@@ -78,3 +78,5 @@ TODO
 ## Docs
 
 * <https://www.debian.org/doc/manuals/debian-reference/ch04.en.html>
+* <http://linux-pam.org/Linux-PAM-html/Linux-PAM_SAG.html>
+* <https://wiki.ubuntu.com/PAMConfigFrameworkSpec>
