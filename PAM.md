@@ -13,6 +13,43 @@ The main goals are:
 * Configure password complexity requirement in ```/etc/security/pwquality.conf``` (CentOS)
 * Configure polyinstantiated temp directories with ```pam_namespace```
 
+## Polyinstation
+
+```
+pam_namespace(sshd:session): open_session - start
+pam_namespace(sshd:session): Parsing config file /etc/security/namespace.conf
+pam_namespace(sshd:session): Expanded polydir: '/tmp'
+pam_namespace(sshd:session): Expanded ruser polydir: '/tmp'
+pam_namespace(sshd:session): Expanded instance prefix: '/tmp/tmp-inst/'
+pam_namespace(sshd:session): Expanded polydir: '/var/tmp'
+pam_namespace(sshd:session): Expanded ruser polydir: '/var/tmp'
+pam_namespace(sshd:session): Expanded instance prefix: '/var/tmp/tmp-inst/'
+pam_namespace(sshd:session): Configured poly dirs:
+pam_namespace(sshd:session): dir='/tmp' iprefix='/tmp/tmp-inst/' meth=3
+pam_namespace(sshd:session): override user 0
+pam_namespace(sshd:session): dir='/var/tmp' iprefix='/var/tmp/tmp-inst/' meth=3
+pam_namespace(sshd:session): override user 0
+pam_namespace(sshd:session): Set up namespace for pid 2676
+pam_namespace(sshd:session): Checking for ns override in dir /tmp for uid 1000
+pam_namespace(sshd:session): Need poly ns for user 1000 for dir /tmp
+pam_namespace(sshd:session): The / mount point was marked as slave
+pam_namespace(sshd:session): Checking for ns override in dir /tmp for uid 0
+pam_namespace(sshd:session): Checking for ns override in dir /tmp for uid 1000
+pam_namespace(sshd:session): Setting poly ns for user 1000 for dir /tmp
+pam_namespace(sshd:session): Set namespace for directory /tmp
+pam_namespace(sshd:session): poly_name pi
+pam_namespace(sshd:session): instance_dir /tmp/tmp-inst/pi
+pam_namespace(sshd:session): Protect mount of /tmp/tmp-inst over itself
+pam_namespace(sshd:session): Checking for ns override in dir /var/tmp for uid 0
+pam_namespace(sshd:session): Checking for ns override in dir /var/tmp for uid 1000
+pam_namespace(sshd:session): Setting poly ns for user 1000 for dir /var/tmp
+pam_namespace(sshd:session): Set namespace for directory /var/tmp
+pam_namespace(sshd:session): poly_name pi
+pam_namespace(sshd:session): instance_dir /var/tmp/tmp-inst/pi
+pam_namespace(sshd:session): Protect mount of /var/tmp/tmp-inst over itself
+pam_namespace(sshd:session): namespace setup ok for pid 2676
+```
+
 ## /usr/share/pam-configs
 
 ### tally2
