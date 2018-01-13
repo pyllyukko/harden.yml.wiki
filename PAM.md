@@ -80,6 +80,8 @@ daemon           cron                      Sat Jan 13 11:43:01 +0200 2018
 bin              cron                      Sat Jan 13 11:43:01 +0200 2018
 ```
 
+Not having ```lastlog``` in ```common-session-noninteractive``` stops ```sudo``` lastlogging also.
+
 TODO
 ----
 
