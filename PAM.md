@@ -15,6 +15,8 @@ The main goals are:
 
 ## Polyinstation
 
+* [5.11.4. Setting Up Polyinstantiated Directories](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/security-enhanced_linux/polyinstantiated-directories)
+
 ```
 pam_namespace(sshd:session): open_session - start
 pam_namespace(sshd:session): Parsing config file /etc/security/namespace.conf
