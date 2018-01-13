@@ -56,6 +56,21 @@ From [6.22. pam_namespace](http://www.linux-pam.org/Linux-PAM-html/sag-pam_names
 
 ```pam_namespace``` breaks SSH X11 forwarding, because ```/tmp/.X11-unix/X*``` does not exist for regular users. See [Red Hat Bugzilla – Bug 598671](https://bugzilla.redhat.com/show_bug.cgi?id=598671).
 
+## pwhistory
+
+```pwhistory``` is a bit problematic in Debian when e.g. ```ldap``` is also used. As the man page says: "In general, it does not make much sense to use this module in conjunction with NIS or LDAP, since the old passwords are stored on the local machine and are not available on another machine for password history checking.".
+
+```pam-auth-update``` will write the following:
+
+```
+password        requisite                       pam_passwdqc.so 
+password        required                        pam_pwhistory.so use_authtok debug
+password        [success=2 default=ignore]      pam_unix.so obscure use_authtok try_first_pass sha512
+password        [success=1 default=ignore]      pam_ldap.so minimum_uid=1000 try_first_pass
+```
+
+So that means ```pwhistory``` is in use with the LDAP module. It would be better to use the ```remember``` option with ```pam_unix```, as then it would apply only to local accounts.
+
 ## /usr/share/pam-configs
 
 ### tally2
