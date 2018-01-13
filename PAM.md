@@ -50,6 +50,8 @@ pam_namespace(sshd:session): Protect mount of /var/tmp/tmp-inst over itself
 pam_namespace(sshd:session): namespace setup ok for pid 2676
 ```
 
+From [6.22. pam_namespace](http://www.linux-pam.org/Linux-PAM-html/sag-pam_namespace.html): "as the last line for session group"
+
 ## /usr/share/pam-configs
 
 ### tally2
