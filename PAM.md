@@ -72,6 +72,14 @@ Last failed login: Thu Jan 11 00:14:32 EET 2018 from 1.2.3.4 on ssh:notty
 There was 1 failed login attempt since the last successful login.
 ```
 
+By adding ```lastlog``` to ```common-session``` PAM sessions from ```cron``` also get logged. Not entirely sure whether that's good or bad.
+
+```
+root             cron                      Sat Jan 13 12:17:01 +0200 2018
+daemon           cron                      Sat Jan 13 11:43:01 +0200 2018
+bin              cron                      Sat Jan 13 11:43:01 +0200 2018
+```
+
 TODO
 ----
 
