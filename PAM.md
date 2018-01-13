@@ -95,3 +95,4 @@ TODO
 * <https://www.debian.org/doc/manuals/debian-reference/ch04.en.html>
 * <http://linux-pam.org/Linux-PAM-html/Linux-PAM_SAG.html>
 * <https://wiki.ubuntu.com/PAMConfigFrameworkSpec>
+* <https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=583492>
