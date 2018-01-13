@@ -52,6 +52,8 @@ pam_namespace(sshd:session): namespace setup ok for pid 2676
 
 From [6.22. pam_namespace](http://www.linux-pam.org/Linux-PAM-html/sag-pam_namespace.html): "as the last line for session group"
 
+```pam_namespace``` breaks SSH X11 forwarding, because ```/tmp/.X11-unix/X*``` does not exist for regular users. See [Red Hat Bugzilla – Bug 598671](https://bugzilla.redhat.com/show_bug.cgi?id=598671).
+
 ## /usr/share/pam-configs
 
 ### tally2
