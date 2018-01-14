@@ -24,3 +24,4 @@ Packages
 * unattended-upgrades
 * tiger
   * diffutils
+* apt-transport-https
