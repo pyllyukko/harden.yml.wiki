@@ -25,3 +25,4 @@ Packages
 * tiger
   * diffutils
 * apt-transport-https
+* apt-transport-tor
