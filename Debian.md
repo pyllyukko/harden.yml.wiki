@@ -7,7 +7,9 @@ Packages
 * debsecan
   * And run ```dpkg-reconfigure debsecan```
 * sysstat
-* libpam-passwdqc
+* PAM:
+  * libpam-passwdqc
+  * libpam-tmpdir
 * apparmor
   * apparmor-profiles
   * apparmor-utils
