@@ -46,6 +46,7 @@ Links
 -----
 
 * <https://wiki.debian.org/Hardening#Environment_variables>
+* [Determining Programs to Immunize](https://www.novell.com/documentation/apparmor/apparmor201_sp10_admin/data/bx5bkfq.html)
 
 Signing
 -------
