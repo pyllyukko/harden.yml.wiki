@@ -48,6 +48,20 @@ Links
 * <https://wiki.debian.org/Hardening#Environment_variables>
 * [Determining Programs to Immunize](https://www.novell.com/documentation/apparmor/apparmor201_sp10_admin/data/bx5bkfq.html)
 
+[Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
+
+> A Secure ELF binary should have the following mitigations applied:
+> 
+> * RELRO                 gcc -Wl,-z,relro,-z,now
+> * SCOP                  gcc -Wl,-z,code-separation
+> * PIE (Full ASLR)       gcc -fPIC -pie
+> * Stack Canaries        gcc -fstack-protector
+> * PaX mprotect(2)       paxctl -M
+> 
+> Do not forget that statically linked executables do not officially support
+> PIE or RELRO, but have had some solutions proposed in the paper "ASLR and
+> RELRO protection for statically linked executables"
+
 Signing
 -------
 
