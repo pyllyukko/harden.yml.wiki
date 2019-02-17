@@ -19,6 +19,7 @@ What should it do? Just some ideas...
 * Disallow ICMP timestamp requests & responses
 * Some rate limiting?
 * Drop INVALID packets
+* IPv6
 
 Services
 --------
