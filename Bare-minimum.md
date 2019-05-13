@@ -50,6 +50,11 @@ User accounts
 * Improve password hashing & rounds
 * Enable password complexity checking through passwdqc or cracklib when the distro is using PAM
 
+Hardware/modules
+----------------
+
+Disable stuff with `/etc/modprobe.d/`.
+
 File system
 -----------
 
