@@ -37,7 +37,10 @@ As you can see, they're pretty much identical, so it's probably a good starting 
 Here is something else that we might be interested in:
 
 * Log file tampering
-* Access of private keys (e.g. ~/.gnupg/secring.gpg)
+* Access of private keys
+  * `~/.gnupg/secring.gpg`
+  * `/etc/ssl/private/`
+  * `~/.gnupg/private-keys-v1.d/`
 * Programs executed from /tmp and other world-writable places
 * Screen locking
 * Firewall changes
@@ -51,6 +54,14 @@ Here is something else that we might be interested in:
 * dup2
 * ```authorized_keys``` modifications
 * failed chdirs?
+
+#### Private keys
+
+It would be good to whitelist e.g. `gpg-agent` and other software that naturally access those keys.
+
+```
+-w /your-file -p rwxa -k mykey
+```
 
 #### tmp execs
 
