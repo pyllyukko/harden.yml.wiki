@@ -41,6 +41,7 @@ Here is something else that we might be interested in:
   * `~/.gnupg/secring.gpg`
   * `/etc/ssl/private/`
   * `~/.gnupg/private-keys-v1.d/`
+  * `/etc/letsencrypt/keys/`
 * Programs executed from /tmp and other world-writable places
 * Screen locking
 * Firewall changes
