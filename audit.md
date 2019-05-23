@@ -2,6 +2,7 @@ auditd
 ======
 
 * Promiscuous
+* [Understanding Audit Log Files](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/security_guide/sec-understanding_audit_log_files)
 
 Rules
 -----
