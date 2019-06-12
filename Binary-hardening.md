@@ -6,12 +6,13 @@ The following technologies should be considered:
 * [PIE](https://en.wikipedia.org/wiki/Position-independent_code#Position-independent_executables)
 * [Stack canaries](https://en.wikipedia.org/wiki/Buffer_overflow_protection#GNU_Compiler_Collection_.28GCC.29)
   * `-fstack-protector` < `-fstack-protector-strong` < `-fstack-protector-all`
+  * `--param=ssp-buffer-size=4`
 * [-D\_FORTIFY\_SOURCE=2](https://gcc.gnu.org/ml/gcc-patches/2004-09/msg02055.html)
 
 This can be achieved by using something like the following in SlackBuilds:
 
 ```
-SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all -D_FORTIFY_SOURCE=2"
+SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all --param=ssp-buffer-size=4 -D_FORTIFY_SOURCE=2"
 ```
 
 Which binaries
