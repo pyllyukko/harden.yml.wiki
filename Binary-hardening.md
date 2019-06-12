@@ -47,6 +47,7 @@ Links
 
 * <https://wiki.debian.org/Hardening#Environment_variables>
 * [Determining Programs to Immunize](https://www.novell.com/documentation/apparmor/apparmor201_sp10_admin/data/bx5bkfq.html)
+* [-fstack-protector-strong](https://outflux.net/blog/archives/2014/01/27/fstack-protector-strong/)
 
 [Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
 
