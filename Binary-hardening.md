@@ -44,6 +44,10 @@ Here's some thoughts about which binaries should/could be hardened:
 * Traffic analyzers (tcpdump, wireshark)
 * Clamav
 
+### TODO
+
+`ldd` all the bins and find the most common libraries to harden.
+
 Links
 -----
 
