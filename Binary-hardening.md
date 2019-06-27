@@ -43,6 +43,7 @@ Here's some thoughts about which binaries should/could be hardened:
 * PDF readers
 * Traffic analyzers (tcpdump, wireshark)
 * Clamav
+* wget/curl
 
 ### TODO
 
