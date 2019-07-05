@@ -44,6 +44,7 @@ Here's some thoughts about which binaries should/could be hardened:
 * Traffic analyzers (tcpdump, wireshark)
 * Clamav
 * wget/curl
+* SUID binaries
 
 ### TODO
 
@@ -55,6 +56,7 @@ Links
 * <https://wiki.debian.org/Hardening#Environment_variables>
 * [Determining Programs to Immunize](https://www.novell.com/documentation/apparmor/apparmor201_sp10_admin/data/bx5bkfq.html)
 * [-fstack-protector-strong](https://outflux.net/blog/archives/2014/01/27/fstack-protector-strong/)
+* [RPATH issue](https://wiki.debian.org/RpathIssue)
 
 [Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
 
