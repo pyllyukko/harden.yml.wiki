@@ -45,6 +45,7 @@ Here's some thoughts about which binaries should/could be hardened:
 * Clamav
 * wget/curl
 * SUID binaries
+* Apache/PHP
 
 ### TODO
 
