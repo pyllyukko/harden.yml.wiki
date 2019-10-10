@@ -1,0 +1,28 @@
+List of places you can configure umask.
+
+## Common
+
+* `/etc/login.defs`
+* `/etc/profile` or `/etc/profile.d/`
+* `/etc/init.d/functions`
+
+## PAM
+
+* [pam_umask](http://linux-pam.org/Linux-PAM-html/sag-pam_umask.html)
+
+## Non-PAM (shadow)
+
+* `/etc/limits`
+
+## BSD
+
+* `/etc/login.conf`
+
+## TODO: verify
+
+* /etc/csh.login
+* /etc/zprofile
+
+## References
+
+* [AUTH-9328](https://cisofy.com/lynis/controls/AUTH-9328/)
