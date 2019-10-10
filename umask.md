@@ -18,6 +18,11 @@ List of places you can configure umask.
 
 * `/etc/login.conf`
 
+## TODO: verify
+
+* /etc/csh.login
+* /etc/zprofile
+
 ## References
 
 * [AUTH-9328](https://cisofy.com/lynis/controls/AUTH-9328/)
