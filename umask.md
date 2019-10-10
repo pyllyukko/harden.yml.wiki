@@ -14,6 +14,10 @@ List of places you can configure umask.
 
 * `/etc/limits`
 
+## BSD
+
+* `/etc/login.conf`
+
 ## References
 
 * [AUTH-9328](https://cisofy.com/lynis/controls/AUTH-9328/)
