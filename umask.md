@@ -18,6 +18,10 @@ List of places you can configure umask.
 
 * `/etc/login.conf`
 
+## CentOS
+
+`/etc/bashrc`
+
 ## TODO: verify
 
 * /etc/csh.login
