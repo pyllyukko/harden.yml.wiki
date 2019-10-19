@@ -60,6 +60,7 @@ Links
 * [-fstack-protector-strong](https://outflux.net/blog/archives/2014/01/27/fstack-protector-strong/)
 * <https://security.stackexchange.com/questions/161799/why-does-checksec-sh-highlight-rpath-and-runpath-as-security-issues/165762#165762>:
   * [RPATH issue](https://wiki.debian.org/RpathIssue)
+* [Using the GNU Compiler Collection (GCC): Code Gen Options](https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html#Code-Gen-Options)
 
 [Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
 
