@@ -5,6 +5,7 @@ List of places you can configure umask.
 * `/etc/login.defs`
 * `/etc/profile` or `/etc/profile.d/`
 * `/etc/init.d/functions`
+* `sudoers`
 
 ## PAM
 
