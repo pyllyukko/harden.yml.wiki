@@ -79,6 +79,12 @@ The ```auth``` part needs to be at the top of the primary block, as if ```pam_un
 
 The ```account``` part doesn't seem to be needed, but is added just in case. Adding it to the additional block should be sufficient. As it's function is to deny access in case of failed logins, it is executed if some other module doesn't block the access before. End result is the same -> no access.
 
+```
+ACCOUNT OPTIONS
+    Account phase resets attempts counter if the user is not magic root. This phase can be used optionally for services which don't call
+    pam_setcred(3) correctly or if the reset should be done regardless of the failure of the account phase of other modules.
+```
+
 ## lastlog
 
 By default, ```lastlog``` is only enabled in ```login```. SSH (apparently) updates the log file by itself. This is added, so that logins from display managers will also be in the list and also that SSH would report failed logins:
