@@ -57,6 +57,7 @@ Here is something else that we might be interested in:
 * dup2
 * ```authorized_keys``` modifications
 * failed chdirs?
+* LD preload (can this be done?)
 
 #### Private keys
 
