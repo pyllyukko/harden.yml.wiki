@@ -119,3 +119,4 @@ TODO
 * <http://linux-pam.org/Linux-PAM-html/Linux-PAM_SAG.html>
 * <https://wiki.ubuntu.com/PAMConfigFrameworkSpec>
 * <https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=583492>
+* <https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/4/html/Reference_Guide/s1-pam-sample-simple.html>
