@@ -85,7 +85,7 @@ ACCOUNT OPTIONS
     pam_setcred(3) correctly or if the reset should be done regardless of the failure of the account phase of other modules.
 ```
 
-## lastlog
+### lastlog
 
 By default, ```lastlog``` is only enabled in ```login```. SSH (apparently) updates the log file by itself. This is added, so that logins from display managers will also be in the list and also that SSH would report failed logins:
 
@@ -104,6 +104,12 @@ bin              cron                      Sat Jan 13 11:43:01 +0200 2018
 ```
 
 Not having ```lastlog``` in ```common-session-noninteractive``` stops ```sudo``` lastlogging also.
+
+### uid_ge_1000
+
+This configuration prohibits authentication (& account) of system users. In `auth` it is set as `requisite` so that system users don't even get to `pam_unix`. It could be also as `required`, but it doesn't seem to provide any additional benefit. It would be nice to continue to `pam_unix` and see the situation where system user password authentication would succeed (shouldn't happen, and would be an anomaly), but at least `login` & `sshd` doesn't seem to log that when `pam_unix` comes after `pam_succeed_if`.
+
+In addition to `auth` this also needs to exist in `account` if the system user is authenticating through `sshd` with SSH keys, krb5 etc., as in that case PAM `auth` is not processed by `sshd`.
 
 TODO
 ----
