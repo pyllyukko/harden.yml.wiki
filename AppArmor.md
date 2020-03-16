@@ -19,6 +19,8 @@ Sep 10 22:24:34 debian8 dhclient: exiting.
 
 Switch back to complain: ```aa-complain /etc/apparmor.d/sbin.dhclient```
 
+16.3.2020: Still applies with Debian 10.
+
 sshd
 ----
 
@@ -40,6 +42,8 @@ man: can't open the manpath configuration file /etc/manpath.config
 ```
 
 Complain: ```aa-complain /etc/apparmor.d/usr.bin.man```
+
+16.3.2020: Still applies with Debian 10.
 
 logrotate
 ---------
