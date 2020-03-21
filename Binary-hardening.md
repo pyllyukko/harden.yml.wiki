@@ -83,4 +83,5 @@ Signing binaries with either ```elfsign``` or ```bsign```? Apparently ```bsign``
 
 ## Look into
 
-<https://github.com/struct/mms>: ```ld -z now```
+* <https://github.com/struct/mms>: ```ld -z now```
+* [-static-pie](https://gcc.gnu.org/onlinedocs/gcc-9.3.0/gcc/Link-Options.html#Link-Options)
