@@ -29,6 +29,7 @@ Here's some thoughts about which binaries should/could be hardened:
 * Libraries
   * OpenSSL
   * GnuTLS
+  * gpgme
 * gpg
 * git
 * coreutils
