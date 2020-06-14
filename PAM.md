@@ -71,6 +71,12 @@ password        [success=1 default=ignore]      pam_ldap.so minimum_uid=1000 try
 
 So that means ```pwhistory``` is in use with the LDAP module. It would be better to use the ```remember``` option with ```pam_unix```, as then it would apply only to local accounts.
 
+## pam_krb5
+
+<https://www.eyrie.org/~eagle/software/pam-krb5/>
+
+If `pam_krb5` comes after `pam_unix` (and others) you will want to use `use_first_pass` (instead of `try_first_pass`) or the `pam_krb5` will prompt for the password again.
+
 ## /usr/share/pam-configs
 
 ### tally2
