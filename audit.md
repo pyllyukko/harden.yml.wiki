@@ -88,6 +88,17 @@ type=EXECVE msg=audit(1453208093.787:13): argc=1 a0="/tmp/VMylO"
 type=SYSCALL msg=audit(1453208093.787:13): arch=c000003e syscall=59 per=400000 success=yes exit=0 a0=16874a8 a1=16874d0 a2=1687608 a3=0 items=1 ppid=4053 pid=4059 auid=1000 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=pts1 ses=4 comm="VMylO" exe="/tmp/VMylO" key="exec"
 ```
 
+Message types
+-------------
+
+### AUDIT_CRYPTO_SESSION
+
+`exe` can be `/usr/sbin/sshd` for instance. Logs stuff like:
+
+```
+cipher=aes256-ctr ksize=256 mac=hmac-sha2-256 pfs=ecdh-sha2-nistp521
+```
+
 Notes
 -----
 
