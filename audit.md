@@ -47,6 +47,7 @@ Here is something else that we might be interested in:
 * Programs executed from /tmp and other world-writable places
 * Screen locking
 * Firewall changes
+  * [AUDIT_NETFILTER_CFG](https://github.com/linux-audit/audit-documentation/blob/main/specs/messages/message-dictionary.csv#L93)
 * Suspend / hibernate
 * WWW server executing random stuff
 * Listening sockets
@@ -58,6 +59,7 @@ Here is something else that we might be interested in:
 * ```authorized_keys``` modifications
 * failed chdirs?
 * LD preload (can this be done?)
+* When security controls are being modified
 
 #### Private keys
 
@@ -95,3 +97,4 @@ References
 ----------
 
 * <https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security_Guide/chap-system_auditing.html>
+* <https://github.com/linux-audit/audit-documentation/wiki>
