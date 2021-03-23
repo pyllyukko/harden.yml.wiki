@@ -109,3 +109,4 @@ References
 
 * <https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security_Guide/chap-system_auditing.html>
 * <https://github.com/linux-audit/audit-documentation/wiki>
+* <https://github.com/Neo23x0/auditd>
