@@ -48,6 +48,10 @@ Here is something else that we might be interested in:
 * Screen locking
 * Firewall changes
   * [AUDIT_NETFILTER_CFG](https://github.com/linux-audit/audit-documentation/blob/main/specs/messages/message-dictionary.csv#L93)
+  * `iptables`
+  * `ip6tables`
+  * `/bin/firewall-cmd`
+  * `/etc/iptables/`
 * Suspend / hibernate
 * WWW server executing random stuff
 * Listening sockets
