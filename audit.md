@@ -103,6 +103,10 @@ Message types
 cipher=aes256-ctr ksize=256 mac=hmac-sha2-256 pfs=ecdh-sha2-nistp521
 ```
 
+### AUDIT_CRYPTO_SESSION
+
+Disabled in [Best Practice Auditd Configuration](https://github.com/Neo23x0/auditd/blob/90d0f24939e4acbc46452143f7d0cc6e2a0a5bfa/audit.rules#L83-L84).
+
 Notes
 -----
 
