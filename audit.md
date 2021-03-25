@@ -68,6 +68,8 @@ Here is something else that we might be interested in:
 * failed chdirs?
 * LD preload (can this be done?)
 * When security controls are being modified
+  * `/etc/security/`
+  * `/etc/pam.d/`
 
 #### Private keys
 
