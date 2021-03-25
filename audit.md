@@ -61,7 +61,10 @@ Here is something else that we might be interested in:
 * setresuid?
 * ptrace (`42-injection.rules`)
 * dup2
-* ```authorized_keys``` modifications
+* PKI:
+  * ```authorized_keys``` modifications
+  * APT key modifications
+  * Trusted CA mods
 * failed chdirs?
 * LD preload (can this be done?)
 * When security controls are being modified
