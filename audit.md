@@ -52,6 +52,7 @@ Here is something else that we might be interested in:
   * `ip6tables`
   * `/bin/firewall-cmd`
   * `/etc/iptables/`
+  * [UFW](https://en.wikipedia.org/wiki/Uncomplicated_Firewall)
 * Suspend / hibernate
 * WWW server executing random stuff
 * Listening sockets
