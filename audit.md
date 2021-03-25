@@ -59,7 +59,7 @@ Here is something else that we might be interested in:
 * All file changes under web root
 * When root executes file that is owned by someone else
 * setresuid?
-* ptrace
+* ptrace (`42-injection.rules`)
 * dup2
 * ```authorized_keys``` modifications
 * failed chdirs?
