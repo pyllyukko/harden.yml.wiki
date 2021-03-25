@@ -100,7 +100,7 @@ type=SYSCALL msg=audit(1453208093.787:13): arch=c000003e syscall=59 per=400000 s
 
 #### 32bit-abi
 
-[THOR Lite](https://www.nextron-systems.com/thor-lite/) will create a whole bunch of these events:
+[THOR Lite](https://www.nextron-systems.com/thor-lite/) `thor-lite-util` will create a whole bunch of these events:
 
 ```
 ## If you are on a 64 bit platform, everything _should_ be running
