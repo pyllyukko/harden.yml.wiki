@@ -44,7 +44,7 @@ Here is something else that we might be interested in:
   * `/etc/ssl/private/`
   * `~/.gnupg/private-keys-v1.d/`
   * `/etc/letsencrypt/keys/`
-* Programs executed from /tmp and other world-writable places
+* Programs executed from `/tmp` and other world-writable places
 * Screen locking
 * Firewall changes
   * [AUDIT_NETFILTER_CFG](https://github.com/linux-audit/audit-documentation/blob/main/specs/messages/message-dictionary.csv#L93)
