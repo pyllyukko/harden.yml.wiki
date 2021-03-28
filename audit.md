@@ -141,6 +141,13 @@ Notes
 
 * pam_loginuid.so enables the login auditing (```type=USER_LOGIN```)
 
+Searching the logs
+------------------
+
+### Fields
+
+`exe` is the executable and with interpreted languages it could be `/usr/bin/python2.7` while `comm` is the actual command invoked (e.g. `semanage`).
+
 References
 ----------
 
