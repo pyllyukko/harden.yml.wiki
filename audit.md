@@ -124,6 +124,9 @@ Number of crypto events: 2466043
 Message types
 -------------
 
+* <https://github.com/linux-audit/audit-documentation/blob/main/specs/messages/message-dictionary.csv>
+* [libaudit.h](https://github.com/linux-audit/audit-userspace/blob/master/lib/libaudit.h)
+
 ### CRYPTO_SESSION
 
 `exe` can be `/usr/sbin/sshd` for instance. Logs stuff like:
@@ -147,6 +150,8 @@ Searching the logs
 ### Fields
 
 `exe` is the executable and with interpreted languages it could be `/usr/bin/python2.7` while `comm` is the actual command invoked (e.g. `semanage`).
+
+At least `USER_CMD` message type has `cmd`, which is hex encoded.
 
 References
 ----------
