@@ -70,3 +70,4 @@ System
 * Disable core dumps
 * Create legal banners if needed
 * Consider log retention time
+* Enable [YAMA](https://www.kernel.org/doc/Documentation/security/Yama.txt)
