@@ -130,6 +130,7 @@ Message types
 * <https://github.com/linux-audit/audit-documentation/blob/main/specs/messages/message-dictionary.csv>
 * [libaudit.h](https://github.com/linux-audit/audit-userspace/blob/master/lib/libaudit.h)
 * See page 47 onwards from <https://github.com/linux-audit/audit-documentation/blob/master/presentations/2011-rh_summit/audit_ids_2011.pdf>
+* See page 8 in `audit-ids.pdf` for PAM examples
 
 ### CRYPTO_SESSION
 
