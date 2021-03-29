@@ -56,6 +56,7 @@ Here is something else that we might be interested in:
 * Suspend / hibernate
 * WWW server executing random stuff
 * Listening sockets
+  * [71-networking.rules](https://github.com/linux-audit/audit-userspace/blob/master/rules/71-networking.rules)
 * All file changes under web root
 * When root executes file that is owned by someone else
 * setresuid?
@@ -139,11 +140,6 @@ cipher=aes256-ctr ksize=256 mac=hmac-sha2-256 pfs=ecdh-sha2-nistp521
 
 Disabled in [Best Practice Auditd Configuration](https://github.com/Neo23x0/auditd/blob/90d0f24939e4acbc46452143f7d0cc6e2a0a5bfa/audit.rules#L83-L84).
 
-Notes
------
-
-* pam_loginuid.so enables the login auditing (```type=USER_LOGIN```)
-
 Searching the logs
 ------------------
 
@@ -152,6 +148,11 @@ Searching the logs
 `exe` is the executable and with interpreted languages it could be `/usr/bin/python2.7` while `comm` is the actual command invoked (e.g. `semanage`).
 
 At least `USER_CMD` message type has `cmd`, which is hex encoded.
+
+Notes
+-----
+
+* pam_loginuid.so enables the login auditing (```type=USER_LOGIN```)
 
 References
 ----------
