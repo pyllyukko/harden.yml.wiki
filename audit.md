@@ -73,6 +73,7 @@ Here is something else that we might be interested in:
   * `/etc/pam.d/`
 * Daemon users executing anything else than the specific daemon and the bins that it might call
 * `wget` & `curl`? (See `susp_activity` in <https://github.com/Neo23x0/auditd/blob/master/audit.rules>)
+* Changes to network interfaces
 
 #### Private keys
 
