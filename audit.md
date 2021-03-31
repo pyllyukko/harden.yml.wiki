@@ -167,6 +167,12 @@ At least `USER_CMD` message type has `cmd`, which is hex encoded.
 > Assuming direct root login is disabled since root is a shared account, then
 > any event with uid ==0 and session != -1 has to be under sudo/su.
 
+#### grantors
+
+> The grantors part comes from pam. It is used to describe what in the pam
+> stack allowed the access. Sshd should use "pubkey_auth" somewhere in the
+> event if it granted the access.
+
 Notes
 -----
 
