@@ -56,6 +56,7 @@ Here is something else that we might be interested in:
   * <https://listman.redhat.com/archives/linux-audit/2020-December/msg00014.html>
 * Suspend / hibernate
 * WWW server executing random stuff
+  * <https://listman.redhat.com/archives/linux-audit/2020-July/msg00195.html>
 * Listening sockets
   * [71-networking.rules](https://github.com/linux-audit/audit-userspace/blob/master/rules/71-networking.rules)
 * All file changes under web root
