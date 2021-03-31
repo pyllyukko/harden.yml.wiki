@@ -161,6 +161,14 @@ Notes
 
 * pam_loginuid.so enables the login auditing (```type=USER_LOGIN```)
 
+From <https://listman.redhat.com/archives/linux-audit/2021-January/msg00039.html>:
+
+> It appears that all rules have been standardized around the syscall method 
+> except for the nispom and stig rules which are no longer preferred. I suppose 
+> at some point I should just drop nispom since no one has asked about meeting 
+> it in 12 or 13 years. At this point, the ospp rules are the recommended rule 
+> set.
+
 References
 ----------
 
