@@ -132,6 +132,7 @@ Message types
 * See page 47 onwards from <https://github.com/linux-audit/audit-documentation/blob/master/presentations/2011-rh_summit/audit_ids_2011.pdf>
 * See page 8 in `audit-ids.pdf` for PAM examples
 * Apparently [pam_faillock](https://github.com/linux-pam/linux-pam/blob/master/modules/pam_faillock/pam_faillock.c) uses `AUDIT_RESP_ACCT_LOCK`, `AUDIT_ANOM_LOGIN_FAILURES` & `AUDIT_RESP_ACCT_UNLOCK_TIMED`
+* [pam_limits](https://github.com/linux-pam/linux-pam/blob/master/modules/pam_limits/pam_limits.c) uses `AUDIT_ANOM_LOGIN_SESSIONS`
 
 ### CRYPTO_SESSION
 
