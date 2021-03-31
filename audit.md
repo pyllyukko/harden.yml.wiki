@@ -164,6 +164,9 @@ At least `USER_CMD` message type has `cmd`, which is hex encoded.
 > means it is a daemon. And if you only want commands run by people, then you
 > want -F auid>=1000 -F auid!=-1.
 
+> Assuming direct root login is disabled since root is a shared account, then
+> any event with uid ==0 and session != -1 has to be under sudo/su.
+
 Notes
 -----
 
