@@ -158,6 +158,12 @@ Searching the logs
 
 At least `USER_CMD` message type has `cmd`, which is hex encoded.
 
+#### auid
+
+> there is a loose correlation with auid or sessionid being -1. That
+> means it is a daemon. And if you only want commands run by people, then you
+> want -F auid>=1000 -F auid!=-1.
+
 Notes
 -----
 
