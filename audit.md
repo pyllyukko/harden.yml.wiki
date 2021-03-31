@@ -53,6 +53,7 @@ Here is something else that we might be interested in:
   * `/bin/firewall-cmd`
   * `/etc/iptables/`
   * [UFW](https://en.wikipedia.org/wiki/Uncomplicated_Firewall)
+  * <https://listman.redhat.com/archives/linux-audit/2020-December/msg00014.html>
 * Suspend / hibernate
 * WWW server executing random stuff
 * Listening sockets
