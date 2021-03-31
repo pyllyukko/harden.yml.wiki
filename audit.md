@@ -170,6 +170,29 @@ From <https://listman.redhat.com/archives/linux-audit/2021-January/msg00039.html
 > it in 12 or 13 years. At this point, the ospp rules are the recommended rule 
 > set.
 
+From <https://listman.redhat.com/archives/linux-audit/2020-September/msg00006.html>:
+
+> The rules that I would recommend are the OSPP rules. They form the basis of
+> the STIG auditing requirements. And I believe CIS's guidance would have
+> similar rules. That means you would copy the following files (you can also get
+> these from github if they are not on your system):
+> 
+> 10-base-config.rules
+> 11-loginuid.rules
+> 30-ospp-v42-1-create-failed.rules
+> 30-ospp-v42-2-modify-failed.rules
+> 30-ospp-v42-3-access-failed.rules
+> 30-ospp-v42-4-delete-failed.rules
+> 30-ospp-v42-5-perm-change-failed.rules
+> 30-ospp-v42-6-owner-change-failed.rules
+> 43-module-load.rules
+> 
+> The above is designed tro detect violations of the security policy. Meaning
+> someone trying to access something they do not have permissions for. If you
+> also need to audit successful events, then copy the corresponging success
+> rules. However, when you capture all success events, then system update will
+> be a high volume of events.
+
 References
 ----------
 
