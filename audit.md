@@ -167,6 +167,13 @@ At least `USER_CMD` message type has `cmd`, which is hex encoded.
 > Assuming direct root login is disabled since root is a shared account, then
 > any event with uid ==0 and session != -1 has to be under sudo/su.
 
+#### session id
+
+> Normally, the security rules are intended to be about what people do rather
+> than daemons. The difference between people and daemons is people have an auid
+> >= 500 and a daemon has an auid of -1. People have a session id > 0 and
+> daemons have -1.
+
 #### grantors
 
 > The grantors part comes from pam. It is used to describe what in the pam
