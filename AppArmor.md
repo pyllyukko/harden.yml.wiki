@@ -35,6 +35,7 @@ Sep 10 22:27:43 debian8 sshd[2440]: fatal: Access denied for user XYZ by PAM acc
 ```
 
 ```
+AVC apparmor="DENIED" operation="capable" profile="/usr/sbin/sshd" pid=4970 comm="sshd" capability=21  capname="sys_admin"
 ```
 
 Complain: ```aa-complain /etc/apparmor.d/usr.sbin.sshd```
