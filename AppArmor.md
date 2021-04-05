@@ -34,6 +34,9 @@ Sep 10 22:27:43 debian8 sshd[2440]: PAM audit_log_acct_message() failed: Operati
 Sep 10 22:27:43 debian8 sshd[2440]: fatal: Access denied for user XYZ by PAM account configuration [preauth]
 ```
 
+```
+```
+
 Complain: ```aa-complain /etc/apparmor.d/usr.sbin.sshd```
 
 man
