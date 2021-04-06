@@ -149,6 +149,18 @@ cipher=aes256-ctr ksize=256 mac=hmac-sha2-256 pfs=ecdh-sha2-nistp521
 
 Disabled in [Best Practice Auditd Configuration](https://github.com/Neo23x0/auditd/blob/90d0f24939e4acbc46452143f7d0cc6e2a0a5bfa/audit.rules#L83-L84).
 
+### MAC_STATUS
+
+After running `setenforce 0`:
+
+```
+----
+time->Tue Apr  6 06:48:48 2021
+type=PROCTITLE msg=audit(1617691728.802:20322): proctitle=736574656E666F7263650030
+type=SYSCALL msg=audit(1617691728.802:20322): arch=c000003e syscall=1 success=yes exit=1 a0=3 a1=7fffeaccf2e0 a2=1 a3=7fffeacced60 items=0 ppid=5274 pid=12216 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4 comm="setenforce" exe="/usr/sbin/setenforce" subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 key=(null)
+type=MAC_STATUS msg=audit(1617691728.802:20322): enforcing=0 old_enforcing=1 auid=1000 ses=4
+```
+
 Searching the logs
 ------------------
 
