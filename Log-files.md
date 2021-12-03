@@ -1,5 +1,5 @@
 Log files in Slackware Linux
-============================
+----------------------------
 
 | Path									| Program										| Configuration											| Rotation											|
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -8,10 +8,10 @@ Log files in Slackware Linux
 | `/var/log/boot`							| bootlogd										|												|												|
 | `/var/log/sbopkg/sbopkg-build-log`					| [sbopkg](https://sbopkg.org/)								|												|												|
 | `/var/log/httpd/*`							| httpd											|												| `/etc/logrotate.d/httpd`									|
-| `/var/log/sulog`							| su											| `/etc/login.defs`:`SULOG_FILE`								|												|
-| `/var/log/clamav/clamd.log`						| [ClamAV](http://www.clamav.net/)							| `/etc/clamd.conf`:`LogFile`									| [clamav.logrotate](https://slackbuilds.org/slackbuilds/14.2/system/clamav/logrotate.clamav)	|
+| `/var/log/sulog`							| su											| `login.defs`:`SULOG_FILE`									|												|
+| `/var/log/clamav/clamd.log`						| [ClamAV](http://www.clamav.net/)							| [clamd.conf](https://docs.clamav.net/manual/Usage/Configuration.html#clamdconf):`LogFile`	| [clamav.logrotate](https://slackbuilds.org/slackbuilds/14.2/system/clamav/logrotate.clamav)	|
 | `/var/log/clamav/freshclam.log`					| [ClamAV](http://www.clamav.net/)							| [rc.clamav](https://slackbuilds.org/slackbuilds/14.2/system/clamav/rc.clamav)			| [clamav.logrotate](https://slackbuilds.org/slackbuilds/14.2/system/clamav/logrotate.clamav)	|
-| `/var/log/sudo.log`							| [sudo](http://www.sudo.ws/)								| `/etc/sudoers`:`logfile`									|												|
+| `/var/log/sudo.log`							| [sudo](http://www.sudo.ws/)								| `sudoers`:`logfile`										|												|
 | `/var/log/dmesg`							| `/etc/rc.d/rc.M`									|												|												|
 | `/var/log/apcupsd.events`						| [apcupsd](http://www.apcupsd.org/)							|												| [apcupsd.logrotate](https://slackbuilds.org/slackbuilds/14.2/system/apcupsd/apcupsd.logrotate)|
 | `/var/log/{messages,syslog,debug,secure,cron,maillog,spooler}`	| sysklogd										|												| `/etc/logrotate.d/syslog`									|
@@ -26,12 +26,12 @@ Log files in Slackware Linux
 | `/var/log/lynis{-report.dat,.log}`					| [Lynis](https://cisofy.com/lynis/)							|												|												|
 | `/var/log/tiger/*`							| [Tiger](http://www.nongnu.org/tiger/)							|												|												|
 | `/var/log/pkgtools/`							| pkgtools										|												|												|
-| `/var/log/audit/audit.log`						| [auditd](https://people.redhat.com/sgrubb/audit/)					| `/etc/audit/auditd.conf`:`log_file`								|												|
+| `/var/log/audit/audit.log`						| [auditd](https://people.redhat.com/sgrubb/audit/)					| `auditd.conf`:`log_file`									|												|
 | `/var/log/cups/`							| [Cups](https://www.cups.org/)								|												|												|
 | `/var/log/ConsoleKit/`						| [ConsoleKit](https://wiki.freedesktop.org/www/Software/ConsoleKit/)			|												|												|
 | `/var/log/sa/*`							| System accounting									|												|												|
 | `/var/log/{usr,sav}acct`						| Process accounting									|												|												|
-| `/var/log/uucp/*`							| [uucp](ftp://ftp.slackware.com/pub/slackware/slackware64-current/source/n/uucp/)	|											|													|
+| `/var/log/uucp/*`							| [uucp](ftp://ftp.slackware.com/pub/slackware/slackware64-current/source/n/uucp/)	|												|												|
 |									| MIT Kerberos										| `kdc.conf`:[logging](https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf_files/kdc_conf.html#logging) |											|
 | `/var/log/docker.log`							| Docker										| [rc.docker](https://slackbuilds.org/slackbuilds/14.2/system/docker/config/rc.docker):`DOCKER_LOG` |												|
 
