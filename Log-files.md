@@ -11,7 +11,7 @@ Log files in Slackware Linux
 | `/var/log/sulog`							| su											| `login.defs`:`SULOG_FILE`									|												|
 | `/var/log/clamav/clamd.log`						| [ClamAV](http://www.clamav.net/)							| [clamd.conf](https://docs.clamav.net/manual/Usage/Configuration.html#clamdconf):`LogFile`	| [clamav.logrotate](https://slackbuilds.org/slackbuilds/14.2/system/clamav/logrotate.clamav)	|
 | `/var/log/clamav/freshclam.log`					| [ClamAV](http://www.clamav.net/)							| [rc.clamav](https://slackbuilds.org/slackbuilds/14.2/system/clamav/rc.clamav)			| [clamav.logrotate](https://slackbuilds.org/slackbuilds/14.2/system/clamav/logrotate.clamav)	|
-| `/var/log/sudo.log`							| [sudo](http://www.sudo.ws/)								| `sudoers`:`logfile`										|												|
+| `/var/log/sudo.log`							| [sudo](http://www.sudo.ws/)								| [sudoers](https://www.sudo.ws/man/1.9.8/sudoers.man.html):`logfile`				|												|
 | `/var/log/dmesg`							| `/etc/rc.d/rc.M`									|												|												|
 | `/var/log/apcupsd.events`						| [apcupsd](http://www.apcupsd.org/)							|												| [apcupsd.logrotate](https://slackbuilds.org/slackbuilds/14.2/system/apcupsd/apcupsd.logrotate)|
 | `/var/log/{messages,syslog,debug,secure,cron,maillog,spooler}`	| sysklogd										|												| `/etc/logrotate.d/syslog`									|
