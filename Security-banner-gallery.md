@@ -1,0 +1,63 @@
+Because why not :)
+
+<https://linux-audit.com/the-real-purpose-of-login-banners-on-linux/>
+
+system-hardening-10.2.txt
+-------------------------
+
+```
+****************************************************************
+
+ Unauthorized access prohibited; all access and activities not
+ explicitly authorized by the administrator are unauthorized.
+ All activities are monitored and logged.  There is no privacy
+ on this system.  Unauthorized access and activities or any
+ criminal activity will be reported to appropriate authorities.
+
+****************************************************************
+```
+
+/etc/lilo.conf menu-title: "Unauthorized Access Prohibited"
+
+Slackware Linux Benchmark v1.1
+------------------------------
+
+issue:
+
+```
+*************************************************
+NOTICE TO USERS
+This is a private system and is the property of
+[insert company name here]. It is for authorized
+use only. Users (authorized or unauthorized) have
+no explicit or implicit expectation of privacy.
+Any or all uses of this system and all files on
+this system may be intercepted, monitored,
+recorded, copied, audited, inspected, and disclosed
+to authorized site, and law enforcement
+personnel, as well as authorized officials of
+other agencies, both domestic and foreign. By
+using this system, the user consents to such
+interception, monitoring, recording, copying,
+auditing, inspection, and disclosure at the
+discretion of the authorized site.
+Unauthorized or improper use of this system may
+result in administrative disciplinary action and
+civil and criminal penalties. By continuing to use
+this system you indicate your awareness of and
+consent to these terms and conditions of use. DO
+NOT LOGIN if you do not agree to the conditions
+stated in this warning.
+**************************************************
+```
+
+motd:
+
+```
+*************************************************
+NOTICE TO USERS
+Use of this system constitutes consent to security
+monitoring and testing. All activity is logged
+with your host name and IP address.
+*************************************************
+```
