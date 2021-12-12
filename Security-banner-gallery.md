@@ -61,3 +61,16 @@ monitoring and testing. All activity is logged
 with your host name and IP address.
 *************************************************
 ```
+
+Mastering Linux Security and Hardening
+--------------------------------------
+
+<https://www.packtpub.com/product/mastering-linux-security-and-hardening/9781788620307>
+
+motd:
+
+```
+Warning: Authorized Users Only!
+
+All others will be prosecuted.
+```
