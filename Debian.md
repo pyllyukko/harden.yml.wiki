@@ -1,6 +1,3 @@
-Debian specific stuff
-=====================
-
 Packages
 --------
 
