@@ -74,3 +74,18 @@ Warning: Authorized Users Only!
 
 All others will be prosecuted.
 ```
+
+Slackware Administrators Security tool kit (SAStk)
+--------------------------------------------------
+
+```
+*****************************************************
+This system is for the use of authorized users only.
+           All connections are Logged !!
+   Keyboard input will be monitored in the event
+     of a real or suspected security incident.
+
+ Use of this system constitutes understanding and
+    consent to the aforementioned monitoring.
+*****************************************************
+```
