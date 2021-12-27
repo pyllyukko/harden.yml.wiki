@@ -1,7 +1,7 @@
 ## Report summary
 
 ```
-[df] [<=>]bpug mcinHA. .
+[df] [<=>]bpug mcinHAX .
 ```
 
 First column:
@@ -33,5 +33,6 @@ Third column:
 | n         | Linkcount         |
 | H         | Hash (files only) |
 | A         | ACL               |
+| X         | XAttrs            |
 
 For other meanings see `attributes.c`.
