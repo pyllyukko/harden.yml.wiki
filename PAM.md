@@ -1,18 +1,3 @@
-The ```configure_pam()``` function does some PAM hardening in Debian & CentOS systems.
-
-The main goals are:
-
-* Deter brute-force attacks with ```pam_tally2```
-* Enabling ```pam_access```
-  * Also to configure limited accounts that are allowed to login in ```/etc/security/access.conf```
-* Limiting password reuse with the ```remember``` option in ```pam_unix```
-* Disallow use of empty passwords by removing the ```nullok``` option
-  * Yet to be done in CentOS
-* Disallowing the use of ```su``` with ```pam_wheel```
-* Configure a secure default to ```/etc/pam.d/other```
-* Configure password complexity requirement in ```/etc/security/pwquality.conf``` (CentOS)
-* Configure polyinstantiated temp directories with ```pam_namespace```
-
 ## Polyinstation
 
 * [5.11.4. Setting Up Polyinstantiated Directories](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/security-enhanced_linux/polyinstantiated-directories)
@@ -52,15 +37,15 @@ pam_namespace(sshd:session): Protect mount of /var/tmp/tmp-inst over itself
 pam_namespace(sshd:session): namespace setup ok for pid 2676
 ```
 
-From [6.22. pam_namespace](http://www.linux-pam.org/Linux-PAM-html/sag-pam_namespace.html): "as the last line for session group"
+From [6.22. pam\_namespace](http://www.linux-pam.org/Linux-PAM-html/sag-pam_namespace.html): "as the last line for session group"
 
-```pam_namespace``` breaks SSH X11 forwarding, because ```/tmp/.X11-unix/X*``` does not exist for regular users. See [Red Hat Bugzilla – Bug 598671](https://bugzilla.redhat.com/show_bug.cgi?id=598671).
+`pam_namespace` breaks SSH X11 forwarding, because `/tmp/.X11-unix/X*` does not exist for regular users. See [Red Hat Bugzilla – Bug 598671](https://bugzilla.redhat.com/show_bug.cgi?id=598671).
 
 ## pwhistory
 
-```pwhistory``` is a bit problematic in Debian when e.g. ```ldap``` is also used. As the man page says: "In general, it does not make much sense to use this module in conjunction with NIS or LDAP, since the old passwords are stored on the local machine and are not available on another machine for password history checking.".
+`pwhistory` is a bit problematic in Debian when e.g. `ldap` is also used. As the man page says: "In general, it does not make much sense to use this module in conjunction with NIS or LDAP, since the old passwords are stored on the local machine and are not available on another machine for password history checking.".
 
-```pam-auth-update``` will write the following:
+`pam-auth-update` will write the following:
 
 ```
 password        requisite                       pam_passwdqc.so 
@@ -69,9 +54,9 @@ password        [success=2 default=ignore]      pam_unix.so obscure use_authtok 
 password        [success=1 default=ignore]      pam_ldap.so minimum_uid=1000 try_first_pass
 ```
 
-So that means ```pwhistory``` is in use with the LDAP module. It would be better to use the ```remember``` option with ```pam_unix```, as then it would apply only to local accounts.
+So that means `pwhistory` is in use with the LDAP module. It would be better to use the `remember` option with `pam_unix`, as then it would apply only to local accounts.
 
-## pam_krb5
+## pam\_krb5
 
 <https://www.eyrie.org/~eagle/software/pam-krb5/>
 
@@ -81,9 +66,11 @@ If `pam_krb5` comes after `pam_unix` (and others) you will want to use `use_firs
 
 ### tally2
 
-The ```auth``` part needs to be at the top of the primary block, as if ```pam_unix``` fails, it calls ```requisite pam_deny``` and the execution of the stack stops and the failed attempt doesn't get counted. The priority is set to ```257```, so it would be just above ```pam_unix``` and others.
+TODO: DEPRECATED
 
-The ```account``` part doesn't seem to be needed, but is added just in case. Adding it to the additional block should be sufficient. As it's function is to deny access in case of failed logins, it is executed if some other module doesn't block the access before. End result is the same -> no access.
+The `auth` part needs to be at the top of the primary block, as if `pam_unix` fails, it calls `requisite pam_deny` and the execution of the stack stops and the failed attempt doesn't get counted. The priority is set to `257`, so it would be just above `pam_unix` and others.
+
+The `account` part doesn't seem to be needed, but is added just in case. Adding it to the additional block should be sufficient. As it's function is to deny access in case of failed logins, it is executed if some other module doesn't block the access before. End result is the same -> no access.
 
 ```
 ACCOUNT OPTIONS
@@ -93,7 +80,7 @@ ACCOUNT OPTIONS
 
 ### lastlog
 
-By default, ```lastlog``` is only enabled in ```login```. SSH (apparently) updates the log file by itself. This is added, so that logins from display managers will also be in the list and also that SSH would report failed logins:
+By default, `lastlog` is only enabled in `login`. SSH (apparently) updates the log file by itself. This is added, so that logins from display managers will also be in the list and also that SSH would report failed logins:
 
 ```
 Last login: Thu Jan 11 00:14:21 EET 2018 from 1.2.3.4 on pts/2
@@ -101,7 +88,7 @@ Last failed login: Thu Jan 11 00:14:32 EET 2018 from 1.2.3.4 on ssh:notty
 There was 1 failed login attempt since the last successful login.
 ```
 
-If ```lastlog``` is added to ```common-session-noninteractive```, PAM sessions from ```cron``` also get logged.
+If `lastlog` is added to `common-session-noninteractive`, PAM sessions from `cron` also get logged.
 
 ```
 root             cron                      Sat Jan 13 12:17:01 +0200 2018
@@ -109,9 +96,9 @@ daemon           cron                      Sat Jan 13 11:43:01 +0200 2018
 bin              cron                      Sat Jan 13 11:43:01 +0200 2018
 ```
 
-Not having ```lastlog``` in ```common-session-noninteractive``` stops ```sudo``` lastlogging also.
+Not having `lastlog` in `common-session-noninteractive` stops `sudo` lastlogging also.
 
-### uid_ge_1000
+### uid\_ge\_1000
 
 This configuration prohibits authentication (& account) of system users. In `auth` it is set as `requisite` so that system users don't even get to `pam_unix`. It could be also as `required`, but it doesn't seem to provide any additional benefit. It would be nice to continue to `pam_unix` and see the situation where system user password authentication would succeed (shouldn't happen, and would be an anomaly), but `pam_unix` doesn't log that until `session` (`pam_unix(sshd:session): session opened for user ...`).
 
@@ -120,10 +107,10 @@ In addition to `auth` this also needs to exist in `account` if the system user i
 TODO
 ----
 
-* ```libpam-google-authenticator```
-* ```/etc/pam.d/su``` could be just ```pam_rootok``` & ```pam_deny```?
+* `libpam-google-authenticator`
+* `/etc/pam.d/su` could be just `pam_rootok` & `pam_deny`?
 * ~~Enable ```lastlog```ging from display managers~~
-* ```libpam-cap```
+* `libpam-cap`
 
 ## Docs
 
