@@ -98,6 +98,18 @@ bin              cron                      Sat Jan 13 11:43:01 +0200 2018
 
 Not having `lastlog` in `common-session-noninteractive` stops `sudo` lastlogging also.
 
+#### btmp
+
+When `pam_lastlog` displays failed logins it reads the [btmp](https://en.wikipedia.org/wiki/Utmp#utmp,_wtmp_and_btmp) file. Unfortunately it's up to the authenticating software to log failed logins to `btmp` and not all programs do this. Here is incomplete table about which programs log these and which don't:
+
+| Program         | Logs to btmp                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------- |
+| sudo            | No                                                                                                                  |
+| OpenSSH         | Yes                                                                                                                 |
+| login           | [Yes](https://github.com/shadow-maint/shadow/blob/e101219ad71de11da3fdd1b3ec2620fd1a97b92c/src/login.c#L1042-L1058) |
+| su (shadow)     | No?                                                                                                                 |
+| su (util-linux) | Yes (`log_btmp()`)                                                                                                  |
+
 ### uid\_ge\_1000
 
 This configuration prohibits authentication (& account) of system users. In `auth` it is set as `requisite` so that system users don't even get to `pam_unix`. It could be also as `required`, but it doesn't seem to provide any additional benefit. It would be nice to continue to `pam_unix` and see the situation where system user password authentication would succeed (shouldn't happen, and would be an anomaly), but `pam_unix` doesn't log that until `session` (`pam_unix(sshd:session): session opened for user ...`).
