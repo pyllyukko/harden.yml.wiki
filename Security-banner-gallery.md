@@ -1,6 +1,7 @@
 Because why not :)
 
-<https://linux-audit.com/the-real-purpose-of-login-banners-on-linux/>
+* <https://linux-audit.com/the-real-purpose-of-login-banners-on-linux/>
+* <https://www.redhat.com/sysadmin/more-lockdown-controls>
 
 system-hardening-10.2.txt
 -------------------------
