@@ -2,6 +2,7 @@ Because why not :)
 
 * <https://linux-audit.com/the-real-purpose-of-login-banners-on-linux/>
 * <https://www.redhat.com/sysadmin/more-lockdown-controls>
+* [Eight ways to protect SSH access on your system](https://www.redhat.com/sysadmin/eight-ways-secure-ssh): "Warning! Authorized use only. This server is the property of MyCompanyName.com"
 
 system-hardening-10.2.txt
 -------------------------
