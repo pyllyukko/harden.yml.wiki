@@ -120,3 +120,8 @@ conditions stated in this warning.
 
 ****************************************************************************
 ```
+
+CIS Debian Linux 10 Benchmark v1.0.0
+------------------------------------
+
+GDM: "Authorized uses only. All activity may be monitored and reported."
