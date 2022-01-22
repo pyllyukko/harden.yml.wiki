@@ -126,3 +126,19 @@ CIS Debian Linux 10 Benchmark v1.0.0
 ------------------------------------
 
 GDM: "Authorized uses only. All activity may be monitored and reported."
+
+Cisco
+-----
+
+<https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Security/Baseline_Security/securebasebook/appendxA.html>
+
+```
+UNAUTHORIZED ACCESS TO THIS DEVICE IS PROHIBITED
+
+You must have explicit, authorized permission to access or configure this device.
+
+Unauthorized attempts and actions to access or use this system may result in civil and/or 
+criminal penalties.
+
+All activities performed on this device are logged and monitored.
+```
