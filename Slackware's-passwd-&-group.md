@@ -62,19 +62,19 @@ console:x:101:
 8.1 -> 9.0
 ----------
 
-No changes
+No changes.
 
 9.0 -> 9.1
 ----------
 
-passwd:
+### passwd
 
 ```diff
 17a18
 > sshd:x:33:33:sshd:/:
 ```
 
-group:
+### group
 
 ```diff
 18c18,19
@@ -116,7 +116,11 @@ a/etc-5.1-noarch-1.tgz:  Added utmp and shadow to /etc/group.
 9.1 -> 10.0
 -----------
 
-group:
+### passwd
+
+No changes.
+
+### group
 
 ```diff
 16a17,19
@@ -125,7 +129,7 @@ group:
 > cdrom::19:
 ```
 
-ChangeLog:
+### ChangeLog
 
 ```
 Sun Jun 20 02:07:22 PDT 2004
@@ -140,19 +144,23 @@ a/etc-5.1-noarch-8.tgz:  Add to /etc/group: audio(17), video(18), cdrom(19).
 10.0 -> 10.1
 ------------
 
-No changes
+No changes.
 
 10.1 -> 10.2
 ------------
 
-group:
+### passwd
+
+No changes.
+
+### group
 
 ```diff
 30a31
 > scanner::93:
 ```
 
-ChangeLog:
+### ChangeLog
 
 ```
 Fri Jul 29 10:33:59 PDT 2005
@@ -162,12 +170,12 @@ a/etc-5.1-noarch-10.tgz:  Added scanner group.
 10.2 -> 11.0
 ------------
 
-No changes
+No changes.
 
 11.0 -> 12.0
 ------------
 
-passwd:
+### passwd
 
 ```diff
 2,5c2,5
@@ -211,7 +219,7 @@ passwd:
 > nobody:x:99:99:nobody:/:/bin/false
 ```
 
-group:
+### group
 
 ```diff
 11.0 -> 12.0
@@ -223,7 +231,7 @@ group:
 > power:x:84:
 ```
 
-ChangeLog:
+### ChangeLog
 
 ```
 Mon May 28 20:03:53 CDT 2007
@@ -247,7 +255,7 @@ a/etc-11.1-noarch-1.tgz:
 12.0 -> 12.1
 ------------
 
-passwd:
+### passwd
 
 ```diff
 16c16
@@ -256,7 +264,9 @@ passwd:
 > mysql:x:27:27:MySQL:/var/lib/mysql:/bin/false
 ```
 
-group:
+### group
+
+All the group entries now have `:x:`.
 
 ```diff
 1,29c1,30
@@ -340,9 +350,10 @@ group:
 > console:x:101:
 ```
 
-ChangeLog:
+### ChangeLog
 
 ```
+Tue Apr  1 02:41:32 CDT 2008
 a/etc-12.1-noarch-4.tgz:  Give the mysql user a /bin/false "shell".
   Thanks to Noel for the suggestion.
 +--------------------------+
@@ -364,19 +375,19 @@ a/etc-12.1-noarch-1.tgz:  Added "tape" group.
 12.1 -> 12.2
 ------------
 
-No changes
+No changes.
 
 12.2 -> 13.0
 ------------
 
-passwd:
+### passwd
 
 ```diff
 19a20
 > oprofile:x:51:51:oprofile:/:/bin/false
 ```
 
-group:
+### group
 
 ```diff
 16a17
@@ -394,7 +405,7 @@ group:
 > scanner:x:93:root
 ```
 
-ChangeLog:
+### ChangeLog
 
 ```
 Sun Aug 23 02:32:16 CDT 2009
@@ -420,7 +431,11 @@ a/etc-12.34567890-noarch-1.tgz:  Added uid 51 (oprofile), gid 16 (dialout),
 13.0 -> 13.1
 ------------
 
-group:
+### passwd
+
+No changes.
+
+### group
 
 ```diff
 12c12
@@ -453,7 +468,7 @@ group:
 > scanner:x:93:
 ```
 
-ChangeLog:
+### ChangeLog
 
 ```
 Mon Mar  1 22:43:53 UTC 2010
@@ -465,17 +480,17 @@ a/etc-13.013-i486-1.txz:  Rebuilt.
 13.1 -> 13.37
 -------------
 
-No changes
+No changes.
 
 13.37 -> 14.0
 -------------
 
-No changes
+No changes.
 
 14.1 -> 14.2
 ------------
 
-passwd:
+### passwd
 
 ```diff
 19c19
@@ -490,7 +505,7 @@ passwd:
 > polkitd:x:87:87:PolicyKit daemon owner:/var/lib/polkit:/bin/false
 ```
 
-group:
+### group
 
 ```diff
 18c18
@@ -505,7 +520,7 @@ group:
 > polkitd:x:87:
 ```
 
-ChangeLog:
+### ChangeLog
 
 ```
 Wed Jun 22 21:56:53 UTC 2016
