@@ -105,6 +105,12 @@ Fri Jun 13 23:02:35 PDT 2003
 a/etc-5.1-noarch-2.tgz:  Removed 'x' from non-shadowed /etc/group entries.
   Added sshd user to /etc/passwd and sshd group to /etc/group.
   Fixed a bug installing a new /var/run/utmp.
+l/utempter-0.5.2-i486-2.tgz:  Don't include an 'x' if group utmp must be added.
++--------------------------+
+Sun Jun  8 20:53:01 PDT 2003
+a/etc-5.1-noarch-1.tgz:  Added utmp and shadow to /etc/group.
+  /etc/shadow is now readable by group shadow, and /var/run/utmp and
+  /var/log/wtmp are read-writable by group utmp.
 ```
 
 9.1 -> 10.0
