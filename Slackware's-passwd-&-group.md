@@ -237,3 +237,290 @@ Sat Mar 17 19:14:35 CDT 2007
 a/etc-11.1-noarch-1.tgz:
   Added messagebus uid/gid (81).
 ```
+
+12.0 -> 12.1
+------------
+
+passwd:
+
+```diff
+16c16
+< mysql:x:27:27:MySQL:/var/lib/mysql:/bin/bash
+---
+> mysql:x:27:27:MySQL:/var/lib/mysql:/bin/false
+```
+
+group:
+
+```diff
+1,29c1,30
+< root::0:root
+< bin::1:root,bin,daemon
+< daemon::2:root,bin,daemon
+< sys::3:root,bin,adm
+< adm::4:root,adm,daemon
+< tty::5:
+< disk::6:root,adm
+< lp::7:lp
+< mem::8:
+< kmem::9:
+< wheel::10:root
+< floppy::11:root
+< mail::12:mail
+< news::13:news
+< uucp::14:uucp
+< man::15:
+< audio::17:
+< video::18:
+< cdrom::19:
+< games::20:
+< slocate::21:
+< utmp::22:
+< smmsp::25:smmsp
+< mysql::27:
+< rpc::32:
+< sshd::33:sshd
+< gdm::42:
+< shadow::43:
+< ftp::50:
+---
+> root:x:0:root
+> bin:x:1:root,bin
+> daemon:x:2:root,bin,daemon
+> sys:x:3:root,bin,adm
+> adm:x:4:root,adm,daemon
+> tty:x:5:
+> disk:x:6:root,adm
+> lp:x:7:lp
+> mem:x:8:
+> kmem:x:9:
+> wheel:x:10:root
+> floppy:x:11:root
+> mail:x:12:mail
+> news:x:13:news
+> uucp:x:14:uucp
+> man:x:15:
+> audio:x:17:root
+> video:x:18:root
+> cdrom:x:19:root
+> games:x:20:
+> slocate:x:21:
+> utmp:x:22:
+> smmsp:x:25:smmsp
+> tape:x:26:root
+> mysql:x:27:
+> rpc:x:32:
+> sshd:x:33:sshd
+> gdm:x:42:
+> shadow:x:43:
+> ftp:x:50:
+33c34
+< plugdev:x:83:
+---
+> plugdev:x:83:root
+35,40c36,41
+< pop::90:pop
+< scanner::93:
+< nobody::98:nobody
+< nogroup::99:
+< users::100:
+< console::101:
+---
+> pop:x:90:pop
+> scanner:x:93:
+> nobody:x:98:nobody
+> nogroup:x:99:
+> users:x:100:
+> console:x:101:
+```
+
+ChangeLog:
+
+```
+a/etc-12.1-noarch-4.tgz:  Give the mysql user a /bin/false "shell".
+  Thanks to Noel for the suggestion.
++--------------------------+
+Fri Mar 28 23:35:22 CDT 2008
+a/etc-12.1-noarch-3.tgz:  Installed root into the audio, cdrom, video, plugdev,
+  and floppy groups _correctly_.  This was noticed by a lot of people -- sorry
+  for the bogus entries in there before.  I don't know how I managed that.
+  (easily  ;-)
++--------------------------+
+Wed Mar 26 00:21:34 CDT 2008
+a/etc-12.1-noarch-2.tgz:  Add root to the groups audio, cdrom, video, plugdev, 
+  and floppy.  Root already has access to most of these devices, but it doesn't
+  hurt to provide an example for people who edit /etc/groups manually.
++--------------------------+
+Tue Oct 16 14:51:30 CDT 2007
+a/etc-12.1-noarch-1.tgz:  Added "tape" group.
+```
+
+12.1 -> 12.2
+------------
+
+No changes
+
+12.2 -> 13.0
+------------
+
+passwd:
+
+```diff
+19a20
+> oprofile:x:51:51:oprofile:/:/bin/false
+```
+
+group:
+
+```diff
+16a17
+> dialout:x:16:uucp
+30a32
+> oprofile:x:51:
+35c37,38
+< power:x:84:
+---
+> power:x:84:root
+> netdev:x:86:root
+37c40
+< scanner:x:93:
+---
+> scanner:x:93:root
+```
+
+ChangeLog:
+
+```
+Sun Aug 23 02:32:16 CDT 2009
+a/etc-13.0-i486-2.txz:
+  Ensure that groups added through the install script have "root" as
+  members where appropriate.
++--------------------------+
+Tue Aug 11 01:04:25 CDT 2009
+a/etc-13.0-noarch-1.txz:  Upgraded.
+  Added root to power, netdev, and scanner groups in /etc/group.
++--------------------------+
+Mon Apr 20 23:38:45 CDT 2009
+a/etc-12.34567890-noarch-3.tgz:  Added the uucp user to the dialout group.
++--------------------------+
+Tue Mar 24 14:00:54 CDT 2009
+a/etc-12.34567890-noarch-2.tgz:  Fix missing :x: for oprofile in /etc/passwd.
++--------------------------+
+Mon Mar  9 21:25:51 CDT 2009
+a/etc-12.34567890-noarch-1.tgz:  Added uid 51 (oprofile), gid 16 (dialout),
+  gid 51 (oprofile), and gid 86 (netdev).
+```
+
+13.0 -> 13.1
+------------
+
+group:
+
+```diff
+12c12
+< floppy:x:11:root
+---
+> floppy:x:11:
+18,20c18,20
+< audio:x:17:root
+< video:x:18:root
+< cdrom:x:19:root
+---
+> audio:x:17:
+> video:x:18:
+> cdrom:x:19:
+25c25
+< tape:x:26:root
+---
+> tape:x:26:
+36,38c36,38
+< plugdev:x:83:root
+< power:x:84:root
+< netdev:x:86:root
+---
+> plugdev:x:83:
+> power:x:84:
+> netdev:x:86:
+40c40
+< scanner:x:93:root
+---
+> scanner:x:93:
+```
+
+ChangeLog:
+
+```
+Mon Mar  1 22:43:53 UTC 2010
+a/etc-13.013-i486-1.txz:  Rebuilt.
+  Removed root from several groups in /etc/group where the group is only used
+  for root-owned files anyway.  Updated /etc/services.
+```
+
+13.1 -> 13.37
+-------------
+
+No changes
+
+13.37 -> 14.0
+-------------
+
+No changes
+
+14.1 -> 14.2
+------------
+
+passwd:
+
+```diff
+19c19
+< gdm:x:42:42:GDM:/var/state/gdm:/bin/bash
+---
+> gdm:x:42:42:GDM:/var/lib/gdm:/sbin/nologin
+20a21,23
+> usbmux:x:52:83:User for usbmux daemon:/var/empty:/bin/false
+> sddm:x:64:64:User for SDDM:/var/empty:/bin/false
+> pulse:x:65:65:User for PulseAudio:/var/run/pulse:/bin/false
+23a27
+> polkitd:x:87:87:PolicyKit daemon owner:/var/lib/polkit:/bin/false
+```
+
+group:
+
+```diff
+18c18
+< audio:x:17:
+---
+> audio:x:17:root,pulse
+32a33,35
+> sddm:x:64:
+> pulse:x:65:
+> input:x:71:
+38a42
+> polkitd:x:87:
+```
+
+ChangeLog:
+
+```
+Wed Jun 22 21:56:53 UTC 2016
+a/etc-14.2-i586-7.txz:  Rebuilt.
+  Added root to the audio group.
++--------------------------+
+Sat Mar 26 23:20:34 UTC 2016
+a/etc-14.2-i586-6.txz:  Rebuilt.
+  Added polkitd user (UID 87) and group (GID 87).
++--------------------------+
+Wed Jan 13 00:01:23 UTC 2016
+a/etc-14.2-i586-5.txz:  Rebuilt.
+  Added user (pulse) and group (pulse) for PulseAudio.
+  Added pulse user to the audio group.
++--------------------------+
+Fri Nov 20 05:25:18 UTC 2015
+a/etc-14.2-i586-4.txz:  Rebuilt.
+  Added input group, GID 71.
+  Added SDDM user/group, UID 64, GID 64.
++--------------------------+
+Tue Apr 21 23:44:00 UTC 2015
+a/etc-14.2-i486-1.txz:  Upgraded.
+  Added usbmux user to /etc/passwd.
+```
