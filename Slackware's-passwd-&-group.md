@@ -1,4 +1,61 @@
-This describes the changes in Slackware's `passwd` and `group` files over the years.
+This describes the changes in Slackware's `passwd` and `group` files over the years. Also trying to track down some of the mystery legacy users and groups and the anomalous file/dir ownerships.
+
+Groups
+------
+
+### bin
+
+From [users-and-groups](https://salsa.debian.org/debian/base-passwd/blob/master/doc/users-and-groups.sgml):
+
+```
+   bin
+          HELP: No files on my system are owned by user or group
+          bin. What good are they? Historically they were probably
+          the owners of binaries in /bin? It is not mentioned in
+          the FHS, Debian Policy, or the changelogs of base-passwd
+          or base-files.
+
+          LSB 1.3 lists bin as legacy, and says: "The 'bin'
+          UID/GID is included for compatibility with legacy
+          applications. New applications should no longer use the
+          'bin' UID/GID."
+```
+
+`seejpeg`'s `Makefile`:
+
+```makefile
+install:
+                install -s -o root -g bin -m 4711 seejpeg $(BIN)
+```
+
+`_netpipes.tar.gz`:
+
+```
+drwxr-xr-x root/bin          0 1999-01-30 19:11 usr/bin/
+-rwxr-xr-x root/bin          0 1999-01-30 19:11 usr/bin/encapsulate
+-rwxr-xr-x root/bin          0 1999-01-30 19:11 usr/bin/faucet
+-rwxr-xr-x root/bin          0 1999-01-30 19:11 usr/bin/getpeername
+-rwxr-xr-x root/bin          0 1999-01-30 19:11 usr/bin/hose
+-rwxr-xr-x root/bin          0 1999-01-30 19:11 usr/bin/sockdown
+-rwxr-xr-x root/bin          0 1999-01-30 19:11 usr/bin/timelimit
+```
+
+`_procmail.tar.gz`:
+
+```
+drwxr-xr-x root/bin          0 1995-12-06 00:02 usr/bin/
+-rwsr-sr-x root/mail         0 1995-12-06 00:01 usr/bin/procmail
+-rwxr-sr-x root/mail         0 1995-12-06 00:01 usr/bin/lockfile
+-rwxr-xr-x root/bin          0 1995-12-06 00:02 usr/bin/formail
+-rwxr-xr-x root/bin          0 1995-12-06 00:03 usr/bin/mailstat
+```
+
+`_uucp.tar.gz`:
+
+```
+drwxr-xr-x root/bin          0 2003-06-06 00:37 usr/bin/
+drwxr-xr-x root/bin          0 2003-06-06 00:37 usr/sbin/
+```
 
 3.3
 ---
