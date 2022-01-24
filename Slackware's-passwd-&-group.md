@@ -1,5 +1,123 @@
+This describes the changes in Slackware's `passwd` and `group` files over the years.
+
+3.3
+---
+
+### passwd
+
+```
+halt:x:7:0:halt:/sbin:/sbin/halt
+operator:x:11:0:operator:/root:/bin/bash
+root:x:0:0::/root:/bin/bash
+shutdown:x:6:0:shutdown:/sbin:/sbin/shutdown
+sync:x:5:0:sync:/sbin:/bin/sync
+bin:x:1:1:bin:/bin:
+ftp:x:404:1::/home/ftp:/bin/bash
+daemon:x:2:2:daemon:/sbin:
+adm:x:3:4:adm:/var/adm:
+lp:x:4:7:lp:/var/spool/lpd:
+mail:x:8:12:mail:/var/spool/mail:
+postmaster:x:14:12:postmaster:/var/spool/mail:/bin/bash
+news:x:9:13:news:/usr/lib/news:
+uucp:x:10:14:uucp:/var/spool/uucppublic:
+man:x:13:15:man:/usr/man:
+games:x:12:100:games:/usr/games:
+guest:x:405:100:guest:/dev/null:/dev/null
+nobody:x:65534:100:nobody:/dev/null:
+```
+
+### group
+
+```
+root::0:root
+bin::1:root,bin,daemon
+daemon::2:root,bin,daemon
+sys::3:root,bin,adm
+adm::4:root,adm,daemon
+tty::5:
+disk::6:root,adm
+lp::7:lp
+mem::8:
+kmem::9:
+wheel::10:root
+floppy::11:root
+mail::12:mail
+news::13:news
+uucp::14:uucp
+man::15:man
+users::100:games
+nogroup::-2:
+```
+
+3.3 -> 3.4
+----------
+
+No changes.
+
 8.1
 ---
+
+### diff from 3.3
+
+#### passwd
+
+`passwd` from 3.3 is sorted.
+
+```diff
+1c1
+< adm:x:3:4:adm:/var/adm:
+---
+> adm:x:3:4:adm:/var/log:
+4c4
+< ftp:x:404:1::/home/ftp:/bin/bash
+---
+> ftp:x:14:50::/home/ftp:
+6c6
+< guest:x:405:100:guest:/dev/null:/dev/null
+---
+> gdm:x:42:42:GDM:/var/state/gdm:/bin/bash
+9,10c9,10
+< mail:x:8:12:mail:/var/spool/mail:
+< man:x:13:15:man:/usr/man:
+---
+> mail:x:8:12:mail:/:
+> mysql:x:27:27:MySQL:/var/lib/mysql:/bin/bash
+12c12
+< nobody:x:65534:100:nobody:/dev/null:
+---
+> nobody:x:99:99:nobody:/:
+14c14
+< postmaster:x:14:12:postmaster:/var/spool/mail:/bin/bash
+---
+> pop:x:90:90:POP:/:
+15a16
+> rpc:x:32:32:RPC portmap user:/:/bin/false
+16a18
+> smmsp:x:25:25:smmsp:/var/spool/clientmqueue:
+```
+
+#### group
+
+```diff
+16,18c16,28
+< man::15:man
+< users::100:games
+< nogroup::-2:
+---
+> man::15:
+> games::20:
+> slocate:x:21:
+> smmsp::25:smmsp
+> mysql::27:
+> rpc:x:32:
+> gdm::42:
+> ftp::50:
+> pop::90:pop
+> nobody::98:nobody
+> nogroup::99:
+> users::100:
+> console:x:101:
+```
 
 ### passwd
 
