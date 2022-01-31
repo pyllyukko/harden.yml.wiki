@@ -57,6 +57,26 @@ drwxr-xr-x root/bin          0 2003-06-06 00:37 usr/bin/
 drwxr-xr-x root/bin          0 2003-06-06 00:37 usr/sbin/
 ```
 
+### sys
+
+Not seen in the `MANIFEST`.
+
+### power
+
+`/usr/share/polkit-1/rules.d/10-enable-upower-suspend.rules`:
+
+```
+polkit.addRule(
+  function(action, subject) {
+    if ( (action.id == "org.freedesktop.upower.suspend" ||
+          action.id == "org.freedesktop.upower.hibernate")
+          && subject.isInGroup("power") ) {
+      return polkit.Result.YES;
+    }
+  }
+);
+```
+
 3.3
 ---
 
