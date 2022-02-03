@@ -46,3 +46,17 @@ Default syslog facilities for various programs.
 | local6                                          | ClamAV                                                           |
 | local4                                          | OpenLDAP `slapd` (debugging statements and operation statistics) |
 | [local7](https://nginx.org/en/docs/syslog.html) | Nginx                                                            |
+
+### TrueNAS
+
+`/etc/krb5.conf`:
+
+```
+#
+# krb5.conf(5) - configuration file for Kerberos 5
+# $FreeBSD$
+#
+
+[logging]
+            default = SYSLOG:INFO:LOCAL7
+```
