@@ -46,6 +46,7 @@ Default syslog facilities for various programs.
 | local6                                          | ClamAV                                                           |
 | local4                                          | OpenLDAP `slapd` (debugging statements and operation statistics) |
 | [local7](https://nginx.org/en/docs/syslog.html) | Nginx                                                            |
+| local7                                          | [THOR Lite](https://www.nextron-systems.com/thor-lite/)          |
 
 ### TrueNAS
 
