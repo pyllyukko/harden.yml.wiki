@@ -1,3 +1,5 @@
+[rfc5424 - The Syslog Protocol](https://www.rfc-editor.org/rfc/rfc5424.html)
+
 Log files in Slackware Linux
 ----------------------------
 
