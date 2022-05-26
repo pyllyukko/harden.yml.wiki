@@ -50,6 +50,7 @@ Default syslog facilities for various programs.
 | [local7](https://nginx.org/en/docs/syslog.html) | Nginx                                                            |
 | local7                                          | [THOR Lite](https://www.nextron-systems.com/thor-lite/)          |
 | user                                            | [Kismet](https://github.com/kismetwireless/kismet/tree/master/plugin-alertsyslog) |
+| [auth](https://web.mit.edu/kerberos/krb5-latest/doc/admin/conf_files/kdc_conf.html) | MIT Kerberos KDC |
 
 ### TrueNAS
 
