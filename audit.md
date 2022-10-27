@@ -1,14 +1,12 @@
-auditd
-======
-
 * Promiscuous
 * [Understanding Audit Log Files](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/security_guide/sec-understanding_audit_log_files)
 * [Audit Record Types](https://access.redhat.com/articles/4409591#audit-record-types-2)
 
 Rules
------
+=====
 
-### What to audit?
+What to audit?
+--------------
 
 As I had no idea, I had to resort to different hardening guides.
 
@@ -34,7 +32,8 @@ Here's a comparison between the [NSA RHEL guide](http://nsa.gov/ia/_files/os/red
 
 As you can see, they're pretty much identical, so it's probably a good starting point. You can find rules for these in the ```stig.rules``` example.
 
-### What else to audit?
+What else to audit?
+-------------------
 
 Here is something else that we might be interested in:
 
@@ -77,7 +76,7 @@ Here is something else that we might be interested in:
 * `wget` & `curl`? (See `susp_activity` in <https://github.com/Neo23x0/auditd/blob/master/audit.rules>)
 * Changes to network interfaces
 
-#### Private keys
+### Private keys
 
 It would be good to whitelist e.g. `gpg-agent` and other software that naturally access those keys.
 
@@ -85,7 +84,7 @@ It would be good to whitelist e.g. `gpg-agent` and other software that naturally
 -w /your-file -p rwxa -k mykey
 ```
 
-#### tmp execs
+### tmp execs
 
 For instance with the following rule:
 
@@ -104,7 +103,7 @@ type=EXECVE msg=audit(1453208093.787:13): argc=1 a0="/tmp/VMylO"
 type=SYSCALL msg=audit(1453208093.787:13): arch=c000003e syscall=59 per=400000 success=yes exit=0 a0=16874a8 a1=16874d0 a2=1687608 a3=0 items=1 ppid=4053 pid=4059 auid=1000 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=pts1 ses=4 comm="VMylO" exe="/tmp/VMylO" key="exec"
 ```
 
-#### 32bit-abi
+### 32bit-abi
 
 [THOR Lite](https://www.nextron-systems.com/thor-lite/) `thor-lite-util` will create a whole bunch of these events:
 
@@ -116,7 +115,8 @@ type=SYSCALL msg=audit(1453208093.787:13): arch=c000003e syscall=59 per=400000 s
 -a always,exit -F arch=b32 -S all -F key=32bit-abi
 ```
 
-### What not to audit
+What not to audit
+-----------------
 
 Crypto event logging seems excessive:
 
@@ -128,7 +128,7 @@ Number of crypto events: 2466043
 ```
 
 Message types
--------------
+=============
 
 * <https://github.com/linux-audit/audit-documentation/blob/main/specs/messages/message-dictionary.csv>
 * [libaudit.h](https://github.com/linux-audit/audit-userspace/blob/master/lib/libaudit.h)
@@ -137,7 +137,7 @@ Message types
 * Apparently [pam_faillock](https://github.com/linux-pam/linux-pam/blob/master/modules/pam_faillock/pam_faillock.c) uses `AUDIT_RESP_ACCT_LOCK`, `AUDIT_ANOM_LOGIN_FAILURES` & `AUDIT_RESP_ACCT_UNLOCK_TIMED`
 * [pam_limits](https://github.com/linux-pam/linux-pam/blob/master/modules/pam_limits/pam_limits.c) uses `AUDIT_ANOM_LOGIN_SESSIONS`
 
-### CRYPTO_SESSION
+## CRYPTO\_SESSION
 
 `exe` can be `/usr/sbin/sshd` for instance. Logs stuff like:
 
@@ -145,11 +145,11 @@ Message types
 cipher=aes256-ctr ksize=256 mac=hmac-sha2-256 pfs=ecdh-sha2-nistp521
 ```
 
-### CRYPTO_KEY_USER
+## CRYPTO\_KEY\_USER
 
 Disabled in [Best Practice Auditd Configuration](https://github.com/Neo23x0/auditd/blob/90d0f24939e4acbc46452143f7d0cc6e2a0a5bfa/audit.rules#L83-L84).
 
-### MAC_STATUS
+## MAC\_STATUS
 
 After running `setenforce 0`:
 
@@ -162,15 +162,43 @@ type=MAC_STATUS msg=audit(1617691728.802:20322): enforcing=0 old_enforcing=1 aui
 ```
 
 Searching the logs
-------------------
+==================
 
-### Fields
+## Times
+
+<https://github.com/linux-audit/audit-userspace/blob/master/src/ausearch-time.c>:
+
+```C
+static struct nv_pair timetab[] = {
+        { T_NOW, "now" },
+        { T_RECENT, "recent" },
+        { T_BOOT, "boot" },
+        { T_TODAY, "today" },
+        { T_YESTERDAY, "yesterday" },
+        { T_THIS_WEEK, "this-week" },
+        { T_WEEK_AGO, "week-ago" },
+        { T_THIS_MONTH, "this-month" },
+        { T_THIS_YEAR, "this-year" },
+};
+```
+
+## Fields
 
 `exe` is the executable and with interpreted languages it could be `/usr/bin/python2.7` while `comm` is the actual command invoked (e.g. `semanage`).
 
 At least `USER_CMD` message type has `cmd`, which is hex encoded.
 
-#### auid
+### Event ID
+
+Event ID in `aureport` is the last field of the output labeled `event`:
+
+```
+====================================
+# date time exe term host auid event
+====================================
+```
+
+### auid
 
 > there is a loose correlation with auid or sessionid being -1. That
 > means it is a daemon. And if you only want commands run by people, then you
@@ -179,21 +207,21 @@ At least `USER_CMD` message type has `cmd`, which is hex encoded.
 > Assuming direct root login is disabled since root is a shared account, then
 > any event with uid ==0 and session != -1 has to be under sudo/su.
 
-#### session id
+### session id
 
 > Normally, the security rules are intended to be about what people do rather
 > than daemons. The difference between people and daemons is people have an auid
 > >= 500 and a daemon has an auid of -1. People have a session id > 0 and
 > daemons have -1.
 
-#### grantors
+### grantors
 
 > The grantors part comes from pam. It is used to describe what in the pam
 > stack allowed the access. Sshd should use "pubkey_auth" somewhere in the
 > event if it granted the access.
 
 Notes
------
+=====
 
 * pam_loginuid.so enables the login auditing (```type=USER_LOGIN```)
 
@@ -229,7 +257,7 @@ From <https://listman.redhat.com/archives/linux-audit/2020-September/msg00006.ht
 > be a high volume of events.
 
 References
-----------
+==========
 
 * <https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Security_Guide/chap-system_auditing.html>
 * <https://github.com/linux-audit/audit-documentation/wiki>
