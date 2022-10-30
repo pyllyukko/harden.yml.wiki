@@ -185,6 +185,7 @@ Message types
 * See page 8 in `audit-ids.pdf` for PAM examples
 * Apparently [pam_faillock](https://github.com/linux-pam/linux-pam/blob/master/modules/pam_faillock/pam_faillock.c) uses `AUDIT_RESP_ACCT_LOCK`, `AUDIT_ANOM_LOGIN_FAILURES` & `AUDIT_RESP_ACCT_UNLOCK_TIMED`
 * [pam_limits](https://github.com/linux-pam/linux-pam/blob/master/modules/pam_limits/pam_limits.c) uses `AUDIT_ANOM_LOGIN_SESSIONS`
+* [AIDE](https://aide.github.io/) logs [AUDIT_ANOM_RBAC_INTEGRITY_FAIL](https://github.com/aide/aide/blob/84d2cc3efc0b7fa24eaa33e7891344fcda57ac67/src/report.c#L844-L845) messages
 
 ## CRYPTO\_SESSION
 
