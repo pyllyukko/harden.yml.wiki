@@ -211,6 +211,17 @@ type=SYSCALL msg=audit(1617691728.802:20322): arch=c000003e syscall=1 success=ye
 type=MAC_STATUS msg=audit(1617691728.802:20322): enforcing=0 old_enforcing=1 auid=1000 ses=4
 ```
 
+## USER\_CHAUTHTOK
+
+"changes to accounts, groups, or roles"
+
+Logs e.g. `chage -l` with `op=display aging info`:
+
+```
+----
+type=USER_CHAUTHTOK msg=audit(04/11/22 19:08:56.138:45282) : pid=15450 uid=root auid=XYZ ses=5920 msg='op=display aging info id=XYZ exe=/usr/bin/chage hostname=XYZ addr=? terminal=pts/1 res=success'
+```
+
 Searching the logs
 ==================
 
