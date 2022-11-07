@@ -319,6 +319,21 @@ From <https://listman.redhat.com/archives/linux-audit/2020-September/msg00006.ht
 > rules. However, when you capture all success events, then system update will
 > be a high volume of events.
 
+### Cron
+
+`cron` generates a lot of noise:
+
+```
+# ausearch -ts today -i -x /usr/sbin/cron -n XYZ | grep -o 'type=[A-Z_]\+' | sort | uniq -c
+    227 type=CRED_ACQ
+    227 type=CRED_DISP
+    227 type=PROCTITLE
+    227 type=SYSCALL
+    227 type=USER_ACCT
+    227 type=USER_END
+    227 type=USER_START
+```
+
 References
 ==========
 
