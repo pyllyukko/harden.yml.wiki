@@ -167,6 +167,8 @@ type=SYSCALL msg=audit(10/29/2022 14:36:33.901:828) : arch=armeb syscall=bind pe
 What not to audit
 -----------------
 
+"Only msgtype, *uid, *gid, pid, and subj* fields can be used with exclude filter"
+
 Crypto event logging seems excessive:
 
 ```
