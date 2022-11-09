@@ -61,9 +61,9 @@ Here is something else that we might be interested in:
     * [71-networking.rules](https://github.com/linux-audit/audit-userspace/blob/master/rules/71-networking.rules)
 * All file changes under web root
 * When root executes file that is owned by someone else
-* setresuid?
-* ptrace (`42-injection.rules`)
-* dup2
+* `setresuid`?
+* `ptrace` (`42-injection.rules`)
+* `dup2`?
 * PKI:
     * `authorized_keys` modifications
     * APT key modifications
@@ -77,6 +77,8 @@ Here is something else that we might be interested in:
 * `wget` & `curl`? (See `susp_activity` in <https://github.com/Neo23x0/auditd/blob/master/audit.rules>)
 * Changes to network interfaces
 * `crontab` modifications
+* Other privilege escalation methods (e.g. `pkexec`)
+    * These are covered in both STIG and OSPP as `maybe-escalation`
 
 ### Private keys
 
