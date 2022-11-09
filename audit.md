@@ -12,23 +12,23 @@ As I had no idea, I had to resort to different hardening guides.
 
 Here's a comparison between the [NSA RHEL guide](http://nsa.gov/ia/_files/os/redhat/rhel5-guide-i731.pdf) and the [CIS Debian 8 benchmark](https://benchmarks.cisecurity.org/downloads/browse/index.cfm?category=benchmarks.os.linux.debian) (version v1.0.0 - 12-31-2015):
 
-| NSA											| CIS										|
+| NSA                                                                                   | CIS                                                                           |
 | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| 2.6.2.4.1 Records Events that Modify Date and Time Information			| 8.1.4 Record Events That Modify Date and Time Information			|
-| 2.6.2.4.2 Record Events that Modify User/Group Information				| 8.1.5 Record Events That Modify User/Group Information			|
-| 2.6.2.4.3 Record Events that Modify the System's Network Environment			| 8.1.6 Record Events That Modify the System's Network Environment 		|
-| 2.6.2.4.4 Record Events that Modify the System's Mandatory Access Controls		| 8.1.7 Record Events That Modify the System's Mandatory Access Controls 	|
-| 2.6.2.4.5 Record Attempts to Alter Logon and Logout Events				| 8.1.8 Collect Login and Logout Events						|
-| 2.6.2.4.6 Record Attempts to Alter Process and Session Initiation Information		| 8.1.9 Collect Session Initiation Information					|
-| 2.6.2.4.7 Ensure auditd Collects Discretionary Access Control Permission Modification	| 8.1.10 Collect Discretionary Access Control Permission Modification Events	|
-| 2.6.2.4.8 Ensure auditd Collects Unauthorized Access Attempts to Files		| 8.1.11 Collect Unsuccessful Unauthorized Access Attempts to Files 		|
-| 2.6.2.4.9 Ensure auditd Collects Information on the Use of Privileged Commands	| 8.1.12 Collect Use of Privileged Commands					|
-| 2.6.2.4.10 Ensure auditd Collects Information on Exporting to Media			| 8.1.13 Collect Successful File System Mounts					|
-| 2.6.2.4.11 Ensure auditd Collects Files Deletion Events by User			| 8.1.14 Collect File Deletion Events by User					|
-| 2.6.2.4.12 Ensure auditd Collects System Administrator Actions			| 8.1.15 Collect Changes to System Administration Scope (sudoers) 		|
-| N/A											| 8.1.16 Collect System Administrator Actions (sudolog)				|
-| 2.6.2.4.13 Ensure auditd Collects Information on Kernel Module Loading and Unloading	| 8.1.17 Collect Kernel Module Loading and Unloading 				|
-| 2.6.2.4.14 Make the auditd Configuration Immutable					| 8.1.18 Make the Audit Configuration Immutable					|
+| 2.6.2.4.1 Records Events that Modify Date and Time Information                        | 8.1.4 Record Events That Modify Date and Time Information                     |
+| 2.6.2.4.2 Record Events that Modify User/Group Information                            | 8.1.5 Record Events That Modify User/Group Information                        |
+| 2.6.2.4.3 Record Events that Modify the System's Network Environment                  | 8.1.6 Record Events That Modify the System's Network Environment              |
+| 2.6.2.4.4 Record Events that Modify the System's Mandatory Access Controls            | 8.1.7 Record Events That Modify the System's Mandatory Access Controls        |
+| 2.6.2.4.5 Record Attempts to Alter Logon and Logout Events                            | 8.1.8 Collect Login and Logout Events                                         |
+| 2.6.2.4.6 Record Attempts to Alter Process and Session Initiation Information         | 8.1.9 Collect Session Initiation Information                                  |
+| 2.6.2.4.7 Ensure auditd Collects Discretionary Access Control Permission Modification | 8.1.10 Collect Discretionary Access Control Permission Modification Events    |
+| 2.6.2.4.8 Ensure auditd Collects Unauthorized Access Attempts to Files                | 8.1.11 Collect Unsuccessful Unauthorized Access Attempts to Files             |
+| 2.6.2.4.9 Ensure auditd Collects Information on the Use of Privileged Commands        | 8.1.12 Collect Use of Privileged Commands                                     |
+| 2.6.2.4.10 Ensure auditd Collects Information on Exporting to Media                   | 8.1.13 Collect Successful File System Mounts                                  |
+| 2.6.2.4.11 Ensure auditd Collects Files Deletion Events by User                       | 8.1.14 Collect File Deletion Events by User                                   |
+| 2.6.2.4.12 Ensure auditd Collects System Administrator Actions                        | 8.1.15 Collect Changes to System Administration Scope (sudoers)               |
+| N/A                                                                                   | 8.1.16 Collect System Administrator Actions (sudolog)                         |
+| 2.6.2.4.13 Ensure auditd Collects Information on Kernel Module Loading and Unloading  | 8.1.17 Collect Kernel Module Loading and Unloading                            |
+| 2.6.2.4.14 Make the auditd Configuration Immutable                                    | 8.1.18 Make the Audit Configuration Immutable                                 |
 
 As you can see, they're pretty much identical, so it's probably a good starting point. You can find rules for these in the ```stig.rules``` example.
 
@@ -39,39 +39,39 @@ Here is something else that we might be interested in:
 
 * Log file tampering
 * Access of private keys
-  * `~/.gnupg/secring.gpg`
-  * `/etc/ssl/private/`
-  * `~/.gnupg/private-keys-v1.d/`
-  * `/etc/letsencrypt/keys/`
+    * `~/.gnupg/secring.gpg`
+    * `/etc/ssl/private/`
+    * `~/.gnupg/private-keys-v1.d/`
+    * `/etc/letsencrypt/keys/`
 * Programs executed from `/tmp` and other world-writable places
 * Screen locking
 * Firewall changes
-  * [AUDIT_NETFILTER_CFG](https://github.com/linux-audit/audit-documentation/blob/main/specs/messages/message-dictionary.csv#L93)
-  * `iptables`
-  * `ip6tables`
-  * `/bin/firewall-cmd`
-  * `/etc/iptables/`
-  * [UFW](https://en.wikipedia.org/wiki/Uncomplicated_Firewall)
-  * <https://listman.redhat.com/archives/linux-audit/2020-December/msg00014.html>
+    * [AUDIT_NETFILTER_CFG](https://github.com/linux-audit/audit-documentation/blob/main/specs/messages/message-dictionary.csv#L93)
+    * `iptables`
+    * `ip6tables`
+    * `/bin/firewall-cmd`
+    * `/etc/iptables/`
+    * [UFW](https://en.wikipedia.org/wiki/Uncomplicated_Firewall)
+    * <https://listman.redhat.com/archives/linux-audit/2020-December/msg00014.html>
 * Suspend / hibernate
 * WWW server executing random stuff
-  * <https://listman.redhat.com/archives/linux-audit/2020-July/msg00195.html>
+    * <https://listman.redhat.com/archives/linux-audit/2020-July/msg00195.html>
 * Listening sockets
-  * [71-networking.rules](https://github.com/linux-audit/audit-userspace/blob/master/rules/71-networking.rules)
+    * [71-networking.rules](https://github.com/linux-audit/audit-userspace/blob/master/rules/71-networking.rules)
 * All file changes under web root
 * When root executes file that is owned by someone else
 * setresuid?
 * ptrace (`42-injection.rules`)
 * dup2
 * PKI:
-  * ```authorized_keys``` modifications
-  * APT key modifications
-  * Trusted CA mods
+    * `authorized_keys` modifications
+    * APT key modifications
+    * Trusted CA mods
 * failed chdirs?
 * LD preload (can this be done?)
 * When security controls are being modified
-  * `/etc/security/`
-  * `/etc/pam.d/`
+    * `/etc/security/`
+    * `/etc/pam.d/`
 * Daemon users executing anything else than the specific daemon and the bins that it might call
 * `wget` & `curl`? (See `susp_activity` in <https://github.com/Neo23x0/auditd/blob/master/audit.rules>)
 * Changes to network interfaces
