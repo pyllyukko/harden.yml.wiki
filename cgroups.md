@@ -8,6 +8,7 @@ cgroups in Slackware
 * [A Linux sysadmin's introduction to cgroups](https://www.redhat.com/sysadmin/cgroups-part-one)
 * Slackware 15 probably doesn't properly support cgroup v2 as the tooling was introduced in [v2.0](https://github.com/libcgroup/libcgroup/releases/tag/v2.0) and Slackware 15 has [0.41](https://github.com/libcgroup/libcgroup/releases/tag/v0.41)
 * [Resource Management Guide](https://docs.fedoraproject.org/en-US/Fedora/17/html-single/Resource_Management_Guide/index.html)
+* [Device Whitelist Controller](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v1/devices.html)
 
 Services
 --------
