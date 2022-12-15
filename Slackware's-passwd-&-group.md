@@ -77,6 +77,21 @@ polkit.addRule(
 );
 ```
 
+### mail
+
+```
+$ bzcat MANIFEST.bz2 | gawk '$2 ~ /mail/{print}'
+drwxrwxrwt root/mail         0 2022-01-11 14:20 var/spool/mail/
+-rwxr-sr-x root/mail     18768 2021-02-13 06:25 usr/bin/lockfile
+-rwsr-sr-x root/mail     85176 2021-02-13 06:25 usr/bin/procmail
+```
+
+| Path             | Package   |
+| ---------------- | --------- |
+| var/spool/mail/  | aaa\_base |
+| usr/bin/lockfile | procmail  |
+| usr/bin/procmail | procmail  |
+
 3.3
 ---
 
