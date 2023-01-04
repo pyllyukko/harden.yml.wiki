@@ -51,19 +51,17 @@ Groups
 
 From [users-and-groups](https://salsa.debian.org/debian/base-passwd/blob/master/doc/users-and-groups.sgml):
 
-```
-   bin
-          HELP: No files on my system are owned by user or group
-          bin. What good are they? Historically they were probably
-          the owners of binaries in /bin? It is not mentioned in
-          the FHS, Debian Policy, or the changelogs of base-passwd
-          or base-files.
-
-          LSB 1.3 lists bin as legacy, and says: "The 'bin'
-          UID/GID is included for compatibility with legacy
-          applications. New applications should no longer use the
-          'bin' UID/GID."
-```
+> bin
+>        HELP: No files on my system are owned by user or group
+>        bin. What good are they? Historically they were probably
+>        the owners of binaries in /bin? It is not mentioned in
+>        the FHS, Debian Policy, or the changelogs of base-passwd
+>        or base-files.
+>
+>        LSB 1.3 lists bin as legacy, and says: "The 'bin'
+>        UID/GID is included for compatibility with legacy
+>        applications. New applications should no longer use the
+>        'bin' UID/GID."
 
 `seejpeg`'s `Makefile`:
 
@@ -251,18 +249,16 @@ No changes.
 
 ChangeLog:
 
-```
-Wed May 29 23:22:15 PDT 2002
-a/etc-5.0-i386-5.tgz:  Added Eterm to /etc/termcap (thanks to Roland Dobbins).
-  Added missing rpc user/group (thanks to Dominik L. Borkowski).
-----------------------------
-Wed May  8 23:03:11 PDT 2002
-a/etc-5.0-i386-2.tgz:  Added smmsp and pop to /etc/shadow.
-----------------------------
-Thu Feb 14 22:48:13 PST 2002
-a/etc-4.7-i386-1.tgz:  Added slack-desc, merged into tree.
-  Added smmsp user/group for sendmail, update /etc/services.
-```
+> Wed May 29 23:22:15 PDT 2002
+> a/etc-5.0-i386-5.tgz:  Added Eterm to /etc/termcap (thanks to Roland Dobbins).
+>   Added missing rpc user/group (thanks to Dominik L. Borkowski).
+> ----------------------------
+> Wed May  8 23:03:11 PDT 2002
+> a/etc-5.0-i386-2.tgz:  Added smmsp and pop to /etc/shadow.
+> ----------------------------
+> Thu Feb 14 22:48:13 PST 2002
+> a/etc-4.7-i386-1.tgz:  Added slack-desc, merged into tree.
+>   Added smmsp user/group for sendmail, update /etc/services.
 
 #### group
 
@@ -383,21 +379,19 @@ No changes.
 
 ### ChangeLog
 
-```
-Tue Jun 17 16:20:17 PDT 2003
-a/etc-5.1-noarch-3.tgz:  Added /etc/shadow entry for sshd user.
-+--------------------------+
-Fri Jun 13 23:02:35 PDT 2003
-a/etc-5.1-noarch-2.tgz:  Removed 'x' from non-shadowed /etc/group entries.
-  Added sshd user to /etc/passwd and sshd group to /etc/group.
-  Fixed a bug installing a new /var/run/utmp.
-l/utempter-0.5.2-i486-2.tgz:  Don't include an 'x' if group utmp must be added.
-+--------------------------+
-Sun Jun  8 20:53:01 PDT 2003
-a/etc-5.1-noarch-1.tgz:  Added utmp and shadow to /etc/group.
-  /etc/shadow is now readable by group shadow, and /var/run/utmp and
-  /var/log/wtmp are read-writable by group utmp.
-```
+> Tue Jun 17 16:20:17 PDT 2003
+> a/etc-5.1-noarch-3.tgz:  Added /etc/shadow entry for sshd user.
+> +--------------------------+
+> Fri Jun 13 23:02:35 PDT 2003
+> a/etc-5.1-noarch-2.tgz:  Removed 'x' from non-shadowed /etc/group entries.
+>   Added sshd user to /etc/passwd and sshd group to /etc/group.
+>   Fixed a bug installing a new /var/run/utmp.
+> l/utempter-0.5.2-i486-2.tgz:  Don't include an 'x' if group utmp must be added.
+> +--------------------------+
+> Sun Jun  8 20:53:01 PDT 2003
+> a/etc-5.1-noarch-1.tgz:  Added utmp and shadow to /etc/group.
+>   /etc/shadow is now readable by group shadow, and /var/run/utmp and
+>   /var/log/wtmp are read-writable by group utmp.
 
 9.1 -> 10.0
 -----------
@@ -417,15 +411,13 @@ No changes.
 
 ### ChangeLog
 
-```
-Sun Jun 20 02:07:22 PDT 2004
-This is Slackware 10.0 release candidate 2.
-a/etc-5.1-noarch-9.tgz:  Make sure audio/video/cdrom groups are installed.
-  (Thanks to Piter PUNK)
-+--------------------------+
-Fri May 21 01:39:02 PDT 2004
-a/etc-5.1-noarch-8.tgz:  Add to /etc/group: audio(17), video(18), cdrom(19).
-```
+> Sun Jun 20 02:07:22 PDT 2004
+> This is Slackware 10.0 release candidate 2.
+> a/etc-5.1-noarch-9.tgz:  Make sure audio/video/cdrom groups are installed.
+>   (Thanks to Piter PUNK)
+> +--------------------------+
+> Fri May 21 01:39:02 PDT 2004
+> a/etc-5.1-noarch-8.tgz:  Add to /etc/group: audio(17), video(18), cdrom(19).
 
 10.0 -> 10.1
 ------------
@@ -448,10 +440,8 @@ No changes.
 
 ### ChangeLog
 
-```
-Fri Jul 29 10:33:59 PDT 2005
-a/etc-5.1-noarch-10.tgz:  Added scanner group.
-```
+> Fri Jul 29 10:33:59 PDT 2005
+> a/etc-5.1-noarch-10.tgz:  Added scanner group.
 
 10.2 -> 11.0
 ------------
@@ -519,24 +509,22 @@ No changes.
 
 ### ChangeLog
 
-```
-Mon May 28 20:03:53 CDT 2007
-a/etc-11.1-noarch-6.tgz:  Added power (84) group to /etc/group.
-  Added haldaemon (82) user to /etc/passwd, group to /etc/group, and empty
-  shadow line to /etc/shadow.
-+--------------------------+
-Sat May 19 15:49:00 CDT 2007
-a/etc-11.1-noarch-5.tgz:  Added plugdev group (83).  Added apache user and
-  group (80).
-+--------------------------+
-Tue May 15 21:50:17 CDT 2007
-a/etc-11.1-noarch-4.tgz:  The lack of a shadow entry for "messagebus" was
-  bothering some people, so it was added (but it should make no difference).
-+--------------------------+
-Sat Mar 17 19:14:35 CDT 2007
-a/etc-11.1-noarch-1.tgz:
-  Added messagebus uid/gid (81).
-```
+> Mon May 28 20:03:53 CDT 2007
+> a/etc-11.1-noarch-6.tgz:  Added power (84) group to /etc/group.
+>   Added haldaemon (82) user to /etc/passwd, group to /etc/group, and empty
+>   shadow line to /etc/shadow.
+> +--------------------------+
+> Sat May 19 15:49:00 CDT 2007
+> a/etc-11.1-noarch-5.tgz:  Added plugdev group (83).  Added apache user and
+>   group (80).
+> +--------------------------+
+> Tue May 15 21:50:17 CDT 2007
+> a/etc-11.1-noarch-4.tgz:  The lack of a shadow entry for "messagebus" was
+>   bothering some people, so it was added (but it should make no difference).
+> +--------------------------+
+> Sat Mar 17 19:14:35 CDT 2007
+> a/etc-11.1-noarch-1.tgz:
+>   Added messagebus uid/gid (81).
 
 12.0 -> 12.1
 ------------
@@ -638,25 +626,23 @@ All the group entries now have `:x:`.
 
 ### ChangeLog
 
-```
-Tue Apr  1 02:41:32 CDT 2008
-a/etc-12.1-noarch-4.tgz:  Give the mysql user a /bin/false "shell".
-  Thanks to Noel for the suggestion.
-+--------------------------+
-Fri Mar 28 23:35:22 CDT 2008
-a/etc-12.1-noarch-3.tgz:  Installed root into the audio, cdrom, video, plugdev,
-  and floppy groups _correctly_.  This was noticed by a lot of people -- sorry
-  for the bogus entries in there before.  I don't know how I managed that.
-  (easily  ;-)
-+--------------------------+
-Wed Mar 26 00:21:34 CDT 2008
-a/etc-12.1-noarch-2.tgz:  Add root to the groups audio, cdrom, video, plugdev, 
-  and floppy.  Root already has access to most of these devices, but it doesn't
-  hurt to provide an example for people who edit /etc/groups manually.
-+--------------------------+
-Tue Oct 16 14:51:30 CDT 2007
-a/etc-12.1-noarch-1.tgz:  Added "tape" group.
-```
+> Tue Apr  1 02:41:32 CDT 2008
+> a/etc-12.1-noarch-4.tgz:  Give the mysql user a /bin/false "shell".
+>   Thanks to Noel for the suggestion.
+> +--------------------------+
+> Fri Mar 28 23:35:22 CDT 2008
+> a/etc-12.1-noarch-3.tgz:  Installed root into the audio, cdrom, video, plugdev,
+>   and floppy groups _correctly_.  This was noticed by a lot of people -- sorry
+>   for the bogus entries in there before.  I don't know how I managed that.
+>   (easily  ;-)
+> +--------------------------+
+> Wed Mar 26 00:21:34 CDT 2008
+> a/etc-12.1-noarch-2.tgz:  Add root to the groups audio, cdrom, video, plugdev, 
+>   and floppy.  Root already has access to most of these devices, but it doesn't
+>   hurt to provide an example for people who edit /etc/groups manually.
+> +--------------------------+
+> Tue Oct 16 14:51:30 CDT 2007
+> a/etc-12.1-noarch-1.tgz:  Added "tape" group.
 
 12.1 -> 12.2
 ------------
@@ -693,26 +679,24 @@ No changes.
 
 ### ChangeLog
 
-```
-Sun Aug 23 02:32:16 CDT 2009
-a/etc-13.0-i486-2.txz:
-  Ensure that groups added through the install script have "root" as
-  members where appropriate.
-+--------------------------+
-Tue Aug 11 01:04:25 CDT 2009
-a/etc-13.0-noarch-1.txz:  Upgraded.
-  Added root to power, netdev, and scanner groups in /etc/group.
-+--------------------------+
-Mon Apr 20 23:38:45 CDT 2009
-a/etc-12.34567890-noarch-3.tgz:  Added the uucp user to the dialout group.
-+--------------------------+
-Tue Mar 24 14:00:54 CDT 2009
-a/etc-12.34567890-noarch-2.tgz:  Fix missing :x: for oprofile in /etc/passwd.
-+--------------------------+
-Mon Mar  9 21:25:51 CDT 2009
-a/etc-12.34567890-noarch-1.tgz:  Added uid 51 (oprofile), gid 16 (dialout),
-  gid 51 (oprofile), and gid 86 (netdev).
-```
+> Sun Aug 23 02:32:16 CDT 2009
+> a/etc-13.0-i486-2.txz:
+>   Ensure that groups added through the install script have "root" as
+>   members where appropriate.
+> +--------------------------+
+> Tue Aug 11 01:04:25 CDT 2009
+> a/etc-13.0-noarch-1.txz:  Upgraded.
+>   Added root to power, netdev, and scanner groups in /etc/group.
+> +--------------------------+
+> Mon Apr 20 23:38:45 CDT 2009
+> a/etc-12.34567890-noarch-3.tgz:  Added the uucp user to the dialout group.
+> +--------------------------+
+> Tue Mar 24 14:00:54 CDT 2009
+> a/etc-12.34567890-noarch-2.tgz:  Fix missing :x: for oprofile in /etc/passwd.
+> +--------------------------+
+> Mon Mar  9 21:25:51 CDT 2009
+> a/etc-12.34567890-noarch-1.tgz:  Added uid 51 (oprofile), gid 16 (dialout),
+>   gid 51 (oprofile), and gid 86 (netdev).
 
 13.0 -> 13.1
 ------------
@@ -756,12 +740,10 @@ No changes.
 
 ### ChangeLog
 
-```
-Mon Mar  1 22:43:53 UTC 2010
-a/etc-13.013-i486-1.txz:  Rebuilt.
-  Removed root from several groups in /etc/group where the group is only used
-  for root-owned files anyway.  Updated /etc/services.
-```
+> Mon Mar  1 22:43:53 UTC 2010
+> a/etc-13.013-i486-1.txz:  Rebuilt.
+>   Removed root from several groups in /etc/group where the group is only used
+>   for root-owned files anyway.  Updated /etc/services.
 
 13.1 -> 13.37
 -------------
@@ -808,38 +790,34 @@ No changes.
 
 ### ChangeLog
 
-```
-Wed Jun 22 21:56:53 UTC 2016
-a/etc-14.2-i586-7.txz:  Rebuilt.
-  Added root to the audio group.
-+--------------------------+
-Sat Mar 26 23:20:34 UTC 2016
-a/etc-14.2-i586-6.txz:  Rebuilt.
-  Added polkitd user (UID 87) and group (GID 87).
-+--------------------------+
-Wed Jan 13 00:01:23 UTC 2016
-a/etc-14.2-i586-5.txz:  Rebuilt.
-  Added user (pulse) and group (pulse) for PulseAudio.
-  Added pulse user to the audio group.
-+--------------------------+
-Fri Nov 20 05:25:18 UTC 2015
-a/etc-14.2-i586-4.txz:  Rebuilt.
-  Added input group, GID 71.
-  Added SDDM user/group, UID 64, GID 64.
-+--------------------------+
-Tue Apr 21 23:44:00 UTC 2015
-a/etc-14.2-i486-1.txz:  Upgraded.
-  Added usbmux user to /etc/passwd.
-```
+> Wed Jun 22 21:56:53 UTC 2016
+> a/etc-14.2-i586-7.txz:  Rebuilt.
+>   Added root to the audio group.
+> +--------------------------+
+> Sat Mar 26 23:20:34 UTC 2016
+> a/etc-14.2-i586-6.txz:  Rebuilt.
+>   Added polkitd user (UID 87) and group (GID 87).
+> +--------------------------+
+> Wed Jan 13 00:01:23 UTC 2016
+> a/etc-14.2-i586-5.txz:  Rebuilt.
+>   Added user (pulse) and group (pulse) for PulseAudio.
+>   Added pulse user to the audio group.
+> +--------------------------+
+> Fri Nov 20 05:25:18 UTC 2015
+> a/etc-14.2-i586-4.txz:  Rebuilt.
+>   Added input group, GID 71.
+>   Added SDDM user/group, UID 64, GID 64.
+> +--------------------------+
+> Tue Apr 21 23:44:00 UTC 2015
+> a/etc-14.2-i486-1.txz:  Upgraded.
+>   Added usbmux user to /etc/passwd.
 
 15.0
 ----
 
 ChangeLog:
 
-```
-Tue Aug 14 00:10:54 UTC 2018
-a/etc-15.0-x86_64-8.txz:  Rebuilt.
-  /etc/passwd: Added icecc (UID 49).
-  /etc/group: Added icecc (GID 49).
-```
+> Tue Aug 14 00:10:54 UTC 2018
+> a/etc-15.0-x86\_64-8.txz:  Rebuilt.
+>   /etc/passwd: Added icecc (UID 49).
+>   /etc/group: Added icecc (GID 49).
