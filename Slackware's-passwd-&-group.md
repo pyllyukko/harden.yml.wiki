@@ -1,5 +1,49 @@
 This describes the changes in Slackware's `passwd` and `group` files over the years. Also trying to track down some of the mystery legacy users and groups and the anomalous file/dir ownerships.
 
+Users
+-----
+
+(From 15.0)
+
+| User       | UID | Processes     |
+| ---------- | --- | ------------- |
+| bin        |   1 |               |
+| daemon     |   2 |               |
+| adm        |   3 |               |
+| lp         |   4 |               |
+| sync       |   5 |               |
+| shutdown   |   6 |               |
+| halt       |   7 |               |
+| mail       |   8 |               |
+| news       |   9 |               |
+| uucp       |  10 |               |
+| operator   |  11 |               |
+| games      |  12 |               |
+| ftp        |  14 |               |
+| smmsp      |  25 |               |
+| mysql      |  27 |               |
+| rpc        |  32 |               |
+| sshd       |  33 |               |
+| gdm        |  42 |               |
+| ntp        |  44 | `ntpd`        |
+| icecc      |  49 |               |
+| oprofile   |  51 |               |
+| usbmux     |  52 |               |
+| named      |  53 |               |
+| sddm       |  64 |               |
+| pulse      |  65 |               |
+| dhcpcd     |  68 |               |
+| apache     |  80 | `httpd`       |
+| messagebus |  81 | `dbus-daemon` |
+| haldaemon  |  82 |               |
+| polkitd    |  87 |               |
+| pop        |  90 |               |
+| postfix    |  91 | Yes           |
+| dovecot    |  94 |               |
+| dovenull   |  95 |               |
+| nobody     |  99 |               |
+| ldap       | 330 | `slapd`       |
+
 Groups
 ------
 
@@ -56,6 +100,23 @@ drwxr-xr-x root/bin          0 1995-12-06 00:02 usr/bin/
 drwxr-xr-x root/bin          0 2003-06-06 00:37 usr/bin/
 drwxr-xr-x root/bin          0 2003-06-06 00:37 usr/sbin/
 ```
+
+### daemon
+
+(From Debian)
+
+> Some unprivileged daemons that need to write to files on disk run as
+> daemon.daemon (e.g., portmap, atd, probably others). Daemons that don't need to
+> own any files can run as nobody.nogroup instead, and more complex or security
+> conscious daemons run as dedicated users. The daemon user is also handy for
+> locally installed daemons.
+
+### lp
+
+(Debian)
+
+> Members of this group can enable and use printers. (The user lp is not used
+> anymore.)
 
 ### sys
 
@@ -186,6 +247,21 @@ No changes.
 > rpc:x:32:32:RPC portmap user:/:/bin/false
 16a18
 > smmsp:x:25:25:smmsp:/var/spool/clientmqueue:
+```
+
+ChangeLog:
+
+```
+Wed May 29 23:22:15 PDT 2002
+a/etc-5.0-i386-5.tgz:  Added Eterm to /etc/termcap (thanks to Roland Dobbins).
+  Added missing rpc user/group (thanks to Dominik L. Borkowski).
+----------------------------
+Wed May  8 23:03:11 PDT 2002
+a/etc-5.0-i386-2.tgz:  Added smmsp and pop to /etc/shadow.
+----------------------------
+Thu Feb 14 22:48:13 PST 2002
+a/etc-4.7-i386-1.tgz:  Added slack-desc, merged into tree.
+  Added smmsp user/group for sendmail, update /etc/services.
 ```
 
 #### group
@@ -754,4 +830,16 @@ a/etc-14.2-i586-4.txz:  Rebuilt.
 Tue Apr 21 23:44:00 UTC 2015
 a/etc-14.2-i486-1.txz:  Upgraded.
   Added usbmux user to /etc/passwd.
+```
+
+15.0
+----
+
+ChangeLog:
+
+```
+Tue Aug 14 00:10:54 UTC 2018
+a/etc-15.0-x86_64-8.txz:  Rebuilt.
+  /etc/passwd: Added icecc (UID 49).
+  /etc/group: Added icecc (GID 49).
 ```
