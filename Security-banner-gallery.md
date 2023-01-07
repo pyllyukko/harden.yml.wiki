@@ -166,4 +166,13 @@ By using this system, you agree to be bound by all policies found at https://wik
 All activities are logged and monitored.
 ```
 
+PAM Mastery
+-----------
+
+:)
+
+```
+Your access to this host as %u has been logged.
+Unauthorized users will be mercilessly 
+trampled by angry Luggage.
 ```
