@@ -228,6 +228,15 @@ Logs e.g. `chage -l` with `op=display aging info`:
 type=USER_CHAUTHTOK msg=audit(04/11/22 19:08:56.138:45282) : pid=15450 uid=root auid=XYZ ses=5920 msg='op=display aging info id=XYZ exe=/usr/bin/chage hostname=XYZ addr=? terminal=pts/1 res=success'
 ```
 
+## Anomalies
+
+"Common" anomalies:
+
+* `ANOM\_RBAC\_INTEGRITY\_FAIL`
+* `ANOM\_PROMISCUOUS`
+* `ANOM\_ABEND`
+* `ANOM\_LOGIN\_FAILURES`
+
 Searching the logs
 ==================
 
