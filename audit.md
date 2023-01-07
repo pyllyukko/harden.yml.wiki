@@ -232,10 +232,10 @@ type=USER_CHAUTHTOK msg=audit(04/11/22 19:08:56.138:45282) : pid=15450 uid=root 
 
 "Common" anomalies:
 
-* `ANOM\_RBAC\_INTEGRITY\_FAIL`
-* `ANOM\_PROMISCUOUS`
-* `ANOM\_ABEND`
-* `ANOM\_LOGIN\_FAILURES`
+* `ANOM_RBAC_INTEGRITY_FAIL`
+* `ANOM_PROMISCUOUS`
+* `ANOM_ABEND`
+* `ANOM_LOGIN_FAILURES`
 
 Searching the logs
 ==================
