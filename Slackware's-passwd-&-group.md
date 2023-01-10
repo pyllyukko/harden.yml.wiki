@@ -8,7 +8,7 @@ Users
 | User       | UID | Processes     |
 | ---------- | --- | ------------- |
 | bin        |   1 |               |
-| daemon     |   2 |               |
+| daemon     |   2 | `atd`         |
 | adm        |   3 |               |
 | lp         |   4 |               |
 | sync       |   5 |               |
