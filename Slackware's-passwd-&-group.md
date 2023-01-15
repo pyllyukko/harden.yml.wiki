@@ -44,6 +44,10 @@ Users
 | nobody     |  99 |               |
 | ldap       | 330 | `slapd`       |
 
+### Operator
+
+Probably some old school Unix account. At least FreeBSD [seems to use it](https://docs.freebsd.org/en/books/handbook/basics/#users-system).
+
 Groups
 ------
 
