@@ -62,6 +62,11 @@ So that means `pwhistory` is in use with the LDAP module. It would be better to 
 
 If `pam_krb5` comes after `pam_unix` (and others) you will want to use `use_first_pass` (instead of `try_first_pass`) or the `pam_krb5` will prompt for the password again.
 
+## pam\_loginuid.so
+
+* For `auditd`
+* "This PAM module should only be used for entry point applications like: login, sshd, gdm, vsftpd, crond and atd."
+
 ## /usr/share/pam-configs
 
 ### tally2
