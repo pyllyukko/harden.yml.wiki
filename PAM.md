@@ -67,6 +67,10 @@ If `pam_krb5` comes after `pam_unix` (and others) you will want to use `use_firs
 * For `auditd`
 * "This PAM module should only be used for entry point applications like: login, sshd, gdm, vsftpd, crond and atd."
 
+## /etc/pam.d/sudo-i
+
+Sudo needs to be compiled with `--with-pam-login` that "allows for a separate pam configuration for sudo's initial login mode" as stated in [INSTALL.md](https://github.com/sudo-project/sudo/blob/main/INSTALL.md).
+
 ## /usr/share/pam-configs
 
 ### tally2
