@@ -71,6 +71,16 @@ If `pam_krb5` comes after `pam_unix` (and others) you will want to use `use_firs
 
 Sudo needs to be compiled with `--with-pam-login` that "allows for a separate pam configuration for sudo's initial login mode" as stated in [INSTALL.md](https://github.com/sudo-project/sudo/blob/main/INSTALL.md).
 
+## /etc/pam.d/su-l
+
+This file is supported (or used) only by `util-linux`'s `su` and not `shadow`'s `su`.
+
+```C
+/* name of the pam configuration files. separate configs for su and su -  */
+#define PAM_SRVNAME_SU "su"
+#define PAM_SRVNAME_SU_L "su-l"
+```
+
 ## /usr/share/pam-configs
 
 ### tally2
