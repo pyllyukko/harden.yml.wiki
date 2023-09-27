@@ -82,6 +82,15 @@ This file is supported (or used) only by `util-linux`'s `su` and not `shadow`'s 
 #define PAM_SRVNAME_SU_L "su-l"
 ```
 
+## pam\_limits
+
+Do note that `pam_limits` & `limits.conf` behaves differently for the `root` user in Debian because of [027\_pam\_limits\_better\_init\_allow\_explicit\_root](https://sources.debian.org/src/pam/1.5.2-6/debian/patches-applied/027_pam_limits_better_init_allow_explicit_root/) patch.
+
+The man page says:
+
+> NOTE: group and wildcard limits are not applied to the root user. To set a limit for the root user, this field must contain the literal
+> username root.
+
 ## /usr/share/pam-configs
 
 ### tally2
