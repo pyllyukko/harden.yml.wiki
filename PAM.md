@@ -99,6 +99,8 @@ The man page for `setrlimit` states the following for `RLIMIT_NPROC`:
 >
 > The RLIMIT\_NPROC limit is not enforced for processes that have either the CAP\_SYS\_ADMIN or the CAP\_SYS\_RESOURCE capability.
 
+Apparently this holds true, as if you take a `root` shell, check it's PID and run `prlimit --nproc=0` for that PID it doesn't seem to affect anything. Except the output of `ulimit -u`.
+
 ## /usr/share/pam-configs
 
 ### tally2
