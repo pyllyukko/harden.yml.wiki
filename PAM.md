@@ -93,6 +93,8 @@ The man page says:
 > NOTE: group and wildcard limits are not applied to the root user. To set a limit for the root user, this field must contain the literal
 > username root.
 
+Somewhat related: [#917374](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=917374;msg=23)
+
 ### nproc and root
 
 The man page for `setrlimit` states the following for `RLIMIT_NPROC`:
