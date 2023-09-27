@@ -91,14 +91,13 @@ The man page says:
 > NOTE: group and wildcard limits are not applied to the root user. To set a limit for the root user, this field must contain the literal
 > username root.
 
-The man page for `setrlimit` states the following:
+The man page for `setrlimit` states the following for `RLIMIT_NPROC`:
 
-> RLIMIT\_NPROC
->        This is a limit on the number of extant process (or, more precisely on Linux, threads) for the real user ID of the calling process.  So long
->        as  the  current number of processes belonging to this process's real user ID is greater than or equal to this limit, fork(2) fails with the
->        error EAGAIN.
+> This is a limit on the number of extant process (or, more precisely on Linux, threads) for the real user ID of the calling process.  So long
+> as  the  current number of processes belonging to this process's real user ID is greater than or equal to this limit, fork(2) fails with the
+> error EAGAIN.
 >
->        The RLIMIT\_NPROC limit is not enforced for processes that have either the CAP\_SYS\_ADMIN or the CAP\_SYS\_RESOURCE capability.
+> The RLIMIT\_NPROC limit is not enforced for processes that have either the CAP\_SYS\_ADMIN or the CAP\_SYS\_RESOURCE capability.
 
 ## /usr/share/pam-configs
 
