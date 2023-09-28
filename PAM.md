@@ -93,7 +93,39 @@ The man page says:
 > NOTE: group and wildcard limits are not applied to the root user. To set a limit for the root user, this field must contain the literal
 > username root.
 
-Somewhat related: [#917374](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=917374;msg=23)
+Somewhat related Debian bugs:
+
+* [#995236: libpam-modules: pam\_limits.so always overwrites rlimits, contrary to man page and upstream behaviour](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=995236)
+* [#917374: pam: 027\_pam\_limits\_better\_init\_allow\_explicit\_root is having serious negative interactions with systemd 240](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=917374)
+* [#63230: pam\_limits.so adds limits instead of replacing them [PATCH]](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=63230) from Fri, 28 Apr 2000
+* [#62448: allow explicit limits also for root [PATCH]](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=62448) from Sat, 15 Apr 2000
+* Apparently the current `027_pam_limits_better_init_allow_explicit_root` patch is a combination of both #63230 and #62448
+
+Here is the changelog entry:
+
+> pam (0.72-8) frozen unstable; urgency=low
+>
+>  * Build depends added in previous version, closes: #60817, #61439
+>  * Allow use of ":0" in group.conf, closes: #61966
+>  * Added syslog entry to notify that a user succesfully changed their
+>    password, closes: #61724
+>  * Make pam\_unix compatible with HP-UX style NIS+ password information,
+>    patch from ldaffner@rsn.hp.com, closes: #61942
+>  * If "audit" is not enabled, don't let pam\_unix print the names of
+>    unknown users for auth attempts, closes: #61942
+>  * Fixed ttyname() parsing in pam\_access to match that of the old shadow
+>    access.conf s,/dev/,, closes: #61644
+>  * Set some sane defaults for pam\_limits.so instead of carrying over
+>    potentially bad defaults, patch from Peter Paluch
+>    <peterp@frcatel.fri.utc.sk> closes: #63230
+>  * Allow explicit (e.g. specified specifically for) limits for root,
+>    patch from Topi Miettinen <Topi.Miettinen@nic.fi>, closes: #62448
+>  * Added information to time.conf about logoutd, which is now enabled via
+>    this file.
+>  * cracklib maintainer claims this isn't a bug, closes: #54180
+>  * fixed control syntax handling which was causing segfaults, closes: #62237
+>
+> -- Ben Collins <bcollins@debian.org>  Sat, 29 Apr 2000 11:39:59 -0400
 
 ### nproc and root
 
