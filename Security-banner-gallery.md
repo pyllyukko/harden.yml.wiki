@@ -3,6 +3,7 @@ Because why not :)
 * <https://linux-audit.com/the-real-purpose-of-login-banners-on-linux/>
 * <https://www.redhat.com/sysadmin/more-lockdown-controls>
 * [Eight ways to protect SSH access on your system](https://www.redhat.com/sysadmin/eight-ways-secure-ssh): "Warning! Authorized use only. This server is the property of MyCompanyName.com"
+* Lynis requires 5 or more of the following keywords: "audit access authori condition connect consent continu criminal enforce evidence forbidden intrusion law legal legislat log monitor owner penal policy policies privacy private prohibited record restricted secure subject system terms warning" in tests `BANN-7126` & `BANN-7130` (see [tests\_banners](https://github.com/CISOfy/lynis/blob/master/include/tests_banners))
 
 system-hardening-10.2.txt
 -------------------------
