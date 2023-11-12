@@ -37,6 +37,7 @@ Log files in Slackware Linux
 |                                                                | MIT Kerberos                                                                     | `kdc.conf`:[logging](https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf_files/kdc_conf.html#logging) |                                                                                                |
 | `/var/log/docker.log`                                          | Docker                                                                           | [rc.docker](https://slackbuilds.org/slackbuilds/14.2/system/docker/config/rc.docker):`DOCKER_LOG`       |                                                                                                |
 | `/var/log/mcelog`                                              | [mcelog](https://www.mcelog.org/)                                                |                                                                                                         | `/etc/logrotate.d/mcelog`                                                                      |
+| `/var/log/ntp`                                                 | [ntp](https://www.ntp.org)                                                       |                                                                                                         | [/etc/logrotate.d/ntp](http://ftp.slackware.com/pub/slackware/slackware-current/source/n/ntp/ntp.logrotate) |
 
 Facilities
 ----------
