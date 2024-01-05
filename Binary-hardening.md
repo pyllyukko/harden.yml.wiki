@@ -48,6 +48,7 @@ Here's some thoughts about which binaries should/could be hardened:
 * SUID binaries
   * `sudo`
 * Apache/PHP
+* krb5
 
 ### TODO
 
