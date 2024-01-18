@@ -177,3 +177,43 @@ Your access to this host as %u has been logged.
 Unauthorized users will be mercilessly 
 trampled by angry Luggage.
 ```
+
+Tiger
+-----
+
+<https://www.nongnu.org/tiger/>
+
+* [issue](https://git.savannah.nongnu.org/cgit/tiger.git/tree/issue)
+* [issue.net](https://git.savannah.nongnu.org/cgit/tiger.git/tree/issue.net)
+* [issue-readme.txt](https://git.savannah.nongnu.org/cgit/tiger.git/tree/issue-readme.txt)
+
+```
+----------------------------------------------------------------------
+|         * * * * * * * W A R N I N G * * * * * * * * * *            |
+|                                                                    |
+| THIS IS A PRIVATE SYSTEM. It is for authorized use only.           |
+|                                                                    |
+| This computer system including all related equipment, network      |
+| devices (specifically including Internet access), are provided     |
+| for  AUTHORIZED USE ONLY.                                          |
+|                                                                    |
+| Users (authorized or unauthorized) have no explicit or implicit    |
+| expectation of privacy.                                            |
+|                                                                    |
+| Any or all uses of this system and all files on this system may    |
+| be intercepted, monitored, recorded, copied, audited, inspected,   |
+| and disclosed to authorized site and law enforcement personnel,    |
+| as well as authorized officials of other agencies, both domestic   |
+| and foreign.  By using this system, the user consents to such      |
+| interception, monitoring, recording, copying, auditing, inspection,|
+| and disclosure at the discretion of authorized site personnel.     |
+|                                                                    |
+| Unauthorized or improper use of this system may result in          |
+| administrative disciplinary action and civil and criminal          |
+| penalties. By continuing to use this system you indicate your      |
+| awareness of and consent to these terms and conditions of use.     |
+| LOG OFF IMMEDIATELY if you do not agree to the conditions stated   |
+| in this warning.                                                   |
+|                                                                    |
+----------------------------------------------------------------------
+```
