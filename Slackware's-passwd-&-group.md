@@ -172,6 +172,30 @@ drwxrwxrwt root/mail         0 2022-01-11 14:20 var/spool/mail/
 | usr/bin/lockfile | procmail  |
 | usr/bin/procmail | procmail  |
 
+### games
+
+Slackware 15.0:
+
+```
+$ bzcat MANIFEST.bz2 | gawk '$2 ~ /games/{print}'
+crw-rw---- root/games   15,129 2001-02-10 20:06 dev/djs1
+crw-rw---- root/games   15,130 2001-02-10 20:06 dev/djs2
+crw-rw---- root/games   15,128 2001-02-10 20:06 dev/djs0
+crw-rw---- root/games   15,131 2001-02-10 20:06 dev/djs3
+-rwxr-sr-x root/games  2572944 2021-02-13 07:56 usr/share/games/nethack/nethack
+-rwxr-sr-x root/games    14552 2021-02-13 07:56 usr/share/games/nethack/recover
+drwxrwxr-x root/games        0 2021-02-13 07:56 var/lib/nethack/
+-rw-rw-r-- root/games     4875 2021-02-13 07:56 var/lib/nethack/license
+-rw-rw-r-- root/games        0 2021-02-13 07:56 var/lib/nethack/logfile
+-rw-rw-r-- root/games  1383064 2021-02-13 07:56 var/lib/nethack/nhdat
+-rw-rw-r-- root/games        0 2021-02-13 07:56 var/lib/nethack/perm
+-rw-rw-r-- root/games        0 2021-02-13 07:56 var/lib/nethack/record
+drwxrwxr-x root/games        0 2021-02-13 07:56 var/lib/nethack/save/
+-rw-rw-r-- root/games    16756 2021-02-13 07:56 var/lib/nethack/symbols
+-rw-rw-r-- root/games     5718 2021-02-13 07:56 var/lib/nethack/sysconf
+-rw-rw-r-- root/games        0 2021-02-13 07:56 var/lib/nethack/xlogfile
+```
+
 3.3
 ---
 
