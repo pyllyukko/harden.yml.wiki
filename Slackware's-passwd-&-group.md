@@ -115,6 +115,21 @@ drwxr-xr-x root/bin          0 2003-06-06 00:37 usr/sbin/
 > conscious daemons run as dedicated users. The daemon user is also handy for
 > locally installed daemons.
 
+In Slackware 15.0 daemon owns the following files (`bzcat MANIFEST.bz2 | gawk '$2 ~ /daemon/{print}'`):
+
+```
+++========================================
+||
+||   Package:  ./ap/at-3.2.4-x86_64-1.txz
+||
+++========================================
+-rw-r----- root/daemon     144 2022-01-30 14:07 etc/at.deny.new
+-rwsr-sr-x daemon/daemon 56288 2022-01-30 14:07 usr/bin/at
+drwxrwx--T daemon/daemon     0 2022-01-30 14:07 var/spool/atjobs/
+-rw------- daemon/daemon     0 2022-01-30 14:07 var/spool/atjobs/.SEQ
+drwxrwx--T daemon/daemon     0 2022-01-30 14:07 var/spool/atspool/
+```
+
 ### lp
 
 (Debian)
