@@ -1,6 +1,3 @@
-at
-==
-
 Out of the box, `at` works in such a way that it's SUID&SGID daemon (default perms is `6755`):
 
 ```
