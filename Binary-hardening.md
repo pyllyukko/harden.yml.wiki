@@ -9,6 +9,7 @@ The following technologies should be considered:
   * `--param=ssp-buffer-size=4`
 * [-D\_FORTIFY\_SOURCE=2](https://gcc.gnu.org/ml/gcc-patches/2004-09/msg02055.html)
 * [-ftrivial-auto-var-init=zero](https://gcc.gnu.org/pipermail/gcc-patches/2021-February/565514.html) (not available in the GCC version currently packaged in Slackware 15.0)
+* `-fstack-clash-protection`
 
 This can be achieved by using something like the following in SlackBuilds:
 
