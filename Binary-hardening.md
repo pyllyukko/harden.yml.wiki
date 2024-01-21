@@ -8,6 +8,7 @@ The following technologies should be considered:
   * `-fstack-protector` < `-fstack-protector-strong` < `-fstack-protector-all`
   * `--param=ssp-buffer-size=4`
 * [-D\_FORTIFY\_SOURCE=2](https://gcc.gnu.org/ml/gcc-patches/2004-09/msg02055.html)
+* [-ftrivial-auto-var-init=zero](https://gcc.gnu.org/pipermail/gcc-patches/2021-February/565514.html) (not available in the GCC version currently packaged in Slackware 15.0)
 
 This can be achieved by using something like the following in SlackBuilds:
 
@@ -63,6 +64,7 @@ Links
 * <https://security.stackexchange.com/questions/161799/why-does-checksec-sh-highlight-rpath-and-runpath-as-security-issues/165762#165762>:
   * [RPATH issue](https://wiki.debian.org/RpathIssue)
 * [Using the GNU Compiler Collection (GCC): Code Gen Options](https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html#Code-Gen-Options)
+* [Hardened compilation flags](https://madaidans-insecurities.github.io/guides/linux-hardening.html#hardened-compilation-flags)
 
 [Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
 
