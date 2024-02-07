@@ -68,7 +68,7 @@ If `pam_krb5` comes after `pam_unix` (and others) you will want to use `use_firs
 * For `auditd`
 * "This PAM module should only be used for entry point applications like: login, sshd, gdm, vsftpd, crond and atd."
 
-If the `loginuid` is immutable you might experience problems e.g. in a scenario where you login via SSH, then `sudo` to `root` and restart your SSH daemon in a non-systemd system. When you do this the `loginuid` of `sshd` gets set to that of the user who logged in with SSH and when PAM is configured with `session required pam_loginuid.so`, `sshd` is unable to change `loginuid` upon login. For a better explanation see [this post in Stack Exchange](https://unix.stackexchange.com/questions/146138/loginuid-should-be-allowed-to-change-or-not-mutable-or-not/197725#197725).
+If the `loginuid` is immutable you might experience problems e.g. in a scenario where you login via SSH, then `sudo` to `root` and restart your SSH daemon in a non-systemd system. When you do this the `loginuid` of `sshd` gets set to that of the user who logged in with SSH and `sshd` is unable to change `loginuid` upon further logins. When PAM is configured with `session required pam_loginuid.so` the logins will fail and you're unable to login at all. For a better explanation see [this post in Stack Exchange](https://unix.stackexchange.com/questions/146138/loginuid-should-be-allowed-to-change-or-not-mutable-or-not/197725#197725).
 
 You can see `pam_loginuid` failing in your logs:
 
