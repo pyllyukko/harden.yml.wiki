@@ -68,6 +68,15 @@ If `pam_krb5` comes after `pam_unix` (and others) you will want to use `use_firs
 * For `auditd`
 * "This PAM module should only be used for entry point applications like: login, sshd, gdm, vsftpd, crond and atd."
 
+If the `loginuid` is immutable you might experience problems e.g. in a scenario where you login via SSH, then `sudo` to `root` and restart your SSH daemon in a non-systemd system. When you do this the `loginuid` of `sshd` gets set to that of the user who logged in with SSH and when PAM is configured with `session required pam_loginuid.so`, `sshd` is unable to change `loginuid` upon login. For a better explanation see [this post in Stack Exchange](https://unix.stackexchange.com/questions/146138/loginuid-should-be-allowed-to-change-or-not-mutable-or-not/197725#197725).
+
+You can see `pam_loginuid` failing in your logs:
+
+```
+sshd[17265]: pam_loginuid(sshd:session): Error writing /proc/self/loginuid: Operation not permitted
+sshd[17265]: pam_loginuid(sshd:session): set_loginuid failed
+```
+
 ## /etc/pam.d/sudo-i
 
 Sudo needs to be compiled with `--with-pam-login` that "allows for a separate pam configuration for sudo's initial login mode" as stated in [INSTALL.md](https://github.com/sudo-project/sudo/blob/main/INSTALL.md).
