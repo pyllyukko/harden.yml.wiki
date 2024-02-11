@@ -24,31 +24,34 @@ Here's some thoughts about which binaries should/could be hardened:
 
 * SSH (hardened by default)
 * Communication clients:
-  * irssi (has canary, but no RELRO & PIE)
-  * mutt
-  * Pidgin
-  * BitTorrent clients
+    * irssi (has canary, but no RELRO & PIE)
+    * Pidgin
+    * BitTorrent clients
+    * Mail
+        * mutt
+        * Postfix
+        * Dovecot
 * Libraries
-  * OpenSSL
-  * GnuTLS
-  * gpgme
+    * OpenSSL
+    * GnuTLS
+    * gpgme
 * gpg
 * git
 * coreutils
 * tar
 * bzip2
 * Tools that are used against binaries etc.
-  * less
-  * strings
-  * file
-  * *sum
-  * hexdump
+    * less
+    * strings
+    * file
+    * \*sum
+    * hexdump
 * PDF readers
 * Traffic analyzers (tcpdump, wireshark)
 * Clamav
 * wget/curl
 * SUID binaries
-  * `sudo`
+    * `sudo`
 * Apache/PHP
 * krb5
 
