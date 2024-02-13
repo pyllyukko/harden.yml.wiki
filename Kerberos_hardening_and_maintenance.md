@@ -30,7 +30,7 @@ Attributes
 
 * [Addressing dictionary attack risks](https://web.mit.edu/kerberos/krb5-latest/doc/admin/dictionary.html#dictionary)
 * [MITRE ATT&CK T1558.004](https://attack.mitre.org/techniques/T1558/004/): "Adversaries may reveal credentials of accounts that have disabled Kerberos preauthentication by Password Cracking Kerberos messages."
-* [Principals](https://web.mit.edu/kerberos/krb5-latest/doc/admin/database.html#principals): " User principals should usually be created with the `+requires_preauth -allow_svr` options to help mitigate dictionary attacks."
+* [Principals](https://web.mit.edu/kerberos/krb5-latest/doc/admin/database.html#principals): "User principals should usually be created with the `+requires_preauth -allow_svr` options to help mitigate dictionary attacks."
 * Preauth is less important for generated/randomized (e.g. not password based) keys, as those should be unfeasible to crack with brute-force when strong encryption is ensured
 
 ### allow\_svr
