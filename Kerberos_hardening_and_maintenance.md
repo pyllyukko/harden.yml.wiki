@@ -12,6 +12,7 @@ Encryption
 * [Kerberos 5 Release 1.21.2](https://web.mit.edu/kerberos/krb5-1.21/):
     * "The KDC will no longer issue tickets with RC4 or triple-DES session keys unless explicitly configured with the new allow\_rc4 or allow\_des3 variables respectively."
     * "The KDC will assume that all services can handle aes256-sha1 session keys unless the service principal has a session\_enctypes string attribute."
+* [Changing the krbtgt key](https://web.mit.edu/kerberos/krb5-latest/doc/admin/database.html#changing-the-krbtgt-key): "it can be important for the krbtgt service to support multiple encryption types"
 
 ### Salts
 
