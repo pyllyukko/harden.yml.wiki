@@ -95,6 +95,7 @@ Key rotation
 * [Migrating away from older encryption types](https://web.mit.edu/kerberos/krb5-latest/doc/admin/enctypes.html#migrating-away-from-older-encryption-types)
     * "Check the `kadmin/history` principal, which should have only one key entry."
 * [Changing the krbtgt key](https://web.mit.edu/kerberos/krb5-latest/doc/admin/database.html#changing-krbtgt-key)
+    * The documentation states that "The key for this principal is created when the Kerberos database is initialized and need not be changed.", but surely key rotation is better for security. A stolen `krbtgt` is used to create [golden tickets](https://cert.europa.eu/publications/security-guidance/CERT-EU_Security_Whitepaper_2014-007/) ([T1558.001](https://attack.mitre.org/techniques/T1558/001/)).
 * [Updating the history key](https://web.mit.edu/kerberos/krb5-latest/doc/admin/database.html#updating-history-key)
 * [Updating the master key](https://web.mit.edu/kerberos/krb5-latest/doc/admin/database.html#updating-master-key)
 
