@@ -56,6 +56,20 @@ You should set this attribute to all `/admin` principals.
 * This is set by default upon DB creation on certain sensitive principals
 * [Kerberos 5 Release 1.15.5](https://web.mit.edu/kerberos/krb5-1.15/): "Add a lockdown\_keys principal attribute to prevent retrieval of the principal's keys (old or new) via the kadmin protocol. In newly created databases, this attribute is set on the krbtgt and kadmin principals."
 
+When you create the Kerberos DB with `kdb5_util create`, the following principals will have this attribute:
+
+* `K/M`
+* `kadmin/admin`
+* `kadmin/changepw`
+* `krbtgt`
+
+If you have created your DB with Kerberos version older than [commit ac2b693](https://github.com/krb5/krb5/commit/ac2b693d0ec464e0bcda4953acd79f201169f396), the `kadmin/HOST` principal will also have the `lockdown_keys` attribute.
+
+### disallow\_dup\_skey
+
+* "`-allow_dup_skey` disables user-to-user authentication for this principal by prohibiting this principal from obtaining a session key for another user."
+* You should set this for regular user principals
+
 KDC configuration
 -----------------
 
