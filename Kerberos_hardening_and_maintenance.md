@@ -34,6 +34,7 @@ Attributes
 * [Principals](https://web.mit.edu/kerberos/krb5-latest/doc/admin/database.html#principals): "User principals should usually be created with the `+requires_preauth -allow_svr` options to help mitigate dictionary attacks."
 * Preauth is less important for generated/randomized (e.g. not password based) keys, as those should be unfeasible to crack with brute-force when strong encryption is ensured
 * Preauth also enables you to see failed authentications in the logs and in the KDB
+* [RFC 6113: A Generalized Framework for Kerberos Pre-Authentication](https://www.rfc-editor.org/rfc/rfc6113.html)
 
 ### allow\_svr
 
