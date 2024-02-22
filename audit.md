@@ -43,6 +43,10 @@ Here is something else that we might be interested in:
     * `/etc/ssl/private/`
     * `~/.gnupg/private-keys-v1.d/`
     * `/etc/letsencrypt/keys/`
+    * Kerberos
+        * `kdb5_util tabdump keydata`
+        * `/etc/krb5.keytab`
+        * KDC DBs
 * Programs executed from `/tmp` and other world-writable places
 * Screen locking
 * Firewall changes
