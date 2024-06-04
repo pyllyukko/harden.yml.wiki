@@ -5,8 +5,8 @@ The following technologies should be considered:
 * [RELRO](https://tk-blog.blogspot.fi/2009/02/relro-not-so-well-known-memory.html)
 * [PIE](https://en.wikipedia.org/wiki/Position-independent_code#Position-independent_executables)
 * [Stack canaries](https://en.wikipedia.org/wiki/Buffer_overflow_protection#GNU_Compiler_Collection_.28GCC.29)
-  * `-fstack-protector` < `-fstack-protector-strong` < `-fstack-protector-all`
-  * `--param=ssp-buffer-size=4`
+    * `-fstack-protector` < `-fstack-protector-strong` < `-fstack-protector-all`
+    * `--param=ssp-buffer-size=4`
 * [-D\_FORTIFY\_SOURCE=2](https://gcc.gnu.org/ml/gcc-patches/2004-09/msg02055.html)
 * [-ftrivial-auto-var-init=zero](https://gcc.gnu.org/pipermail/gcc-patches/2021-February/565514.html) (not available in the GCC version currently packaged in Slackware 15.0)
 * `-fstack-clash-protection`
@@ -88,9 +88,9 @@ Links
 Signing
 -------
 
-Signing binaries with either ```elfsign``` or ```bsign```? Apparently ```bsign``` doesn't work against 64-bit binaries
+Signing binaries with either `elfsign` or `bsign`? Apparently `bsign` doesn't work against 64-bit binaries
 
 ## Look into
 
-* <https://github.com/struct/mms>: ```ld -z now```
+* <https://github.com/struct/mms>: `ld -z now`
 * [-static-pie](https://gcc.gnu.org/onlinedocs/gcc-9.3.0/gcc/Link-Options.html#Link-Options)
