@@ -70,6 +70,7 @@ Links
   * [RPATH issue](https://wiki.debian.org/RpathIssue)
 * [Using the GNU Compiler Collection (GCC): Code Gen Options](https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html#Code-Gen-Options)
 * [Hardened compilation flags](https://madaidans-insecurities.github.io/guides/linux-hardening.html#hardened-compilation-flags)
+* <https://gcc.gnu.org/onlinedocs/gccint/target-macros/stack-layout-and-calling-conventions/stack-smashing-protection.html>
 
 [Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
 
