@@ -7,6 +7,7 @@ The following technologies should be considered:
 * [Stack canaries](https://en.wikipedia.org/wiki/Buffer_overflow_protection#GNU_Compiler_Collection_.28GCC.29)
     * `-fstack-protector` < `-fstack-protector-strong` < `-fstack-protector-all`
     * `--param=ssp-buffer-size=4`
+    * Do note that when you're checking binary protections with [checksec.sh](https://www.trapkit.de/tools/checksec/) against `strip`ped bins, `checksec.sh` is unable to find the `__stack_chk_fail` with `readelf -s` as the symbol table section (`.symtab`) has been removed and it will print `No canary found`. You can use `rabin2 -I file | grep '^canary'` instead.
 * [-D\_FORTIFY\_SOURCE=2](https://gcc.gnu.org/ml/gcc-patches/2004-09/msg02055.html)
 * [-ftrivial-auto-var-init=zero](https://gcc.gnu.org/pipermail/gcc-patches/2021-February/565514.html) (not available in the GCC version currently packaged in Slackware 15.0)
 * `-fstack-clash-protection`
