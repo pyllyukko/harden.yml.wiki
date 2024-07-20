@@ -1,7 +1,7 @@
-Problematic AppArmor profiles.
+Problematic AppArmor profiles
+-----------------------------
 
-dhclient
---------
+### dhclient
 
 There's some issues with enforce mode:
 
@@ -23,8 +23,7 @@ Switch back to complain: ```aa-complain /etc/apparmor.d/sbin.dhclient```
 
 16.3.2020: Still applies with Debian 10.
 
-sshd
-----
+### sshd
 
 Problems ahead:
 
@@ -40,8 +39,7 @@ AVC apparmor="DENIED" operation="capable" profile="/usr/sbin/sshd" pid=4970 comm
 
 Complain: ```aa-complain /etc/apparmor.d/usr.sbin.sshd```
 
-man
----
+### man
 
 ```
 man: can't open the manpath configuration file /etc/manpath.config
@@ -51,15 +49,14 @@ Complain: ```aa-complain /etc/apparmor.d/usr.bin.man```
 
 16.3.2020: Still applies with Debian 10.
 
-logrotate
----------
+### logrotate
 
 ```
 type=AVC msg=audit(1473578605.051:569): apparmor="DENIED" operation="file_lock" profile="/etc/cron.daily/logrotate" name="/etc/logrotate.conf" pid=1984 comm="logrotate" requested_mask="k" denied_mask="k" fsuid=0 ouid=0
 type=AVC msg=audit(1473578605.051:570): apparmor="DENIED" operation="open" profile="/etc/cron.daily/logrotate" name="/etc/logrotate.d/" pid=1984 comm="logrotate" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
 ```
 
-## netstat
+### netstat
 
 ```
 audit[21572]: AVC apparmor="DENIED" operation="open" profile="netstat" name="/proc/21572/net/udplite6" pid=21572 comm="netstat" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
