@@ -1,3 +1,5 @@
+[Documentation](https://gitlab.com/apparmor/apparmor/-/wikis/Documentation)
+
 Problematic AppArmor profiles
 -----------------------------
 
