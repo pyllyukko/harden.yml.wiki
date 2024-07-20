@@ -39,8 +39,10 @@ Here's some thoughts about which binaries should/could be hardened:
 * gpg
 * git
 * coreutils
-* tar
-* bzip2
+* Archiving tools:
+    * tar
+    * bzip2
+    * rar
 * Tools that are used against binaries etc.
     * less
     * strings
