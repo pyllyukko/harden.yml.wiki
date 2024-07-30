@@ -1,4 +1,5 @@
-[Documentation](https://gitlab.com/apparmor/apparmor/-/wikis/Documentation)
+* [Documentation](https://gitlab.com/apparmor/apparmor/-/wikis/Documentation)
+* Keep an eye out for `info="profile transition not found"`. This happens when profiles have e.g. [Px](https://gitlab.com/apparmor/apparmor/-/wikis/QuickProfileLanguage#execute-permissions) ("the new process should run under another profile that matches the name of the executable") and the profile they are referring to is not in use.
 
 Problematic AppArmor profiles
 -----------------------------
