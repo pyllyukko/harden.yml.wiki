@@ -195,6 +195,7 @@ When `pam_lastlog` displays failed logins it reads the [btmp](https://en.wikiped
 | login           | [Yes](https://github.com/shadow-maint/shadow/blob/e101219ad71de11da3fdd1b3ec2620fd1a97b92c/src/login.c#L1042-L1058) |
 | su (shadow)     | No?                                                                                                                 |
 | su (util-linux) | Yes (`log_btmp()`)                                                                                                  |
+| Dovecot         | No                                                                                                                  |
 
 ### uid\_ge\_1000
 
