@@ -1,6 +1,7 @@
 ## Polyinstation
 
 * [5.11.4. Setting Up Polyinstantiated Directories](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/security-enhanced_linux/polyinstantiated-directories)
+* `PAM_NAMESPACE(8)`: Needs to be "the last line for session"
 
 ```
 pam_namespace(sshd:session): open_session - start
