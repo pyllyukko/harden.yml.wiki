@@ -82,7 +82,8 @@ Sudo needs to be compiled with `--with-pam-login` that "allows for a separate pa
 
 ## /etc/pam.d/su-l
 
-This file is supported (or used) only by `util-linux`'s `su` and not `shadow`'s `su`.
+* This file is supported (or used) only by `util-linux`'s `su` and not `shadow`'s `su`
+* See [su-common.c](https://github.com/util-linux/util-linux/blob/2bf297b55f78b77b0e585502546afa79264e693d/login-utils/su-common.c#L92-L94)
 
 ```C
 /* name of the pam configuration files. separate configs for su and su -  */
