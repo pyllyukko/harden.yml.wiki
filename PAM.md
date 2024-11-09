@@ -90,6 +90,21 @@ This file is supported (or used) only by `util-linux`'s `su` and not `shadow`'s 
 #define PAM_SRVNAME_SU_L "su-l"
 ```
 
+## /etc/pam.d/remote
+
+Comes from `util-linux`.
+
+`LOGIN(1)`:
+
+```
+-h
+    Used by other servers (such as telnetd(8) to pass the name of the remote host to login so that it can be placed in utmp and wtmp. Only the
+    superuser is allowed use this option.
+
+    Note that the -h option has an impact on the PAM service name. The standard service name is login, but with the -h option, the name is remote.
+    It is necessary to create proper PAM config files (for example, /etc/pam.d/login and /etc/pam.d/remote).
+```
+
 ## pam\_limits
 
 ### Debian
