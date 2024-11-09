@@ -2,6 +2,9 @@
 
 * [5.11.4. Setting Up Polyinstantiated Directories](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/security-enhanced_linux/polyinstantiated-directories)
 * `PAM_NAMESPACE(8)`: Needs to be "the last line for session"
+    * From [6.22. pam\_namespace](http://www.linux-pam.org/Linux-PAM-html/sag-pam_namespace.html): "as the last line for session group"
+* `pam_namespace` breaks SSH X11 forwarding, because `/tmp/.X11-unix/X*` does not exist for regular users. See [Red Hat Bugzilla – Bug 598671](https://bugzilla.redhat.com/show_bug.cgi?id=598671).
+* It might also break some Kerberos stuff, as user's tickets aren't in `/tmp` anymore from where `rpc.gssd` (which is running as `root`) tries to look for them.
 
 ```
 pam_namespace(sshd:session): open_session - start
@@ -37,11 +40,6 @@ pam_namespace(sshd:session): instance_dir /var/tmp/tmp-inst/pi
 pam_namespace(sshd:session): Protect mount of /var/tmp/tmp-inst over itself
 pam_namespace(sshd:session): namespace setup ok for pid 2676
 ```
-
-From [6.22. pam\_namespace](http://www.linux-pam.org/Linux-PAM-html/sag-pam_namespace.html): "as the last line for session group"
-
-* `pam_namespace` breaks SSH X11 forwarding, because `/tmp/.X11-unix/X*` does not exist for regular users. See [Red Hat Bugzilla – Bug 598671](https://bugzilla.redhat.com/show_bug.cgi?id=598671).
-* It might also break some Kerberos stuff, as user's tickets aren't in `/tmp` anymore from where `rpc.gssd` (which is running as `root`) tries to look for them.
 
 ## pwhistory
 
