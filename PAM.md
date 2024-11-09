@@ -91,6 +91,13 @@ Sudo needs to be compiled with `--with-pam-login` that "allows for a separate pa
 #define PAM_SRVNAME_SU_L "su-l"
 ```
 
+[SU(1)](https://github.com/util-linux/util-linux/blob/master/login-utils/su.1.adoc) (from util-linux):
+
+```
+/etc/pam.d/su-l
+    PAM configuration file if --login is specified
+```
+
 ## /etc/pam.d/remote
 
 * Comes from `util-linux`
