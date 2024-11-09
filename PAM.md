@@ -92,7 +92,8 @@ This file is supported (or used) only by `util-linux`'s `su` and not `shadow`'s 
 
 ## /etc/pam.d/remote
 
-Comes from `util-linux`.
+* Comes from `util-linux`
+* See <https://github.com/util-linux/util-linux/blob/master/Documentation/PAM-configuration.txt>
 
 `LOGIN(1)`:
 
@@ -103,6 +104,21 @@ Comes from `util-linux`.
 
     Note that the -h option has an impact on the PAM service name. The standard service name is login, but with the -h option, the name is remote.
     It is necessary to create proper PAM config files (for example, /etc/pam.d/login and /etc/pam.d/remote).
+```
+
+<http://ftp.slackware.com/pub/slackware/slackware64-15.0/ChangeLog.txt>:
+
+```
+Tue Oct 17 19:34:56 UTC 2023
+patches/packages/util-linux-2.37.4-x86_64-2_slack15.0.txz:  Rebuilt.
+  Copy /etc/pam.d/login to /etc/pam.d/remote. This is needed for /bin/login's
+  '-h' option, used (for example) by telnetd. If -h is used without
+  /etc/pam.d/remote, pam will not be configured properly, and /etc/securetty
+  will be ignored, possibly allowing root to login from a tty that is not
+  considered secure. Of course, the usual disclaimers about the security of
+  telnet/telnetd apply.
+  Thanks to HytronBG and Petri Kaukasoina.
+  (* Security fix *)
 ```
 
 ## pam\_limits
