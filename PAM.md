@@ -190,7 +190,7 @@ Apparently this holds true, as if you take a `root` shell, check it's PID and ru
 
 ### tally2
 
-TODO: DEPRECATED
+tally2 is **deprecated** in [PAM 1.5.0](https://github.com/linux-pam/linux-pam/releases/tag/v1.5.0) (see [709e37b](https://github.com/linux-pam/linux-pam/commit/709e37b7e131d35b0ec30d31f858bc6917dd2b2e)).
 
 The `auth` part needs to be at the top of the primary block, as if `pam_unix` fails, it calls `requisite pam_deny` and the execution of the stack stops and the failed attempt doesn't get counted. The priority is set to `257`, so it would be just above `pam_unix` and others.
 
@@ -203,6 +203,8 @@ ACCOUNT OPTIONS
 ```
 
 ### lastlog
+
+**Deprecated** in [PAM 1.5.3](https://github.com/linux-pam/linux-pam/releases/tag/v1.5.3) (see [357a4dd](https://github.com/linux-pam/linux-pam/commit/357a4ddbe9b4b10ebd805d2af3e32f3ead5b8816)).
 
 By default, `lastlog` is only enabled in `login`. SSH (apparently) updates the log file by itself. This is added, so that logins from display managers will also be in the list and also that SSH would report failed logins:
 
