@@ -5,7 +5,7 @@ The idea behind Debian's [cronjob](https://salsa.debian.org/pkg-security-team/jo
 
 ### Issue #1
 
-First of all, it leaves `unshadow`ed copy around, as the `TMPFILE` created in `john_start()` isn't removed in `john_stop()`. The `john_start()` removes older copies with [L133](https://salsa.debian.org/pkg-security-team/john/-/blob/debian/master/debian/extra/cronjob?ref_type=heads#L133), the the one file after the last start always remains.
+First of all, it leaves `unshadow`ed copy around, as the `TMPFILE` created in `john_start()` isn't removed in `john_stop()`. The `john_start()` removes older copies with [L133](https://salsa.debian.org/pkg-security-team/john/-/blob/debian/master/debian/extra/cronjob?ref_type=heads#L133), but the one file after the last start always remains.
 
 The script contains some hints why it is so, but it doesn't seem to work this way:
 
