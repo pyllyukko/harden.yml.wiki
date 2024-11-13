@@ -202,6 +202,14 @@ patches/packages/pam-1.6.0-x86_64-1_slack15.0.txz:  Upgraded.
   (* Security fix *)
 ```
 
+## pam\_keyinit
+
+`PAM_KEYINIT(8)`:
+
+* "Moreover this module should be included as early as possible in a PAM configuration."
+* "This module is intended primarily for use by login processes."
+* "This module should not, generally, be invoked by programs like `su`, since it is usually desirable for the key set to percolate through to the alternate context."
+
 ## /usr/share/pam-configs
 
 ### tally2
