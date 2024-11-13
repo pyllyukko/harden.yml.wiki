@@ -206,6 +206,18 @@ ACCOUNT OPTIONS
 
 **Deprecated** in [PAM 1.5.3](https://github.com/linux-pam/linux-pam/releases/tag/v1.5.3) (see [357a4dd](https://github.com/linux-pam/linux-pam/commit/357a4ddbe9b4b10ebd805d2af3e32f3ead5b8816)).
 
+Even though it's disabled by default since 1.5.3, Slackware still [has it enabled](http://ftp.slackware.com/pub/slackware/slackware64-15.0/patches/source/pam/pam.SlackBuild) in 1.6.0, which was a patch released in 2024-01-26:
+
+```
+Fri Jan 26 20:59:27 UTC 2024
+patches/packages/pam-1.6.0-x86_64-1_slack15.0.txz:  Upgraded.
+  pam_namespace.so: fixed a possible local denial-of-service vulnerability.
+  For more information, see:
+    https://seclists.org/oss-sec/2024/q1/31
+    https://www.cve.org/CVERecord?id=CVE-2024-22365
+  (* Security fix *)
+```
+
 By default, `lastlog` is only enabled in `login`. SSH (apparently) updates the log file by itself. This is added, so that logins from display managers will also be in the list and also that SSH would report failed logins:
 
 ```
