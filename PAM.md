@@ -208,7 +208,7 @@ patches/packages/pam-1.6.0-x86_64-1_slack15.0.txz:  Upgraded.
 
 tally2 is **deprecated** in [PAM 1.5.0](https://github.com/linux-pam/linux-pam/releases/tag/v1.5.0) (see [709e37b](https://github.com/linux-pam/linux-pam/commit/709e37b7e131d35b0ec30d31f858bc6917dd2b2e)).
 
-tally2 pam-config was replaced with faillock in f712cd1.
+tally2 pam-config was replaced with faillock in [f712cd1](https://github.com/pyllyukko/harden.yml/commit/f712cd138b0d3d686bdb3145a1b430b07ba958c7).
 
 The `auth` part needs to be at the top of the primary block, as if `pam_unix` fails, it calls `requisite pam_deny` and the execution of the stack stops and the failed attempt doesn't get counted. The priority is set to `257`, so it would be just above `pam_unix` and others.
 
