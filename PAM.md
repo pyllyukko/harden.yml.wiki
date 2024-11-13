@@ -208,6 +208,8 @@ patches/packages/pam-1.6.0-x86_64-1_slack15.0.txz:  Upgraded.
 
 tally2 is **deprecated** in [PAM 1.5.0](https://github.com/linux-pam/linux-pam/releases/tag/v1.5.0) (see [709e37b](https://github.com/linux-pam/linux-pam/commit/709e37b7e131d35b0ec30d31f858bc6917dd2b2e)).
 
+tally2 pam-config was replaced with faillock in f712cd1.
+
 The `auth` part needs to be at the top of the primary block, as if `pam_unix` fails, it calls `requisite pam_deny` and the execution of the stack stops and the failed attempt doesn't get counted. The priority is set to `257`, so it would be just above `pam_unix` and others.
 
 The `account` part doesn't seem to be needed, but is added just in case. Adding it to the additional block should be sufficient. As it's function is to deny access in case of failed logins, it is executed if some other module doesn't block the access before. End result is the same -> no access.
