@@ -1,4 +1,6 @@
-## Polyinstation
+## Modules
+
+### Polyinstation
 
 * [5.11.4. Setting Up Polyinstantiated Directories](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/security-enhanced_linux/polyinstantiated-directories)
 * `PAM_NAMESPACE(8)`: Needs to be "the last line for session"
@@ -41,7 +43,7 @@ pam_namespace(sshd:session): Protect mount of /var/tmp/tmp-inst over itself
 pam_namespace(sshd:session): namespace setup ok for pid 2676
 ```
 
-## pwhistory
+### pwhistory
 
 `pwhistory` is a bit problematic in Debian when e.g. `ldap` is also used. As the man page says: "In general, it does not make much sense to use this module in conjunction with NIS or LDAP, since the old passwords are stored on the local machine and are not available on another machine for password history checking.".
 
@@ -56,13 +58,13 @@ password        [success=1 default=ignore]      pam_ldap.so minimum_uid=1000 try
 
 So that means `pwhistory` is in use with the LDAP module. It would be better to use the `remember` option with `pam_unix`, as then it would apply only to local accounts.
 
-## pam\_krb5
+### pam\_krb5
 
 <https://www.eyrie.org/~eagle/software/pam-krb5/>
 
 If `pam_krb5` comes after `pam_unix` (and others) you will want to use `use_first_pass` (instead of `try_first_pass`) or the `pam_krb5` will prompt for the password again.
 
-## pam\_loginuid.so
+### pam\_loginuid.so
 
 * For `auditd`
 * "This PAM module should only be used for entry point applications like: login, sshd, gdm, vsftpd, crond and atd."
@@ -76,62 +78,9 @@ sshd[17265]: pam_loginuid(sshd:session): Error writing /proc/self/loginuid: Oper
 sshd[17265]: pam_loginuid(sshd:session): set_loginuid failed
 ```
 
-## /etc/pam.d/sudo-i
+### pam\_limits
 
-Sudo needs to be compiled with `--with-pam-login` that "allows for a separate pam configuration for sudo's initial login mode" as stated in [INSTALL.md](https://github.com/sudo-project/sudo/blob/main/INSTALL.md).
-
-## /etc/pam.d/su-l
-
-* This file is supported (or used) only by `util-linux`'s `su` and not `shadow`'s `su`
-* See [su-common.c](https://github.com/util-linux/util-linux/blob/2bf297b55f78b77b0e585502546afa79264e693d/login-utils/su-common.c#L92-L94)
-
-```C
-/* name of the pam configuration files. separate configs for su and su -  */
-#define PAM_SRVNAME_SU "su"
-#define PAM_SRVNAME_SU_L "su-l"
-```
-
-[SU(1)](https://github.com/util-linux/util-linux/blob/master/login-utils/su.1.adoc) (from util-linux):
-
-```
-/etc/pam.d/su-l
-    PAM configuration file if --login is specified
-```
-
-## /etc/pam.d/remote
-
-* Comes from `util-linux`
-* See <https://github.com/util-linux/util-linux/blob/master/Documentation/PAM-configuration.txt>
-
-`LOGIN(1)`:
-
-```
--h
-    Used by other servers (such as telnetd(8) to pass the name of the remote host to login so that it can be placed in utmp and wtmp. Only the
-    superuser is allowed use this option.
-
-    Note that the -h option has an impact on the PAM service name. The standard service name is login, but with the -h option, the name is remote.
-    It is necessary to create proper PAM config files (for example, /etc/pam.d/login and /etc/pam.d/remote).
-```
-
-<http://ftp.slackware.com/pub/slackware/slackware64-15.0/ChangeLog.txt>:
-
-```
-Tue Oct 17 19:34:56 UTC 2023
-patches/packages/util-linux-2.37.4-x86_64-2_slack15.0.txz:  Rebuilt.
-  Copy /etc/pam.d/login to /etc/pam.d/remote. This is needed for /bin/login's
-  '-h' option, used (for example) by telnetd. If -h is used without
-  /etc/pam.d/remote, pam will not be configured properly, and /etc/securetty
-  will be ignored, possibly allowing root to login from a tty that is not
-  considered secure. Of course, the usual disclaimers about the security of
-  telnet/telnetd apply.
-  Thanks to HytronBG and Petri Kaukasoina.
-  (* Security fix *)
-```
-
-## pam\_limits
-
-### Debian
+#### Debian
 
 Do note that `pam_limits` & `limits.conf` behaves differently for the `root` user in Debian because of [027\_pam\_limits\_better\_init\_allow\_explicit\_root](https://sources.debian.org/src/pam/1.5.2-6/debian/patches-applied/027_pam_limits_better_init_allow_explicit_root/) patch.
 
@@ -174,7 +123,7 @@ Here is the changelog entry:
 >
 > -- Ben Collins <bcollins@debian.org>  Sat, 29 Apr 2000 11:39:59 -0400
 
-### nproc and root
+#### nproc and root
 
 The man page for `setrlimit` states the following for `RLIMIT_NPROC`:
 
@@ -186,7 +135,7 @@ The man page for `setrlimit` states the following for `RLIMIT_NPROC`:
 
 Apparently this holds true, as if you take a `root` shell, check it's PID and run `prlimit --nproc=0` for that PID it doesn't seem to affect anything. Except the output of `ulimit -u`.
 
-## pam\_lastlog (in general)
+### pam\_lastlog (in general)
 
 **Deprecated** in [PAM 1.5.3](https://github.com/linux-pam/linux-pam/releases/tag/v1.5.3) (see [357a4dd](https://github.com/linux-pam/linux-pam/commit/357a4ddbe9b4b10ebd805d2af3e32f3ead5b8816)).
 
@@ -202,13 +151,68 @@ patches/packages/pam-1.6.0-x86_64-1_slack15.0.txz:  Upgraded.
   (* Security fix *)
 ```
 
-## pam\_keyinit
+### pam\_keyinit
 
 `PAM_KEYINIT(8)`:
 
 * "Moreover this module should be included as early as possible in a PAM configuration."
 * "This module is intended primarily for use by login processes."
 * "This module should not, generally, be invoked by programs like `su`, since it is usually desirable for the key set to percolate through to the alternate context."
+
+## Configurations
+
+### /etc/pam.d/sudo-i
+
+Sudo needs to be compiled with `--with-pam-login` that "allows for a separate pam configuration for sudo's initial login mode" as stated in [INSTALL.md](https://github.com/sudo-project/sudo/blob/main/INSTALL.md).
+
+### /etc/pam.d/su-l
+
+* This file is supported (or used) only by `util-linux`'s `su` and not `shadow`'s `su`
+* See [su-common.c](https://github.com/util-linux/util-linux/blob/2bf297b55f78b77b0e585502546afa79264e693d/login-utils/su-common.c#L92-L94)
+
+```C
+/* name of the pam configuration files. separate configs for su and su -  */
+#define PAM_SRVNAME_SU "su"
+#define PAM_SRVNAME_SU_L "su-l"
+```
+
+[SU(1)](https://github.com/util-linux/util-linux/blob/master/login-utils/su.1.adoc) (from util-linux):
+
+```
+/etc/pam.d/su-l
+    PAM configuration file if --login is specified
+```
+
+### /etc/pam.d/remote
+
+* Comes from `util-linux`
+* See <https://github.com/util-linux/util-linux/blob/master/Documentation/PAM-configuration.txt>
+
+`LOGIN(1)`:
+
+```
+-h
+    Used by other servers (such as telnetd(8) to pass the name of the remote host to login so that it can be placed in utmp and wtmp. Only the
+    superuser is allowed use this option.
+
+    Note that the -h option has an impact on the PAM service name. The standard service name is login, but with the -h option, the name is remote.
+    It is necessary to create proper PAM config files (for example, /etc/pam.d/login and /etc/pam.d/remote).
+```
+
+<http://ftp.slackware.com/pub/slackware/slackware64-15.0/ChangeLog.txt>:
+
+```
+Tue Oct 17 19:34:56 UTC 2023
+patches/packages/util-linux-2.37.4-x86_64-2_slack15.0.txz:  Rebuilt.
+  Copy /etc/pam.d/login to /etc/pam.d/remote. This is needed for /bin/login's
+  '-h' option, used (for example) by telnetd. If -h is used without
+  /etc/pam.d/remote, pam will not be configured properly, and /etc/securetty
+  will be ignored, possibly allowing root to login from a tty that is not
+  considered secure. Of course, the usual disclaimers about the security of
+  telnet/telnetd apply.
+  Thanks to HytronBG and Petri Kaukasoina.
+  (* Security fix *)
+```
 
 ## /usr/share/pam-configs
 
