@@ -1,6 +1,9 @@
 * Promiscuous
 * [Understanding Audit Log Files](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/security_guide/sec-understanding_audit_log_files)
 * [Audit Record Types](https://access.redhat.com/articles/4409591#audit-record-types-2)
+* Shadow suite needs to be configured with `--with-audit` to support auditing. This is not the case with Slackware (see [shadow.SlackBuild](http://ftp.slackware.com/pub/slackware/slackware64-15.0/source/a/shadow/shadow.SlackBuild)).
+* OpenSSH has `--with-audit=module`, where `modules=debug,bsm,linux`
+    * Not used in Slackware (see [openssh.SlackBuild](http://ftp.slackware.com/pub/slackware/slackware64-15.0/patches/source/openssh/openssh.SlackBuild))
 
 Rules
 =====
