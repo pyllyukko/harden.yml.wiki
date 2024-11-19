@@ -189,6 +189,24 @@ Selected time for report: 01/01/21 00:00:00 - 24/03/21 07:03:15.025
 Number of crypto events: 2466043
 ```
 
+Exceptions to CIS Debian Linux 12 Benchmark v1.1.0 - 09-26-2024
+---------------------------------------------------------------
+
+| CIS section                                                                              | Key              | Description                                                                                                                               |
+| ---------------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 6.2.3.1 Ensure changes to system administration scope (sudoers) is collected             | `scope`          | Rules exist in [30-stig.rules](https://github.com/linux-audit/audit-userspace/blob/master/rules/30-stig.rules), but with different syntax |
+| 6.2.3.2 Ensure actions as another user are always logged                                 | `user_emulation` |                                                                                                                                           |
+| 6.2.3.3 Ensure events that modify the sudo log file are collected                        | `sudo_log_file`  | `sudo.log` is not being used                                                                                                              |
+| 6.2.3.4 Ensure events that modify date and time information are collected                | `time-change`    |                                                                                                                                           |
+| 6.2.3.5 Ensure events that modify the system's network environment are collected         | `system-locale`  | Rules exist in `30-stig.rules` & `network.rules.new`, but with different syntax                                                           |
+| 6.2.3.6 Ensure use of privileged commands are collected                                  | `privileged`     | Created with `31-privileged.rules`, but TODO                                                                                              |
+| 6.2.3.8 Ensure events that modify user/group information are collected                   | `identity`       | Rules exist in `30-stig.rules` & `identity.rules.new`, but with different syntax                                                          |
+| 6.2.3.9 Ensure discretionary access control permission modification events are collected | `perm_mod`       |                                                                                                                                           |
+| 6.2.3.11 Ensure session initiation information is collected                              | `session`        |                                                                                                                                           |
+| 6.2.3.12 Ensure login and logout events are collected                                    | `logins`         | Rules exist in `30-stig.rules`, but with different syntax                                                                                 |
+| 6.2.3.13 Ensure file deletion events by users are collected                              | `delete`         |                                                                                                                                           |
+| 6.2.3.14 Ensure events that modify the system's Mandatory Access Controls are collected  | `MAC-policy`     |                                                                                                                                           |
+
 Message types
 =============
 
