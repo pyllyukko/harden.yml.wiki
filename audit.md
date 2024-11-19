@@ -325,7 +325,7 @@ Event ID in `aureport` is the last field of the output labeled `event`:
 Notes
 =====
 
-* pam_loginuid.so enables the login auditing (```type=USER_LOGIN```)
+* `pam_loginuid.so` enables the login auditing (```type=USER_LOGIN```)
 
 From <https://listman.redhat.com/archives/linux-audit/2021-January/msg00039.html>:
 
