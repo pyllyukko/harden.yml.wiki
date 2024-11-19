@@ -4,6 +4,7 @@
 * Shadow suite needs to be configured with `--with-audit` to support auditing. This is not the case with Slackware (see [shadow.SlackBuild](http://ftp.slackware.com/pub/slackware/slackware64-15.0/source/a/shadow/shadow.SlackBuild)).
 * OpenSSH has `--with-audit=module`, where `modules=debug,bsm,linux`
     * Not used in Slackware (see [openssh.SlackBuild](http://ftp.slackware.com/pub/slackware/slackware64-15.0/patches/source/openssh/openssh.SlackBuild))
+* Slackware configures PAM with `--disable-audit` (see [pam.SlackBuild](http://ftp.slackware.com/pub/slackware/slackware64-15.0/patches/source/pam/pam.SlackBuild))
 
 Rules
 =====
