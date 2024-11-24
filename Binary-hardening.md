@@ -59,6 +59,24 @@ Here's some thoughts about which binaries should/could be hardened:
 * krb5
 * OpenLDAP
 
+Checking binaries
+-----------------
+
+You can use [checksec.sh](https://www.trapkit.de/tools/checksec/) to check binary hardenings. Do note, that the stack canary check will not work for `strip`ped binaries, as the symbols do not exist and `checksec.sh` tries to look for `__stack_chk_fail` (in `.dynstr` section).
+
+### radare2
+
+You can use [radare2](https://rada.re/n/radare2.html) to check hardenings:
+
+```
+$ rabin2 -I $(which ssh) | grep '^\(canary\|nx\|pic\|relro\|rpath\)\b'
+canary   true
+nx       true
+pic      true
+relro    full
+rpath    NONE
+```
+
 ### TODO
 
 `ldd` all the bins and find the most common libraries to harden.
@@ -74,6 +92,7 @@ Links
 * [Using the GNU Compiler Collection (GCC): Code Gen Options](https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html#Code-Gen-Options)
 * [Hardened compilation flags](https://madaidans-insecurities.github.io/guides/linux-hardening.html#hardened-compilation-flags)
 * <https://gcc.gnu.org/onlinedocs/gccint/target-macros/stack-layout-and-calling-conventions/stack-smashing-protection.html>
+* [Learning Linux Binary Analysis](https://www.packtpub.com/en-us/product/learning-linux-binary-analysis-9781782167105)
 
 [Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
 
