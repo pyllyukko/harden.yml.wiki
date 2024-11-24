@@ -58,6 +58,7 @@ Here's some thoughts about which binaries should/could be hardened:
 * Apache/PHP
 * krb5
 * OpenLDAP
+* PAM
 
 Checking binaries
 -----------------
