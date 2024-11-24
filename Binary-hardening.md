@@ -87,6 +87,10 @@ Here's some thoughts about which binaries should/could be hardened:
 * OpenLDAP
 * PAM
 
+### TODO
+
+`ldd` all the bins and find the most common libraries to harden.
+
 Checking binaries
 -----------------
 
@@ -104,10 +108,6 @@ pic      true
 relro    full
 rpath    NONE
 ```
-
-### TODO
-
-`ldd` all the bins and find the most common libraries to harden.
 
 Links
 -----
