@@ -1,3 +1,6 @@
+Hardening flags
+---------------
+
 To protect against various threats, it would be good to harden at least some binaries and libraries with various memory protections / binary hardening.
 
 The following technologies should be considered:
@@ -17,6 +20,30 @@ This can be achieved by using something like the following in SlackBuilds:
 ```
 SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all --param=ssp-buffer-size=4 -D_FORTIFY_SOURCE=2"
 ```
+
+## PIE
+
+Some packages can not be built with PIE, when they try to build shared libraries with it, and you can see the build failing for example like this:
+
+```
+building shared krb5support library (0.1)
+set -x; objlist=`set -x && perl -p -e 'BEGIN { $SIG{__WARN__} = sub {die @_} }; $e=$ARGV; $e =~ s/OBJS\...$//; s/^/ /; s/ $//; s/ / $e/g;' OBJS.SH` && gcc -shared -fPIC -Wl,-h,libkrb5support.so.0 -Wl,--no-undefined -o libkrb5support.so.0.1 $objlist -Wl,--enable-new-dtags -Wl,-rpath -Wl,/usr/lib64 -L../../lib -lkeyutils -lresolv  -ldl  -Wl,--version-script binutils.versions 
+++ set -x
+++ perl -p -e 'BEGIN { $SIG{__WARN__} = sub {die @_} }; $e=$ARGV; $e =~ s/OBJS\...$//; s/^/ /; s/ $//; s/ / $e/g;' OBJS.SH
++ objlist=' threads.so init-addrinfo.so plugins.so errors.so k5buf.so gmt_mktime.so fake-addrinfo.so utf8.so utf8_conv.so zap.so path.so base64.so json.so hex.so hashtab.so bcmp.so strerror_r.so dir_filenames.so strlcpy.so'
++ gcc -shared -fPIC -Wl,-h,libkrb5support.so.0 -Wl,--no-undefined -o libkrb5support.so.0.1 threads.so init-addrinfo.so plugins.so errors.so k5buf.so gmt_mktime.so fake-addrinfo.so utf8.so utf8_conv.so zap.so path.so base64.so json.so hex.so hashtab.so bcmp.so strerror_r.so dir_filenames.so strlcpy.so -Wl,--enable-new-dtags -Wl,-rpath -Wl,/usr/lib64 -L../../lib -lkeyutils -lresolv -ldl -Wl,--version-script binutils.versions
+/usr/bin/ld: utf8_conv.so: warning: relocation against `krb5int_utf8_mintab' in read-only section `.text'
+/usr/bin/ld: threads.so: relocation R_X86_64_PC32 against symbol `stderr@@GLIBC_2.2.5' can not be used when making a shared object; recompile with -fPIC
+/usr/bin/ld: final link failed: bad value
+collect2: error: ld returned 1 exit status
+make[2]: *** [Makefile:925: libkrb5support.so.0.1] Error 1
+make[2]: Leaving directory '/tmp/krb5-1.21.3/src/util/support'
+make[1]: *** [Makefile:857: all-recurse] Error 1
+make[1]: Leaving directory '/tmp/krb5-1.21.3/src/util'
+make: *** [Makefile:1521: all-recurse] Error 1
+```
+
+In these cases you need to remove the `-fPIE -pie` from `SLKCFLAGS`.
 
 Which binaries
 --------------
