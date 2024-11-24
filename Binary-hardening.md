@@ -21,7 +21,7 @@ This can be achieved by using something like the following in SlackBuilds:
 SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all --param=ssp-buffer-size=4 -D_FORTIFY_SOURCE=2"
 ```
 
-## PIE
+### PIE
 
 Some packages can not be built with PIE, when they try to build shared libraries with it, and you can see the build failing for example like this:
 
