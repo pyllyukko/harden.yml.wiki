@@ -5,6 +5,7 @@
 * OpenSSH has `--with-audit=module`, where `modules=debug,bsm,linux`
     * Not used in Slackware (see [openssh.SlackBuild](http://ftp.slackware.com/pub/slackware/slackware64-15.0/patches/source/openssh/openssh.SlackBuild))
 * Slackware configures PAM with `--disable-audit` (see [pam.SlackBuild](http://ftp.slackware.com/pub/slackware/slackware64-15.0/patches/source/pam/pam.SlackBuild))
+* Sudo has `--with-linux-audit`
 
 Rules
 =====
@@ -372,6 +373,20 @@ From <https://listman.redhat.com/archives/linux-audit/2020-September/msg00006.ht
     227 type=USER_END
     227 type=USER_START
 ```
+
+Remote logging
+==============
+
+Client that sends audit event forward:
+
+* `/etc/audit/plugins.d/au-remote.conf` needs to have `active = yes`
+* Configure at least the following into `/etc/audit/audisp-remote.conf`:
+    * `remote_server`
+    * `port = 60`
+    * `local_port = 60` ("This is a security mechanism to prevent untrusted user space apps from injecting events into the audit daemon.")
+    * `AUDISP-REMOTE(8)`: "If  you  are aggregating multiple machines, you should edit auditd.conf to set the name_format to something meaningful and the log_format to enriched. This way you can tell where the event came from and have the user name and groups resolved locally before it is sent off of the machine."
+
+For server you need to set the `tcp_listen_port` setting in `/etc/audit/auditd.conf`.
 
 References
 ==========
