@@ -7,7 +7,7 @@ Network
 -------
 
 * TCP wrappers
-* IP stack hardening (```sysctl.conf```)
+* IP stack hardening (`sysctl.conf`)
 * Disable IPv6 if not needed
 
 ### Basic firewall
@@ -26,7 +26,7 @@ Services
 
 * SSH hardening
 * Make sure NTP is running
-* ```su```/```sudo```?
+* `su`/`sudo`?
 
 ### To disable
 
@@ -37,11 +37,11 @@ User accounts
 -------------
 
 * Lock down system accounts
-* Create ```ftpusers```
+* Create `ftpusers`
 * Disable unnecessary shells
-* ```TMOUT```
-* Configure ```securetty```
-* Configure ```/etc/login.access``` || ```/etc/security/access.conf```
+* `TMOUT`
+* Configure `securetty`
+* Configure `/etc/login.access` || `/etc/security/access.conf`
 * Restrict at & cron
 
 ### Passwords
@@ -58,7 +58,7 @@ Disable stuff with `/etc/modprobe.d/`.
 File system
 -----------
 
-* ```fstab``` hardening
+* `fstab` hardening
 
 System
 ------
@@ -66,8 +66,9 @@ System
 * System accounting (sysstat)
 * Auditing
 * CA certs
-* ```ulimit```?
+* `ulimit`?
 * Disable core dumps
 * Create legal banners if needed
 * Consider log retention time
 * Enable [YAMA](https://www.kernel.org/doc/Documentation/security/Yama.txt)
+* `umask`
