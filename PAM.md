@@ -161,6 +161,11 @@ patches/packages/pam-1.6.0-x86_64-1_slack15.0.txz:  Upgraded.
 * "This module is intended primarily for use by login processes."
 * "This module should not, generally, be invoked by programs like `su`, since it is usually desirable for the key set to percolate through to the alternate context."
 
+### pam\_faillock
+
+* [FAILLOCK\_DEFAULT\_TALLYDIR](https://github.com/linux-pam/linux-pam/blob/ab30f16cc7021f8d9b8446e050fd1e384d282c92/modules/pam_faillock/faillock.h#L69)
+* `preauth` [seems to return PAM\_AUTH\_ERR](https://github.com/linux-pam/linux-pam/blob/ab30f16cc7021f8d9b8446e050fd1e384d282c92/modules/pam_faillock/pam_faillock.c#L484-L489)
+
 ## Configurations
 
 ### /etc/pam.d/sudo-i
