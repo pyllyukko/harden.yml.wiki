@@ -1,4 +1,4 @@
-PAM return values can been sen in [\_pam\_types.h](https://github.com/linux-pam/linux-pam/blob/ab30f16cc7021f8d9b8446e050fd1e384d282c92/libpam/include/security/_pam_types.h#L27-L84).
+PAM return values can been sen in [\_pam\_types.h](https://github.com/linux-pam/linux-pam/blob/ab30f16cc7021f8d9b8446e050fd1e384d282c92/libpam/include/security/_pam_types.h#L27-L84) and `PAM(3)`.
 
 ## Modules
 
