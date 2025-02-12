@@ -1,5 +1,7 @@
 :construction: UNDER CONSTRUCTION :construction:
 
+Related issue: [#31](https://github.com/pyllyukko/harden.yml/issues/31)
+
 ## PATH
 
 Running `rbash -c /bin/bash` naturally doesn't work, but `rbash -c bash` will work when `bash` is in `PATH`.
