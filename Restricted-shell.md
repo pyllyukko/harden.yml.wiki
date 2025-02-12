@@ -10,3 +10,9 @@ Bash's builtin `PATH`:
 
 * <https://github.com/bminor/bash/blob/master/variables.c#L552>
 * <https://github.com/bminor/bash/blob/6794b5478f660256a1023712b5fc169196ed0a22/config-top.h#L63-L67>
+
+## Shell escapes
+
+* Use `rvim` instead of `vim`
+    * And `rview` instead of `view`
+* `LESSSECURE`
