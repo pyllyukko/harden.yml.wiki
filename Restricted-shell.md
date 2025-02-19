@@ -35,6 +35,7 @@ static bool is_restricted_shell (const char *sh)
 
 * [Some Environment Variables are Dangerous](https://tldp.org/HOWTO/Secure-Programs-HOWTO/environment-variables.html#ENV-VARS-DANGEROUS): `IFS`
 * `rbash` handles `SHELL`, `PATH`, `HISTFILE`, `ENV` and `BASH_ENV`
+    * :warning: Although it does not seem apply for startup files!
 * `VISUAL` & `PAGER`
 
 ### PATH
@@ -68,6 +69,7 @@ fi
 * `env`
 * `find` (`-exec`)
 * [Learning the vi Editor: Shell escape](https://en.wikibooks.org/wiki/Learning_the_vi_Editor/Details#Shell_escape)
+* If we do not `typeset -r PATH` in `/etc/profile` in Debian, it is possible to modify it e.g. from `$HOME/.profile`
 
 ### Protections
 
