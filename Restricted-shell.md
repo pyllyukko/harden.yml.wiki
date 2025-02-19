@@ -5,6 +5,9 @@
 * [The Restricted Shell](https://www.gnu.org/software/bash/manual/html_node/The-Restricted-Shell.html)
 * <https://en.wikipedia.org/wiki/Restricted_shell#Weaknesses_of_a_restricted_shell>: "The restricted shell is not secure."
 * [Bash Startup Files](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
+* [CVE-2016-9401](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-9401)
+* [Re: Restricted Bash - Not so restrictive (in 4.2 as well)](https://lists.gnu.org/archive/html/bug-bash/2012-01/msg00048.html)
+* [Restricted Accounts And Vi(m) Tricks in Linux And Unix](https://linuxshellaccount.blogspot.com/2008/05/restricted-accounts-and-vim-tricks-in.html)
 
 [chsh(1) — Linux manual page](https://www.man7.org/linux//man-pages/man1/chsh.1@@shadow-utils.html):
 
@@ -34,9 +37,12 @@ static bool is_restricted_shell (const char *sh)
 ## Environment variables
 
 * [Some Environment Variables are Dangerous](https://tldp.org/HOWTO/Secure-Programs-HOWTO/environment-variables.html#ENV-VARS-DANGEROUS): `IFS`
+    * [AIX IFS Vulnerability](https://web.archive.org/web/20210208224049/http://www.securityfocus.com/bid/454/exploit/)
+    * [Restricted Accounts And Vi(m) Tricks in Linux And Unix](https://linuxshellaccount.blogspot.com/2008/05/restricted-accounts-and-vim-tricks-in.html) also has examples of `IFS`
 * `rbash` handles `SHELL`, `PATH`, `HISTFILE`, `ENV` and `BASH_ENV`
     * :warning: Although it does not seem apply for startup files!
 * `VISUAL` & `PAGER`
+* [Bash Variables](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html)
 
 ### PATH
 
@@ -70,6 +76,18 @@ fi
 * `find` (`-exec`)
 * [Learning the vi Editor: Shell escape](https://en.wikibooks.org/wiki/Learning_the_vi_Editor/Details#Shell_escape)
 * If we do not `typeset -r PATH` in `/etc/profile` in Debian, it is possible to modify it e.g. from `$HOME/.profile`
+
+<https://github.com/vim/vim/commit/3849992b16011e36a5cb5be4b127f843389b96fd>:
+
+```
+commit 3849992b16011e36a5cb5be4b127f843389b96fd (tag: v7.4.1777)
+Author: Bram Moolenaar <Bram@vim.org>
+Date:   Fri Apr 22 20:46:52 2016 +0200
+
+    patch 7.4.1777
+    Problem:    Newly added features can escape the sandbox.
+    Solution:   Add checks for restricted and secure. (Yasuhiro Matsumoto)
+```
 
 ### Protections
 
