@@ -2,6 +2,10 @@ PAM return values can been sen in [\_pam\_types.h](https://github.com/linux-pam/
 
 ## Modules
 
+### pam\_env
+
+> Since setting of PAM environment variables can have side effects to other modules, this module should be the last one on the stack.
+
 ### Polyinstation
 
 * [5.11.4. Setting Up Polyinstantiated Directories](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/security-enhanced_linux/polyinstantiated-directories)
