@@ -9,7 +9,7 @@ List of places you can configure umask.
 
 ## PAM
 
-* [pam_umask](http://linux-pam.org/Linux-PAM-html/sag-pam_umask.html)
+* [pam\_umask](http://linux-pam.org/Linux-PAM-html/sag-pam_umask.html)
 
 ## Non-PAM (shadow)
 

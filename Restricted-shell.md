@@ -3,6 +3,8 @@
 * Related issue: [#31](https://github.com/pyllyukko/harden.yml/issues/31)
 * [Escaping Restricted Linux Shells](https://www.sans.org/blog/escaping-restricted-linux-shells/)
 * [The Restricted Shell](https://www.gnu.org/software/bash/manual/html_node/The-Restricted-Shell.html)
+* <https://en.wikipedia.org/wiki/Restricted_shell#Weaknesses_of_a_restricted_shell>: "The restricted shell is not secure."
+* [Bash Startup Files](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 
 [chsh(1) — Linux manual page](https://www.man7.org/linux//man-pages/man1/chsh.1@@shadow-utils.html):
 
@@ -29,14 +31,35 @@ static bool is_restricted_shell (const char *sh)
 }
 ```
 
-## PATH
+## Environment variables
 
-Running `rbash -c /bin/bash` naturally doesn't work, but `rbash -c bash` will work when `bash` is in `PATH`.
+* [Some Environment Variables are Dangerous](https://tldp.org/HOWTO/Secure-Programs-HOWTO/environment-variables.html#ENV-VARS-DANGEROUS): `IFS`
+* `rbash` handles `SHELL`, `PATH`, `HISTFILE`, `ENV` and `BASH_ENV`
+* `VISUAL` & `PAGER`
+
+### PATH
+
+* Running `rbash -c /bin/bash` naturally doesn't work, but `rbash -c bash` will work when `bash` is in `PATH`.
+* `pam_env` etc. needs to dictate the `PATH` so that the user never has "regular" `PATH` e.g. from Bash itself
 
 Bash's builtin `PATH`:
 
 * <https://github.com/bminor/bash/blob/master/variables.c#L552>
 * <https://github.com/bminor/bash/blob/6794b5478f660256a1023712b5fc169196ed0a22/config-top.h#L63-L67>
+
+Debian has `/etc/skel/.profile`, which modifies `PATH` as such:
+
+```sh
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/bin" ] ; then
+    PATH="$HOME/bin:$PATH"
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/.local/bin" ] ; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+```
 
 ## Shell escapes
 
