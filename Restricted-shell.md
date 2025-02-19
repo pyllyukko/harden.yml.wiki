@@ -48,6 +48,7 @@ static bool is_restricted_shell (const char *sh)
 
 * Running `rbash -c /bin/bash` naturally doesn't work, but `rbash -c bash` will work when `bash` is in `PATH`.
 * `pam_env` etc. needs to dictate the `PATH` so that the user never has "regular" `PATH` e.g. from Bash itself
+    * `sshd_config` needs to have `UsePAM yes`
 
 Bash's builtin `PATH`:
 
