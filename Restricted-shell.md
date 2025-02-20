@@ -2,12 +2,14 @@
 
 * Related issue: [#31](https://github.com/pyllyukko/harden.yml/issues/31)
 * [Escaping Restricted Linux Shells](https://www.sans.org/blog/escaping-restricted-linux-shells/)
+    * "Some restricted shells will start by running some files in an unrestricted mode before the restricted shell is applied. If your `.bash_profile` is executed in an unrestricted mode and it's editable, you'll be able to execute code and commands as an unrestricted user."
 * [The Restricted Shell](https://www.gnu.org/software/bash/manual/html_node/The-Restricted-Shell.html)
 * <https://en.wikipedia.org/wiki/Restricted_shell#Weaknesses_of_a_restricted_shell>: "The restricted shell is not secure."
 * [Bash Startup Files](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 * [CVE-2016-9401](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-9401)
 * [Re: Restricted Bash - Not so restrictive (in 4.2 as well)](https://lists.gnu.org/archive/html/bug-bash/2012-01/msg00048.html)
 * [Restricted Accounts And Vi(m) Tricks in Linux And Unix](https://linuxshellaccount.blogspot.com/2008/05/restricted-accounts-and-vim-tricks-in.html)
+* [GTFOBins](https://gtfobins.github.io/)
 
 [chsh(1) — Linux manual page](https://www.man7.org/linux//man-pages/man1/chsh.1@@shadow-utils.html):
 
@@ -42,6 +44,7 @@ static bool is_restricted_shell (const char *sh)
 * `rbash` handles `SHELL`, `PATH`, `HISTFILE`, `ENV` and `BASH_ENV`
     * :warning: Although it does not seem apply for startup files!
 * `VISUAL` & `PAGER`
+    * :book: [Sudo Mastery, 2nd Edition](https://www.tiltedwindmillpress.com/product/sudo-mastery-2nd-edition/) Chapter 8: Managing Pagers
 * [Bash Variables](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html)
 
 ### PATH
@@ -49,6 +52,7 @@ static bool is_restricted_shell (const char *sh)
 * Running `rbash -c /bin/bash` naturally doesn't work, but `rbash -c bash` will work when `bash` is in `PATH`.
 * `pam_env` etc. needs to dictate the `PATH` so that the user never has "regular" `PATH` e.g. from Bash itself
     * `sshd_config` needs to have `UsePAM yes`
+    * :information_source: Setting `PATH` to `/usr/local/rbin` seems to break Ansible
 
 Bash's builtin `PATH`:
 
