@@ -1,8 +1,6 @@
 :construction: UNDER CONSTRUCTION :construction:
 
 * Related issue: [#31](https://github.com/pyllyukko/harden.yml/issues/31)
-* [Escaping Restricted Linux Shells](https://www.sans.org/blog/escaping-restricted-linux-shells/)
-    * "Some restricted shells will start by running some files in an unrestricted mode before the restricted shell is applied. If your `.bash_profile` is executed in an unrestricted mode and it's editable, you'll be able to execute code and commands as an unrestricted user."
 * [The Restricted Shell](https://www.gnu.org/software/bash/manual/html_node/The-Restricted-Shell.html)
 * <https://en.wikipedia.org/wiki/Restricted_shell#Weaknesses_of_a_restricted_shell>: "The restricted shell is not secure."
 * [Bash Startup Files](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
@@ -75,6 +73,8 @@ fi
 
 ### Known
 
+* [Escaping Restricted Linux Shells](https://www.sans.org/blog/escaping-restricted-linux-shells/)
+    * "Some restricted shells will start by running some files in an unrestricted mode before the restricted shell is applied. If your `.bash_profile` is executed in an unrestricted mode and it's editable, you'll be able to execute code and commands as an unrestricted user."
 * `env`
 * `find` (`-exec`)
 * [Learning the vi Editor: Shell escape](https://en.wikibooks.org/wiki/Learning_the_vi_Editor/Details#Shell_escape)
