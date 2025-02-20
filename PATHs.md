@@ -11,10 +11,6 @@ $ command -p getconf PATH
 Defaults secure_path=”/bin /usr/bin /sbin /usr/sbin”
 ```
 
-`BASH(1)`:
-
-> A common value is ``/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin''.
-
 `ansible -m setup` against Raspberry Pi OS:
 
 ```
@@ -31,3 +27,15 @@ Defaults secure_path=”/bin /usr/bin /sbin /usr/sbin”
 ENV_SUPATH  PATH=/sbin:/bin:/usr/sbin:/usr/bin
 ENV_PATH    PATH=/bin:/usr/bin
 ```
+
+Bash
+----
+
+`BASH(1)`:
+
+> A common value is ``/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin''.
+
+Bash's builtin `PATH`:
+
+* <https://github.com/bminor/bash/blob/master/variables.c#L552>
+* <https://github.com/bminor/bash/blob/6794b5478f660256a1023712b5fc169196ed0a22/config-top.h#L63-L67>: `"/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin:."`
