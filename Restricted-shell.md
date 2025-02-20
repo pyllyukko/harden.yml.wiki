@@ -6,10 +6,7 @@
 * [The Restricted Shell](https://www.gnu.org/software/bash/manual/html_node/The-Restricted-Shell.html)
 * <https://en.wikipedia.org/wiki/Restricted_shell#Weaknesses_of_a_restricted_shell>: "The restricted shell is not secure."
 * [Bash Startup Files](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
-* [CVE-2016-9401](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-9401)
 * [Re: Restricted Bash - Not so restrictive (in 4.2 as well)](https://lists.gnu.org/archive/html/bug-bash/2012-01/msg00048.html)
-* [Restricted Accounts And Vi(m) Tricks in Linux And Unix](https://linuxshellaccount.blogspot.com/2008/05/restricted-accounts-and-vim-tricks-in.html)
-* [GTFOBins](https://gtfobins.github.io/)
 
 [chsh(1) — Linux manual page](https://www.man7.org/linux//man-pages/man1/chsh.1@@shadow-utils.html):
 
@@ -81,6 +78,11 @@ fi
 * `find` (`-exec`)
 * [Learning the vi Editor: Shell escape](https://en.wikibooks.org/wiki/Learning_the_vi_Editor/Details#Shell_escape)
 * If we do not `typeset -r PATH` in `/etc/profile` in Debian, it is possible to modify it e.g. from `$HOME/.profile`
+* [CVE-2016-9401](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-9401)
+* [Restricted Accounts And Vi(m) Tricks in Linux And Unix](https://linuxshellaccount.blogspot.com/2008/05/restricted-accounts-and-vim-tricks-in.html)
+* [GTFOBins](https://gtfobins.github.io/)
+* [Restricted Shell (rbash, rzsh) Bypass](https://exploit-notes.hdks.org/exploit/network/protocol/restricted-shell-bypass/)
+* [Linux Restricted Shell Bypass](https://www.exploit-db.com/docs/english/44592-linux-restricted-shell-bypass-guide.pdf)
 
 <https://github.com/vim/vim/commit/3849992b16011e36a5cb5be4b127f843389b96fd>:
 
