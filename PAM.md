@@ -6,11 +6,14 @@ PAM return values can been sen in [\_pam\_types.h](https://github.com/linux-pam/
 
 > Since setting of PAM environment variables can have side effects to other modules, this module should be the last one on the stack.
 
+[pam\_namespace](#polyinstation) also demands to be the last one in stack for `session`.
+
 ### Polyinstation
 
 * [5.11.4. Setting Up Polyinstantiated Directories](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/security-enhanced_linux/polyinstantiated-directories)
 * `PAM_NAMESPACE(8)`: Needs to be "the last line for session"
     * From [6.22. pam\_namespace](http://www.linux-pam.org/Linux-PAM-html/sag-pam_namespace.html): "as the last line for session group"
+    * [pam\_env](#pam_env) also states that it needs to be last, but comparing the two modules I think it's safer to put `pam_namespace` as last
 * `pam_namespace` breaks SSH X11 forwarding, because `/tmp/.X11-unix/X*` does not exist for regular users. See [Red Hat Bugzilla – Bug 598671](https://bugzilla.redhat.com/show_bug.cgi?id=598671).
 * It might also break some Kerberos stuff, as user's tickets aren't in `/tmp` anymore from where `rpc.gssd` (which is running as `root`) tries to look for them.
 

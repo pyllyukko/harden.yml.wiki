@@ -1,1 +1,1 @@
-Welcome to the harden.sh wiki!
+Welcome to the harden.yml wiki!
