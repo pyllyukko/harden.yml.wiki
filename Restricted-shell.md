@@ -6,6 +6,7 @@
 * [Bash Startup Files](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
 * [Re: Restricted Bash - Not so restrictive (in 4.2 as well)](https://lists.gnu.org/archive/html/bug-bash/2012-01/msg00048.html)
 * :book: [Classic Shell Scripting](https://www.oreilly.com/library/view/classic-shell-scripting/0596005954/) 15.2. Restricted Shell
+    * "To keep the user from overwriting `~/.profile`, it is not enough to make the file read-only by the user. Either the home directory should not be writable by the user, or the commands in `~/.profile` should `cd` to a different directory."
 
 [chsh(1) — Linux manual page](https://www.man7.org/linux//man-pages/man1/chsh.1@@shadow-utils.html):
 
