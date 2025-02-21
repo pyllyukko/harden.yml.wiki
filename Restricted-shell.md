@@ -107,7 +107,7 @@ Date:   Fri Apr 22 20:46:52 2016 +0200
 ## Implementation in harden.yml
 
 * `pam_env` enforces `PATH` when the user's shell is `/bin/rbash` with the help of `pam_succeed_if`
-    * It needs to come after the "regular" calls to `pam_env` in the stack so to overwrite `PATH` if it's being set earlier to something else (e.g. "normal" `PATH`)
+    * It needs to come after the "regular" calls to `pam_env` in the stack so to overwrite `PATH` if it's being set earlier to something else (e.g. a "normal" `PATH`)
 * A limited amount of (hopefully safe) tools is copied into `/usr/local/rbin/`
 
 Various safeguards and enforcements are implemented into `/etc/profile`:
