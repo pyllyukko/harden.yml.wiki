@@ -103,3 +103,21 @@ Date:   Fri Apr 22 20:46:52 2016 +0200
 * Use `rvim` instead of `vim`
     * And `rview` instead of `view`
 * `LESSSECURE`
+
+## Implementation in harden.yml
+
+* `pam_env` enforces `PATH` when the user's shell is `/bin/rbash` with the help of `pam_succeed_if`
+* A limited amount of (hopefully safe) tools is copied into `/usr/local/rbin/`
+
+Various safeguards and enforcements are implemented into `/etc/profile`:
+
+* This takes the assumption that the user is not able to initiate the shell with `--noprofile`. This also requires that `rbash` itself is not in the restricted `PATH`.
+* Making known dangerous variables read-only as early as possible
+* Enforcing pager into `less` with `LESSSECURE` enabled and `VISUAL` into `rvim`
+* The directory is changed to `/var/empty` as instructed in various documentations ("changing the current directory to a non-writable directory other than `$HOME` after login")
+    * :bulb: I really don't understand the point, as the user is able to create/edit files in other directories with `rvim` anyway
+* User's own startup files (e.g. `~/.profile`) are still modifiable and they are executed during login, but the restrictions from `/etc/profile` should be effective at that point already
+
+### Conclusion
+
+No guarantees. Test it, hack it and make sure it's as safe as you might assume from the description above.
