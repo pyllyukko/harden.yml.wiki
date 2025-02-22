@@ -43,6 +43,7 @@ static bool is_restricted_shell (const char *sh)
 * `VISUAL` & `PAGER`
     * :book: [Sudo Mastery, 2nd Edition](https://www.tiltedwindmillpress.com/product/sudo-mastery-2nd-edition/) Chapter 8: Managing Pagers
 * [Bash Variables](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html)
+* Having `PermitUserEnvironment no` in your `sshd_config` is probably a good idea
 
 ### PATH
 
