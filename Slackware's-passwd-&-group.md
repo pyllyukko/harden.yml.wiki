@@ -172,6 +172,19 @@ drwxrwxrwt root/mail         0 2022-01-11 14:20 var/spool/mail/
 | usr/bin/lockfile | procmail  |
 | usr/bin/procmail | procmail  |
 
+Shadow's `useradd` creates mail spool files with the `mail` group (<https://github.com/shadow-maint/shadow/blob/f9c2096c0be797cd04a47c241656f9b9cc933ae4/src/useradd.c#L2349-L2357>):
+
+```C
+/*
+ * create_mail - create the user's mail spool
+ *
+ *	create_mail() creates the user's mail spool if it does not already
+ *	exist. It will be created mode 660 owned by the user and group
+ *	'mail'
+ */
+static void create_mail (void)
+```
+
 ### games
 
 Slackware 15.0:
