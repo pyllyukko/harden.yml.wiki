@@ -91,7 +91,6 @@ Here's some thoughts about which binaries should/could be hardened:
 ### TODO
 
 * `ldd` all the bins and find the most common libraries to harden.
-* Check the hardening flags in [goom.SlackBuild](https://github.com/SlackBuildsOrg/slackbuilds/blob/6514141efa7dbbcf0c24edfb08964319c15e6ec1/multimedia/goom/goom.SlackBuild#L56)
 
 Checking binaries
 -----------------
@@ -147,3 +146,4 @@ Signing binaries with either `elfsign` or `bsign`? Apparently `bsign` doesn't wo
 
 * <https://github.com/struct/mms>: `ld -z now`
 * [-static-pie](https://gcc.gnu.org/onlinedocs/gcc-9.3.0/gcc/Link-Options.html#Link-Options)
+* Check the hardening flags in [goom.SlackBuild](https://github.com/SlackBuildsOrg/slackbuilds/blob/6514141efa7dbbcf0c24edfb08964319c15e6ec1/multimedia/goom/goom.SlackBuild#L56)
