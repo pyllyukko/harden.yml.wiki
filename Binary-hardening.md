@@ -89,7 +89,8 @@ Here's some thoughts about which binaries should/could be hardened:
 
 ### TODO
 
-`ldd` all the bins and find the most common libraries to harden.
+* `ldd` all the bins and find the most common libraries to harden.
+* Check the hardening flags in [goom.SlackBuild](https://github.com/SlackBuildsOrg/slackbuilds/blob/6514141efa7dbbcf0c24edfb08964319c15e6ec1/multimedia/goom/goom.SlackBuild#L56)
 
 Checking binaries
 -----------------
