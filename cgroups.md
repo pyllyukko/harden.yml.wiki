@@ -1,5 +1,5 @@
 cgroups in Slackware
-====================
+--------------------
 
 * [Using libcgroup Tools](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/resource_management_guide/chap-using_libcgroup_tools)
 * [Control Groups](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v1/cgroups.html)
@@ -10,15 +10,13 @@ cgroups in Slackware
 * [Resource Management Guide](https://docs.fedoraproject.org/en-US/Fedora/17/html-single/Resource_Management_Guide/index.html)
 * [Device Whitelist Controller](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v1/devices.html)
 
-Services
---------
+### Services
 
 * `rc.cgconfig` is responsible for loading `/etc/cgconfig.conf`
 * `rc.cgred` (CGroups Rules Engine Daemon) (`cgrulesengd`) places processes into appropriate cgroups based in `/etc/cgrules.conf` configuration
     * ["Cgrulesengd is a hack anyway."](https://github.com/libcgroup/libcgroup/issues/84#issuecomment-1004197908)
 
-Commands
---------
+### Commands
 
 * `lssubsys -am`
 * `mount|grep cgroup`
@@ -31,8 +29,7 @@ Mount controllers:
 for controller in cpuset cpu cpuacct blkio memory devices freezer net_cls perf_event net_prio pids misc; do mount -t cgroup -o ${controller} none /sys/fs/cgroup/${controller}; done
 ```
 
-Devices
--------
+### Devices
 
 Some tests.
 
@@ -74,8 +71,7 @@ Traceback (most recent call last):
 OSError: out of pty devices
 ```
 
-Problems
---------
+### Problems
 
 ```
 /usr/sbin/cgconfigparser; error loading /etc/cgconfig.conf: Cgroup one of the needed subsystems is not mounted
