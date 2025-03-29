@@ -33,7 +33,7 @@ The following technologies should be considered:
 This can be achieved by using something like the following in SlackBuilds:
 
 ```
-SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all -fstack-clash-protection -fcf-protection=full --param=ssp-buffer-size=4 -D_FORTIFY_SOURCE=2"
+SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all -fstack-clash-protection -fcf-protection=full --param=ssp-buffer-size=4 -D_FORTIFY_SOURCE=2 -D_GLIBCXX_ASSERTIONS"
 ```
 
 ### PIE
