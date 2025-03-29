@@ -11,15 +11,29 @@ The following technologies should be considered:
     * `-fstack-protector` < `-fstack-protector-strong` < `-fstack-protector-all`
     * `--param=ssp-buffer-size=4`
     * Do note that when you're checking binary protections with [checksec.sh](https://www.trapkit.de/tools/checksec/) against `strip`ped bins, `checksec.sh` is unable to find the `__stack_chk_fail` with `readelf -s` as the symbol table section (`.symtab`) has been removed and it will print `No canary found`. You can use `rabin2 -I file | grep '^canary'` instead.
-* [-D\_FORTIFY\_SOURCE=2](https://gcc.gnu.org/ml/gcc-patches/2004-09/msg02055.html)
+    * [fstack-protector](https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2025-1/fstack-protector.html)
+* [Source Fortification](https://www.gnu.org/software/libc/manual/html_node/Source-Fortification.html)
+    * [-D\_FORTIFY\_SOURCE=2](https://gcc.gnu.org/ml/gcc-patches/2004-09/msg02055.html)
+    * gcc (GCC) 11.2.0 & glibc 2.33: `warning: #warning _FORTIFY_SOURCE > 2 is treated like 2 on this platform [-Wcpp]`
 * [-ftrivial-auto-var-init=zero](https://gcc.gnu.org/pipermail/gcc-patches/2021-February/565514.html) (not available in the GCC version currently packaged in Slackware 15.0)
-* `-fstack-clash-protection`
-* `-fcf-protection`
+* [-fstack-clash-protection](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html#index-fstack-clash-protection)
+    * "Most targets do not fully support stack clash protection."
+    * [Stack clash mitigation in GCC, Part 3](https://developers.redhat.com/blog/2020/05/22/stack-clash-mitigation-in-gcc-part-3)
+        * [The Stack Clash](https://www.qualys.com/2017/06/19/stack-clash/stack-clash.txt)
+* [-fcf-protection](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html#index-fcf-protection)
+    * "The value `full` is an alias for specifying both `branch` and `return`."
+    * "Currently the x86 GNU/Linux target provides an implementation based on [Intel Control-flow Enforcement Technology (CET)](https://www.intel.com/content/www/us/en/developer/articles/technical/technical-look-control-flow-enforcement-technology.html)."
+    * [Complex Shadow-Stack Updates (Intel® Control-Flow Enforcement Technology)](https://software.intel.com/sites/default/files/managed/4d/2a/control-flow-enforcement-technology-preview.pdf)
+    * [Control-flow Enforcement Technology (CET) Shadow Stack](https://www.kernel.org/doc/html/next/x86/shstk.html)
+        * `readelf -n <application> | grep -a SHSTK`
+* [-fhardened](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html#index-fhardened)
+    * "When the system glibc is older than 2.35, `-D_FORTIFY_SOURCE=2` is used instead."
+        * Slackware 15.0 has glibc 2.33
 
 This can be achieved by using something like the following in SlackBuilds:
 
 ```
-SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all --param=ssp-buffer-size=4 -D_FORTIFY_SOURCE=2"
+SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all -fstack-clash-protection -fcf-protection=full --param=ssp-buffer-size=4 -D_FORTIFY_SOURCE=2"
 ```
 
 ### PIE
@@ -122,6 +136,7 @@ Links
 * [Hardened compilation flags](https://madaidans-insecurities.github.io/guides/linux-hardening.html#hardened-compilation-flags)
 * <https://gcc.gnu.org/onlinedocs/gccint/target-macros/stack-layout-and-calling-conventions/stack-smashing-protection.html>
 * [Learning Linux Binary Analysis](https://www.packtpub.com/en-us/product/learning-linux-binary-analysis-9781782167105)
+* [Use compiler flags for stack protection in GCC and Clang](https://developers.redhat.com/articles/2022/06/02/use-compiler-flags-stack-protection-gcc-and-clang)
 
 [Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
 
