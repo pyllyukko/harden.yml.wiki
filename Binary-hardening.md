@@ -5,8 +5,8 @@ To protect against various threats, it would be good to harden at least some bin
 
 The following technologies should be considered:
 
-* [RELRO](https://tk-blog.blogspot.fi/2009/02/relro-not-so-well-known-memory.html)
-* [PIE](https://en.wikipedia.org/wiki/Position-independent_code#Position-independent_executables)
+* [Relocation Read-Only (RELRO)](https://tk-blog.blogspot.fi/2009/02/relro-not-so-well-known-memory.html)
+* [Position-independent executable (PIE)](https://en.wikipedia.org/wiki/Position-independent_code#Position-independent_executables)
 * [Stack canaries](https://en.wikipedia.org/wiki/Buffer_overflow_protection#GNU_Compiler_Collection_.28GCC.29)
     * `-fstack-protector` < `-fstack-protector-strong` < `-fstack-protector-all`
     * `--param=ssp-buffer-size=4`
@@ -20,6 +20,7 @@ The following technologies should be considered:
     * "Most targets do not fully support stack clash protection."
     * [Stack clash mitigation in GCC, Part 3](https://developers.redhat.com/blog/2020/05/22/stack-clash-mitigation-in-gcc-part-3)
         * [The Stack Clash](https://www.qualys.com/2017/06/19/stack-clash/stack-clash.txt)
+    * [Bringing Stack Clash Protection to Clang / X86 — the Open Source Way](https://blog.llvm.org/posts/2021-01-05-stack-clash-protection/)
 * [-fcf-protection](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html#index-fcf-protection)
     * "The value `full` is an alias for specifying both `branch` and `return`."
     * "Currently the x86 GNU/Linux target provides an implementation based on [Intel Control-flow Enforcement Technology (CET)](https://www.intel.com/content/www/us/en/developer/articles/technical/technical-look-control-flow-enforcement-technology.html)."
@@ -29,6 +30,9 @@ The following technologies should be considered:
 * [-fhardened](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html#index-fhardened)
     * "When the system glibc is older than 2.35, `-D_FORTIFY_SOURCE=2` is used instead."
         * Slackware 15.0 has glibc 2.33
+* `-Wformat-security`
+* `-fplugin=annobin` (when you have [Annobin](https://sourceware.org/annobin/))
+    * The readelf program can be used to examine the notes: `readelf --notes --wide <file>`
 
 This can be achieved by using something like the following in SlackBuilds:
 
@@ -36,7 +40,7 @@ This can be achieved by using something like the following in SlackBuilds:
 SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all -fstack-clash-protection -fcf-protection=full --param=ssp-buffer-size=4 -D_FORTIFY_SOURCE=2 -D_GLIBCXX_ASSERTIONS"
 ```
 
-### PIE
+### Position-independent executable (PIE)
 
 Some packages can not be built with PIE, when they try to build shared libraries with it, and you can see the build failing for example like this:
 
