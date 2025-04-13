@@ -37,7 +37,7 @@ The following technologies should be considered:
 This can be achieved by using something like the following in SlackBuilds:
 
 ```
-SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all -fstack-clash-protection -fcf-protection=full --param=ssp-buffer-size=4 -D_FORTIFY_SOURCE=2 -D_GLIBCXX_ASSERTIONS"
+SLKCFLAGS="-O2 -fPIC -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-all -fstack-clash-protection -fcf-protection=full -D_FORTIFY_SOURCE=2 -D_GLIBCXX_ASSERTIONS"
 ```
 
 ### Position-independent executable (PIE)
@@ -141,6 +141,12 @@ Links
 * <https://gcc.gnu.org/onlinedocs/gccint/target-macros/stack-layout-and-calling-conventions/stack-smashing-protection.html>
 * [Learning Linux Binary Analysis](https://www.packtpub.com/en-us/product/learning-linux-binary-analysis-9781782167105)
 * [Use compiler flags for stack protection in GCC and Clang](https://developers.redhat.com/articles/2022/06/02/use-compiler-flags-stack-protection-gcc-and-clang)
+* [Hardening](https://wiki.debian.org/Hardening)
+    * "Prior to GCC 4.9, `-fstack-protector --param ssp-buffer-size=4` is used to cover functions that defines a 4 or more byte local character array, which is an okay balance for security and performance. For those who want to protect all the functions then `-fstack-protector-all` is recommended."
+* [-fstack-protector-strong](https://outflux.net/blog/archives/2014/01/27/fstack-protector-strong/)
+    * "the default (`-fstack-protector`), only includes the canary code when a function defines an 8 (`--param=ssp-buffer-size=`**N**, N=8 by default) or more byte local character array"
+    * "Various distributions ended up lowering their default `--param=ssp-buffer-size` option down to 4, since there were still cases of functions that should have been protected but the conservative gcc upstream default of 8 wasn’t covering them."
+    * "However, even with the increased function coverage, there are rare cases when a stack overflow happens on other kinds of stack variables. To handle this more paranoid concern, `-fstack-protector-all` was defined to add the canary to **all** functions."
 
 [Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
 
