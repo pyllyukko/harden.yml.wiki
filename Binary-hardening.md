@@ -31,6 +31,7 @@ The following technologies should be considered:
     * "When the system glibc is older than 2.35, `-D_FORTIFY_SOURCE=2` is used instead."
         * Slackware 15.0 has glibc 2.33
 * `-Wformat-security`
+    * [What is -Wformat-security](https://fedoraproject.org/wiki/Format-Security-FAQ#What_is_-Wformat-security)
 * `-fplugin=annobin` (when you have [Annobin](https://sourceware.org/annobin/))
     * The readelf program can be used to examine the notes: `readelf --notes --wide <file>`
 
