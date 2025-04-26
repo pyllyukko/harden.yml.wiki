@@ -1,5 +1,7 @@
 PAM return values can been sen in [\_pam\_types.h](https://github.com/linux-pam/linux-pam/blob/ab30f16cc7021f8d9b8446e050fd1e384d282c92/libpam/include/security/_pam_types.h#L27-L84) and `PAM(3)`.
 
+Different modules might (and will) return different return values. E.g. `pam_succeed_if` will return `PAM_AUTH_ERR` (`7`) and `pam_access` will return `PAM_PERM_DENIED` (`6`) in the esentially exact same case of denying access.
+
 ## Modules
 
 ### pam\_env
