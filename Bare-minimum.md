@@ -63,7 +63,7 @@ File system
 System
 ------
 
-* System accounting (sysstat)
+* System accounting (`sysstat`)
 * Auditing
 * CA certs
 * `ulimit`?
