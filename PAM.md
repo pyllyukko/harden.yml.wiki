@@ -18,6 +18,7 @@ Different modules might (and will) return different return values. E.g. `pam_suc
     * [pam\_env](#pam_env) also states that it needs to be last, but comparing the two modules I think it's safer to put `pam_namespace` as last
 * `pam_namespace` breaks SSH X11 forwarding, because `/tmp/.X11-unix/X*` does not exist for regular users. See [Red Hat Bugzilla – Bug 598671](https://bugzilla.redhat.com/show_bug.cgi?id=598671).
 * It might also break some Kerberos stuff, as user's tickets aren't in `/tmp` anymore from where `rpc.gssd` (which is running as `root`) tries to look for them.
+    * `ssh -K` sets `KRB5CCNAME` in [auth-krb5.c](https://github.com/openssh/openssh-portable/blob/master/auth-krb5.c) via `do_pam_putenv` in [auth-pam.c](https://github.com/openssh/openssh-portable/blob/master/auth-pam.c). "Set a PAM environment string. We need to do this so that the session modules can handle things like Kerberos/GSI credentials that appear during the ssh authentication process."
 
 ```
 pam_namespace(sshd:session): open_session - start
@@ -88,6 +89,10 @@ If this happens you can see `pam_loginuid` failing in your logs:
 sshd[17265]: pam_loginuid(sshd:session): Error writing /proc/self/loginuid: Operation not permitted
 sshd[17265]: pam_loginuid(sshd:session): set_loginuid failed
 ```
+
+### pam\_unix
+
+`pam_unix` (`account`) will warn about expiring password.
 
 ### pam\_limits
 
@@ -174,6 +179,14 @@ patches/packages/pam-1.6.0-x86_64-1_slack15.0.txz:  Upgraded.
 
 * [FAILLOCK\_DEFAULT\_TALLYDIR](https://github.com/linux-pam/linux-pam/blob/ab30f16cc7021f8d9b8446e050fd1e384d282c92/modules/pam_faillock/faillock.h#L69)
 * `preauth` [seems to return PAM\_AUTH\_ERR](https://github.com/linux-pam/linux-pam/blob/ab30f16cc7021f8d9b8446e050fd1e384d282c92/modules/pam_faillock/pam_faillock.c#L484-L489)
+
+`PAM_FAILLOCK(8)`:
+
+```
+RETURN VALUES
+       PAM_AUTH_ERR
+           An invalid option was given, the module was not able to retrieve the user name, no valid counter file was found, or too many failed logins.
+```
 
 ## Configurations
 
