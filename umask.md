@@ -10,7 +10,7 @@ List of places you can configure umask.
 ## PAM
 
 * [pam\_umask](http://linux-pam.org/Linux-PAM-html/sag-pam_umask.html)
-    * `umask=` entry in the user's GECOS field
+    * `umask=` entry in the user's [GECOS field](https://en.wikipedia.org/wiki/Gecos_field)
     * `umask=` argument
     * `UMASK` entry from `/etc/login.defs`
     * `UMASK=` entry from `/etc/default/login`
