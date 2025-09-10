@@ -35,3 +35,22 @@ List of places you can configure umask.
 ## References
 
 * [AUTH-9328](https://cisofy.com/lynis/controls/AUTH-9328/)
+
+Debian:
+
+```
+pam (1.5.3-7) unstable; urgency=medium
+
+    Starting with PAM version 1.5.3, Debian supports usergroups for default
+    umask of users logging in.  If the primary group name of a user
+    matches their primary user name (user pat's default group is also
+    called pat), then files will be group writable by default. To disable
+    this use a group name that differs from the user name or add
+    nousergroups to the pam_umask line in
+    /etc/pam.d/common-session and
+    /etc/pam.d/common-session-noninteractive:
+
+    session optional                    pam_umask.so nousergroups
+
+ -- Sam Hartman <hartmans@debian.org>  Mon, 08 Apr 2024 16:15:58 -0600
+```
