@@ -48,6 +48,26 @@ Users
 
 Probably some old school Unix account. At least FreeBSD [seems to use it](https://docs.freebsd.org/en/books/handbook/basics/#users-system).
 
+From Debian's `/usr/share/doc/base-passwd/users-and-groups.txt.gz`:
+
+> Historically, the operator user account was used by
+> system operators with low privilege to dump filesystem
+> backups to tape, and was in the root group so that it
+> could do this. In Debian, the use of a utility such as
+> sudo to gain privilege is preferred over such
+> highly-special-purpose accounts, and the operator user
+> is no longer created by default. It had uid 37.
+> 
+> The operator group is used by dump -n to notify
+> logged-in operators via wall when it requires operator
+> attention. This is a historical use, and new
+> applications should not behave this way. (If nothing
+> else, the group should be configurable.)
+
+### GDM
+
+See [The GDM User And Group](https://help.gnome.org/admin/gdm/stable/security.html.en#gdmuser).
+
 Groups
 ------
 
