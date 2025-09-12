@@ -10,3 +10,4 @@
 * :placard: [Security banner gallery](https://github.com/pyllyukko/harden.yml/wiki/Security-banner-gallery)
 * :busts_in_silhouette: [Slackware's users and groups](https://github.com/pyllyukko/harden.yml/wiki/Slackware's-passwd-&-group)
 * [umask](https://github.com/pyllyukko/harden.yml/wiki/umask)
+* :blowfish: [OpenSSH](https://github.com/pyllyukko/harden.yml/wiki/OpenSSH)
