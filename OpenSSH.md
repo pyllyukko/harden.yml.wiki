@@ -1,5 +1,7 @@
 :construction: UNDER CONSTRUCTION :construction:
 
+This page is mostly about OpenSSH's various cryptographic algorithms and primitives.
+
 [OpenSSH: Post-Quantum Cryptography](https://www.openssh.com/pq.html)
 
 ## KEX
@@ -34,3 +36,16 @@
 > sshd(8), ssh(1): Support the "curve25519-sha256" key exchange
 > method. This is identical to the currently-supported method named
 > "curve25519-sha256@libssh.org".
+
+## SHA-1
+
+[OpenSSH 8.8](https://www.openssh.com/txt/release-8.8):
+
+> This release disables RSA signatures using the SHA-1 hash algorithm
+> by default. This change has been made as the SHA-1 hash algorithm is
+> cryptographically broken, and it is possible to create chosen-prefix
+> hash collisions for \<USD$50K [1]
+>
+> [1] "SHA-1 is a Shambles: First Chosen-Prefix Collision on SHA-1 and
+>     Application to the PGP Web of Trust" Leurent, G and Peyrin, T
+>     (2020) https://eprint.iacr.org/2020/014.pdf
