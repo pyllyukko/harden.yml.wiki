@@ -37,7 +37,14 @@ This page is mostly about OpenSSH's various cryptographic algorithms and primiti
 > method. This is identical to the currently-supported method named
 > "curve25519-sha256@libssh.org".
 
-## SHA-1
+## Signature algorithms
+
+[OpenSSH 8.5](https://www.openssh.com/txt/release-8.5):
+
+> ssh(1), sshd(8): this release changes the first-preference signature
+> algorithm from ECDSA to ED25519.
+
+### SHA-1
 
 [OpenSSH 8.8](https://www.openssh.com/txt/release-8.8):
 
