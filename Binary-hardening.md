@@ -15,6 +15,7 @@ The following technologies should be considered:
 * [Source Fortification](https://www.gnu.org/software/libc/manual/html_node/Source-Fortification.html)
     * [-D\_FORTIFY\_SOURCE=2](https://gcc.gnu.org/ml/gcc-patches/2004-09/msg02055.html)
     * gcc (GCC) 11.2.0 & glibc 2.33: `warning: #warning _FORTIFY_SOURCE > 2 is treated like 2 on this platform [-Wcpp]`
+    * [A new builtin provides enhanced buffer size detection](https://developers.redhat.com/articles/2022/09/17/gccs-new-fortification-level#1__a_new_builtin_provides_enhanced_buffer_size_detection) (`_FORTIFY_SOURCE=3` in GCC 12)
 * [-ftrivial-auto-var-init=zero](https://gcc.gnu.org/pipermail/gcc-patches/2021-February/565514.html) (not available in the GCC version currently packaged in Slackware 15.0)
 * [-fstack-clash-protection](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html#index-fstack-clash-protection)
     * "Most targets do not fully support stack clash protection."
