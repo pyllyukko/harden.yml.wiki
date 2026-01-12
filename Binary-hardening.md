@@ -120,7 +120,13 @@ Here's some thoughts about which binaries should/could be hardened:
 Checking binaries
 -----------------
 
+### checksec
+
 You can use [checksec.sh](https://www.trapkit.de/tools/checksec/) to check binary hardenings. Do note, that the stack canary check will not work for `strip`ped binaries, as the symbols do not exist and `checksec.sh` tries to look for `__stack_chk_fail` (in `.dynstr` section).
+
+#### Modern checksec
+
+A fork from checksec that is currently maintained is available here: <https://github.com/slimm609/checksec>.
 
 ### radare2
 
