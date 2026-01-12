@@ -5,7 +5,7 @@ To protect against various threats, it would be good to harden at least some bin
 
 The following technologies should be considered:
 
-* [Relocation Read-Only (RELRO)](https://tk-blog.blogspot.fi/2009/02/relro-not-so-well-known-memory.html)
+* [Relocation Read-Only (RELRO)](https://trapkit.de/articles/relro/)
 * [Position-independent executable (PIE)](https://en.wikipedia.org/wiki/Position-independent_code#Position-independent_executables)
 * [Stack canaries](https://en.wikipedia.org/wiki/Buffer_overflow_protection#GNU_Compiler_Collection_.28GCC.29)
     * `-fstack-protector` < `-fstack-protector-strong` < `-fstack-protector-all`
