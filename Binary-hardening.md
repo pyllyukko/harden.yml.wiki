@@ -12,12 +12,14 @@ The following technologies should be considered:
     * `--param=ssp-buffer-size=4`
     * Do note that when you're checking binary protections with [checksec.sh](https://www.trapkit.de/tools/checksec/) against `strip`ped bins, `checksec.sh` is unable to find the `__stack_chk_fail` with `readelf -s` as the symbol table section (`.symtab`) has been removed and it will print `No canary found`. You can use `rabin2 -I file | grep '^canary'` instead.
     * [fstack-protector](https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2025-1/fstack-protector.html)
+    * ["Strong" stack protection for GCC](https://lwn.net/Articles/584225/) February 5, 2014
 * [Source Fortification](https://www.gnu.org/software/libc/manual/html_node/Source-Fortification.html)
     * [-D\_FORTIFY\_SOURCE=2](https://gcc.gnu.org/ml/gcc-patches/2004-09/msg02055.html) 21 Sep 2004
     * gcc (GCC) 11.2.0 & glibc 2.33: `warning: #warning _FORTIFY_SOURCE > 2 is treated like 2 on this platform [-Wcpp]`
     * [A new builtin provides enhanced buffer size detection](https://developers.redhat.com/articles/2022/09/17/gccs-new-fortification-level#1__a_new_builtin_provides_enhanced_buffer_size_detection) (`_FORTIFY_SOURCE=3` in GCC 12) September 17, 2022
     * [Enhance application security with FORTIFY\_SOURCE](https://www.redhat.com/en/blog/enhance-application-security-fortifysource) March 26, 2014
     * [Broadening compiler checks for buffer overflows in \_FORTIFY\_SOURCE](https://developers.redhat.com/blog/2021/04/16/broadening-compiler-checks-for-buffer-overflows-in-_fortify_source) April 16, 2021
+    * [Security Technologies: FORTIFY\_SOURCE](https://www.redhat.com/en/blog/security-technologies-fortifysource) September 26, 2018
 * [-ftrivial-auto-var-init=zero](https://gcc.gnu.org/pipermail/gcc-patches/2021-February/565514.html) (not available in the GCC version currently packaged in Slackware 15.0)
 * [-fstack-clash-protection](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html#index-fstack-clash-protection)
     * "Most targets do not fully support stack clash protection."
@@ -153,6 +155,8 @@ References
     * "the default (`-fstack-protector`), only includes the canary code when a function defines an 8 (`--param=ssp-buffer-size=`**N**, N=8 by default) or more byte local character array"
     * "Various distributions ended up lowering their default `--param=ssp-buffer-size` option down to 4, since there were still cases of functions that should have been protected but the conservative gcc upstream default of 8 wasn’t covering them."
     * "However, even with the increased function coverage, there are rare cases when a stack overflow happens on other kinds of stack variables. To handle this more paranoid concern, `-fstack-protector-all` was defined to add the canary to **all** functions."
+* [Compiler Options Hardening Guide for C and C++](https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html)
+* LQ thread: [Hardening options for C and C++ in Slackware](https://www.linuxquestions.org/questions/slackware-14/hardening-options-for-c-and-c-in-slackware-4175731697/)
 
 [Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
 
