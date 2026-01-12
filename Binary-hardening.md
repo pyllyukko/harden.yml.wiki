@@ -20,6 +20,7 @@ The following technologies should be considered:
     * [Enhance application security with FORTIFY\_SOURCE](https://www.redhat.com/en/blog/enhance-application-security-fortifysource) March 26, 2014
     * [Broadening compiler checks for buffer overflows in \_FORTIFY\_SOURCE](https://developers.redhat.com/blog/2021/04/16/broadening-compiler-checks-for-buffer-overflows-in-_fortify_source) April 16, 2021
     * [Security Technologies: FORTIFY\_SOURCE](https://www.redhat.com/en/blog/security-technologies-fortifysource) September 26, 2018
+    * You can check for the fortified functions with `rabin2 -i file | gawk 'NR<3 || $5 ~ /_chk$/{print}'`
 * [-ftrivial-auto-var-init=zero](https://gcc.gnu.org/pipermail/gcc-patches/2021-February/565514.html) (not available in the GCC version currently packaged in Slackware 15.0)
 * [-fstack-clash-protection](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html#index-fstack-clash-protection)
     * "Most targets do not fully support stack clash protection."
