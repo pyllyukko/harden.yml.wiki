@@ -68,6 +68,21 @@ From Debian's `/usr/share/doc/base-passwd/users-and-groups.txt.gz`:
 
 See [The GDM User And Group](https://help.gnome.org/admin/gdm/stable/security.html.en#gdmuser).
 
+### FTP
+
+`/etc/proftpd.conf`:
+
+```
+# A basic anonymous FTP server configuration.
+# To enable this, remove the user ftp from /etc/ftpusers.
+<Anonymous ~ftp>
+  User                          ftp
+  Group                         ftp
+
+  # We want clients to be able to login with "anonymous" as well as "ftp"
+  UserAlias                     anonymous ftp
+```
+
 Groups
 ------
 
