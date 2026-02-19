@@ -6,6 +6,7 @@ List of places you can configure umask.
 * `/etc/profile` or `/etc/profile.d/`
 * `/etc/init.d/functions`
 * `sudoers`
+* systemd units (see [UMask=](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#UMask=))
 
 ## PAM
 
