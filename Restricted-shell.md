@@ -123,6 +123,8 @@ Various safeguards and enforcements are implemented into `/etc/profile`:
     * :bulb: I really don't understand the point, as the user is able to create/edit files in other directories with `rvim` anyway
 * User's own startup files (e.g. `~/.profile`) are still modifiable and they are executed during login, but the restrictions from `/etc/profile` should be effective at that point already
 
+:warning: Do note, that this doesn't affect stuff like [procmail](https://en.wikipedia.org/wiki/Procmail), so the user is still able to execute arbitrary stuff from `~/.procmailrc`.
+
 ### Conclusion
 
 No guarantees. Test it, hack it and make sure it's as safe as you might assume from the description above.
