@@ -90,6 +90,11 @@ fi
 * [Restricted Shell (rbash, rzsh) Bypass](https://exploit-notes.hdks.org/exploit/network/protocol/restricted-shell-bypass/)
 * [Linux Restricted Shell Bypass](https://www.exploit-db.com/docs/english/44592-linux-restricted-shell-bypass-guide.pdf)
 
+#### Restricted Vim
+
+* < 9.2.0141 [:perldo/:perl](https://github.com/vim/vim/commit/c5f283d64140112e4536ac85c15bd7caad980732)
+* < 9.2.0156 [perleval() and rubyeval()](https://github.com/vim/vim/commit/fba75cad9afd4bc5beb8acb0a7436c78c61b1214)
+
 <https://github.com/vim/vim/commit/3849992b16011e36a5cb5be4b127f843389b96fd>:
 
 ```
