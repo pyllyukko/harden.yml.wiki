@@ -92,6 +92,9 @@ fi
 
 #### Restricted Vim
 
+* [patch 9.0.2070: [security] disallow setting env in restricted mode](https://github.com/vim/vim/commit/6b89dd6a7257a1e2e9c7ea070b407bc4674a5118)
+    * [#13394](https://github.com/vim/vim/pull/13394)
+    * <https://huntr.com/bounties/b0a2eda1-459c-4e36-98e6-0cc7d7faccfe>
 * < 9.2.0141 [:perldo/:perl](https://github.com/vim/vim/commit/c5f283d64140112e4536ac85c15bd7caad980732)
 * < 9.2.0156 [perleval() and rubyeval()](https://github.com/vim/vim/commit/fba75cad9afd4bc5beb8acb0a7436c78c61b1214)
 
