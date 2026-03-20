@@ -101,6 +101,9 @@ fi
     * `rvim -c 'set shell=/bin/bash' -c 'set diffopt-=internal' -c 'set shellredir=;/usr/bin/id>/dev/shm/proof.txt\ #>%s' -c 'e /etc/issue' -c 'diffsplit /etc/issue.net' -c 'qa!'`
 * < 9.2.0177 [Vim9: Can set environment variables in restricted mode](https://github.com/vim/vim/commit/36d0022b3ba5210103f6ebea2ab53f29966399c4) ([#19705](https://github.com/vim/vim/pull/19705))
 * < 9.2.0188 [Can set environment variables in restricted mode](https://github.com/vim/vim/commit/15a96a04ad283eee883b5629208d1e73d37a1ca4) ([#19704](https://github.com/vim/vim/pull/19704))
+* [Command injection via newline in glob() affects Vim < 9.2.0202](https://github.com/vim/vim/security/advisories/GHSA-w5jw-f54h-x46c) ([#19746](https://github.com/vim/vim/pull/19746))
+    * CVE-2026-33412
+* < 9.2.0198 [cscope: can escape from restricted mode](https://github.com/vim/vim/commit/2f5fe8827e38eae8f5289a164afae442454893f6)
 
 <https://github.com/vim/vim/commit/3849992b16011e36a5cb5be4b127f843389b96fd>:
 
