@@ -105,6 +105,7 @@ fi
     * CVE-2026-33412
     * [Neovim PR](https://github.com/neovim/neovim/pull/38385)
 * < 9.2.0198 [cscope: can escape from restricted mode](https://github.com/vim/vim/commit/2f5fe8827e38eae8f5289a164afae442454893f6)
+* Setting certain variables can help escape `rvim`. See [Should P\_SECURE be set to options in restricted mode? #19698](https://github.com/vim/vim/discussions/19698).
 
 <https://github.com/vim/vim/commit/3849992b16011e36a5cb5be4b127f843389b96fd>:
 
