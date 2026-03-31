@@ -40,6 +40,7 @@ The following technologies should be considered:
     * [What is -Wformat-security](https://fedoraproject.org/wiki/Format-Security-FAQ#What_is_-Wformat-security)
 * `-fplugin=annobin` (when you have [Annobin](https://sourceware.org/annobin/))
     * The readelf program can be used to examine the notes: `readelf --notes --wide <file>`
+* `-mbranch-protection`
 
 This can be achieved by using something like the following in SlackBuilds:
 
@@ -164,6 +165,7 @@ References
     * "However, even with the increased function coverage, there are rare cases when a stack overflow happens on other kinds of stack variables. To handle this more paranoid concern, `-fstack-protector-all` was defined to add the canary to **all** functions."
 * [Compiler Options Hardening Guide for C and C++](https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html)
 * LQ thread: [Hardening options for C and C++ in Slackware](https://www.linuxquestions.org/questions/slackware-14/hardening-options-for-c-and-c-in-slackware-4175731697/)
+* [What’s new in security for Ubuntu 24.04 LTS?](https://ubuntu.com/blog/whats-new-in-security-for-ubuntu-24-04-lts) (the Binary hardening section)
 
 [Secure Code Partitioning With ELF binaries, aka. SCOP](http://bitlackeys.org/papers/secure_code_partitioning_2018.txt):
 
