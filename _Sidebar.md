@@ -12,3 +12,4 @@
 * [umask](https://github.com/pyllyukko/harden.yml/wiki/umask)
 * :blowfish: [OpenSSH](https://github.com/pyllyukko/harden.yml/wiki/OpenSSH)
 * [polkit](https://github.com/pyllyukko/harden.yml/wiki/polkit)
+* [CA incidents](https://github.com/pyllyukko/harden.yml/wiki/CA_incidents)
