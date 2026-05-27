@@ -10,6 +10,19 @@ cgroups in Slackware
 * [Resource Management Guide](https://docs.fedoraproject.org/en-US/Fedora/17/html-single/Resource_Management_Guide/index.html)
 * [Device Whitelist Controller](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v1/devices.html)
 
+From [slackware64-current's ChangeLog](https://ftp.osuosl.org/pub/slackware/slackware64-current/ChangeLog.txt):
+
+```
+Sun Jan 26 21:35:58 UTC 2025
+a/libcgroup-3.1.0-x86_64-1.txz:  Upgraded.
+  Thanks to 0XBF for the many upgrade hints.
+a/sysvinit-scripts-15.1-noarch-25.txz:  Rebuilt.
+  rc.S: support mounting cgroups v2 (but still default to v1).
+  Please note that unless you have a specific need for cgroups v2, it is better
+  to stick with v1. In particular, rc.cgred is no longer supported with v2.
+  Thanks to 0XBF.
+```
+
 ### Services
 
 * `rc.cgconfig` is responsible for loading `/etc/cgconfig.conf`
