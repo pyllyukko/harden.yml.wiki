@@ -17,5 +17,7 @@ These links here serve as a reminder why hardening your CA trust store might be 
 * [Security concerns with the e-Tugra certificate authority](https://ian.sh/etugra)
 * [Sustaining Digital Certificate Security - Entrust Certificate Distrust](https://security.googleblog.com/2024/06/sustaining-digital-certificate-security.html)
 * [Add Honest Achmed's root certificate](https://bugzilla.mozilla.org/show_bug.cgi?id=647959)
+* [Private key compromise of eMudhra Intermediate Certificates](https://bugzilla.mozilla.org/show_bug.cgi?id=2083449)
+    * [Protecting Firefox users following the compromise of eMudhra intermediate certificates](https://blog.mozilla.org/security/2026/10/20/protecting-firefox-users-following-the-compromise-of-emudhra-intermediate-certificates/)
 
 For an up-to-date view of CA incidents, see the [Mozilla CA Incident Dashboard](https://wiki.mozilla.org/CA/Incident_Dashboard).
